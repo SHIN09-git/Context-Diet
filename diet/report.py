@@ -1,8 +1,6 @@
 """Public cards are replayable without a model. Raw events, prompts and thread identifiers stay local."""
-from collections import Counter
 from statistics import mean, median, variance
 import json
-import math
 
 from .codex import parse_events
 from .common import OUT, PIN, digest, encode, load, save
@@ -154,6 +152,8 @@ def display(x):
 def render(data, results):
     valid = [r for r in data["rows"] if "missing" not in r]
     lines = ["# Novel Director 首轮盲法消融", "",
+       "> 首评把程序还原的全文当作提交格式。请结合[复评对照与限制](README.md)阅读。此表保留预登记的原始分数。",
+       "",
        f"预登记 [{POLICY['id']}](../../experiments/novel/protocol.json)，固定提交 [{PIN['commit'][:8]}](https://github.com/{PIN['repository']}/commit/{PIN['commit']})。"
        f"使用 {CONFIG['model']}，推理档位 {CONFIG['effort']}。正式样本 {len(valid)}/{len(data['rows'])}，可核验会话 {data['sessions']} 个。离线对照和连通性检查不计入。",
        "", "## 作答结果", "",

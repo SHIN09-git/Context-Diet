@@ -1,5 +1,7 @@
 # Novel Director 首轮盲法消融
 
+> 首评把程序还原的全文当作提交格式。请结合[复评对照与限制](README.md)阅读。此表保留预登记的原始分数。
+
 预登记 [novel-v1](../../experiments/novel/protocol.json)，固定提交 [88516009](https://github.com/SHIN09-git/novel/commit/88516009efc4787d9c1792bbeef7644d71fa6104)。使用 gpt-6.3-astra，推理档位 medium。正式样本 18/18，可核验会话 36 个。离线对照和连通性检查不计入。
 
 ## 作答结果

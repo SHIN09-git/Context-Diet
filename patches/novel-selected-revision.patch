@@ -1,0 +1,42 @@
+--- a/src/services/revision/selectedRevision.ts
++++ b/src/services/revision/selectedRevision.ts
+@@ -90,12 +90,16 @@
+     if (source.length > slots.get(e.id)!.length && e.text.includes(source)) return fail('模型把完整原稿塞进了选区。')
+     edits.set(e.id, e.text)
+   }
++  const lineBreaks = (s: string) => JSON.stringify(s.match(/\r\n|\r|\n/gu) ?? [])
+   const chunks: string[] = [], lengths: number[] = []
+   let end = 0
+   for (const { range, parts } of rows) {
+     chunks.push(source.slice(end, range.start))
+     const replacement = parts.map(p => {
+       const text = p.id ? edits.get(p.id) ?? p.text : p.text
++      // Whole-range shape cannot detect a newline moved across a locked passage.
++      if (preserveParagraphs && range.keep.length && p.id && text !== p.text &&
++          lineBreaks(text) !== lineBreaks(p.text)) return fail('去 AI 味不能把换行移过保留句。')
+       if (p.id) lengths.push(text.length)
+       return text
+     }).join('')
+--- a/scripts/validate-selected-revision-contract.mjs
++++ b/scripts/validate-selected-revision-contract.mjs
+@@ -45,4 +45,20 @@
+ for (const bad of [undefined, [], [-1], [2.5], [...out.selectionEditLengths, 0]]) assert.throws(() => inspect(p, src, expected, bad))
+ assert.throws(() => apply(p, src, { edits: [{ id: 's1.1', text: '她\n走。' }] }, true))
+ assert.doesNotThrow(() => apply(p, src, { edits: [{ id: 's1.1', text: '她抬头。' }] }, true))
++for (const newline of ['\n', '\r\n', '\r', '\n\n']) {
++  const line = '甲' + newline + lock + '乙'
++  const locked = plan(line, [{ text: line, keep: [lock] }])
++  const moved = { edits: [{ id: 's1.1', text: '甲' }, { id: 's1.2', text: newline + '乙' }] }
++  assert.throws(() => apply(locked, line, moved, true), /保留句/)
++  assert.equal(apply(locked, line, moved).revisedText, '甲' + lock + newline + '乙')
++  assert.equal(apply(locked, line, { edits: [{ id: 's1.1', text: '改' + newline }] }, true).revisedText,
++    '改' + newline + lock + '乙')
++}
++const withLocks = '甲\n锁一中锁二乙'
++const both = plan(withLocks, [{ text: withLocks, keep: ['锁一', '锁二'] }])
++assert.throws(() => apply(both, withLocks, { edits: [
++  { id: 's1.1', text: '甲' }, { id: 's1.2', text: '中\n' }
++] }, true), /保留句/)
++// Moving prose within the same paragraph remains a judgement for the author.
++assert.equal(apply(both, withLocks, { edits: [{ id: 's1.2', text: '' }] }, true).revisedText, '甲\n锁一锁二乙')
+ console.log('PASS selected revision: ordered excerpts, literal locks, read-only references, unchanged CRLF/Unicode, stale and malformed patches refused.')

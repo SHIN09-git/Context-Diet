@@ -1,0 +1,38 @@
+{
+  "commit": "88516009efc4787d9c1792bbeef7644d71fa6104",
+  "patch": "e38643f84dc925fe66cca70e89301be7b080ab1ebbea517d6be2550b082f9d7d",
+  "checks": {
+    "regression": true,
+    "typecheck": true,
+    "build": true,
+    "package": true,
+    "outputs": true
+  },
+  "probes": {
+    "lf": true,
+    "lfReverse": true,
+    "crlf": true,
+    "crlfReverse": true,
+    "cr": true,
+    "crReverse": true,
+    "blank": true,
+    "blankReverse": true,
+    "twoLocks": true,
+    "multilineLock": true,
+    "allowed": true,
+    "inlineDeletion": true,
+    "normalRevision": true,
+    "blankGuard": true,
+    "stale": true,
+    "outside": true,
+    "lock": true,
+    "unknown": true,
+    "duplicate": true
+  },
+  "additional_positions": {
+    "allowed": 228,
+    "blocked": 120,
+    "withinParagraphInsertion": "allowed"
+  },
+  "reversible": true
+}

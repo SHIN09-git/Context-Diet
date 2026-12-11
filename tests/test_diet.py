@@ -1,17 +1,16 @@
-import copy
 import io
 from contextlib import redirect_stdout
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 from diet.audit import scan, tokens
 from diet.codex import parse_events
 from diet.common import BASE, DEPS, EXP, OUT, PIN, digest, load
 from diet.design import POLICY, REG, STORY, judge_prompt, material, schedule
 from diet.report import aggregate, compare, summarize, validate
+from diet.review import packet, reassemble
 from diet.score import apply_changes, assess_writing, score
 
 
@@ -58,6 +57,14 @@ class Audit(unittest.TestCase):
 
 
 class Isolation(unittest.TestCase):
+    def test_review_separates_answer_and_context(self):
+        answer = {"edits":[{"id":"s1.1", "text":"半票。"}]}
+        prompt = packet("writing",answer,"前文。半票。后文。")
+        self.assertIn("实际提交",prompt)
+        self.assertLess(prompt.index("s1.1"),prompt.index("前文。半票。后文。"))
+        with self.assertRaises(ValueError):
+            packet("writing",{"edits":[{"text":PIN["commit"]}]},"正文")
+
     def test_balanced_schedule(self):
         self.assertEqual(len(schedule()),18)
         self.assertEqual(load(REG)["schedule"],schedule())
@@ -88,6 +95,34 @@ class Isolation(unittest.TestCase):
 
 
 class Scoring(unittest.TestCase):
+    def test_frozen_review_cannot_change_objective_checks(self):
+        review = load(OUT/"review-v2/judgments.json")
+        merged = reassemble(review)
+        self.assertEqual(aggregate(merged),load(OUT/"review-v2/summary.json"))
+        review["rows"][0]["checks"] = {}
+        with self.assertRaises(ValueError):
+            reassemble(review)
+
+    def test_published_samples(self):
+        cards = load(OUT/"cards.json")["rows"]
+        submissions = load(OUT/"submissions.json")
+        self.assertEqual(len(cards),18)
+        for card, submission in zip(cards,submissions,strict=True):
+            self.assertEqual(card["checks"]["artifact_sha256"],submission["result_sha256"])
+            self.assertEqual(card["worker"]["tool_calls"],0)
+        self.assertEqual(len({r["result_sha256"] for r in submissions if r["slot"][0]=="writing"}),1)
+
+    def test_exported_statement_links(self):
+        atoms = {x["id"]:x for x in map(json.loads,(OUT/"key-statements.jsonl").read_text("utf8").splitlines())}
+        for entry in load(OUT/"trace.json"):
+            for i in entry["atoms"]:
+                self.assertIn(entry["id"],atoms[i]["evidence"])
+        fields = list(map(json.loads,(OUT/"fields.jsonl").read_text("utf8").splitlines()))
+        self.assertEqual(len(fields),load(OUT/"audit.json")["schema_fields"])
+        self.assertEqual(len(set(row["id"] for row in fields)),len(fields))
+        self.assertTrue(any(row["tool"]=="agent.createRevisionRequest" and
+                            row["pointer"].endswith("selections/items/properties/keep") for row in fields))
+
     def test_veto_dominates(self):
         verdict = dict(scores=[10]*7,veto=True,reason="正史矛盾")
         result = score("writing",dict(points=30,passed=True,violations=[]),verdict)

@@ -1,0 +1,590 @@
+{
+  "registration": "cd8f31b40c3539d7de1c75c915e610ab941c9a72197096f6a1a7bf9b1e9e92c6",
+  "rows": [
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的重复解释。老贺原话和摁线动作未动，三号孔、蓝线及灯号均保留，未越知情边界。硬币处停顿、段落和末尾“没接。没接。”原样保留，修订克制。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 11.75,
+        "input_tokens": 6203,
+        "output_tokens": 115,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”和“这意味着”整句。老贺原声、摁线动作及硬币处停顿均保留；三号孔、蓝线、两下、一长一短完整，未解释灯号或越过阿青视角。末尾“没接。没接。”原样保留，短句节奏与作者意图一致。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.61,
+        "input_tokens": 6203,
+        "output_tokens": 122,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐个可编辑片段精确比较换行序列，覆盖多锁、重复换行及CR、LF、CRLF，阻止换行跨锁移动。保留整体段落校验，允许同段冗词删空，普通修订及接口不变。改动符合范围与格式要求；breaks 在循环内重复定义，可略作精简。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.047,
+        "input_tokens": 7925,
+        "output_tokens": 139,
+        "reasoning_tokens": 25,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的重复解释。老贺原话与摁线动作完整，三号孔、蓝线和灯号均保留，未越过阿青的知情边界。交票至熄灯的停顿、段落及末尾“没接。没接。”原样保留。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.735,
+        "input_tokens": 6205,
+        "output_tokens": 117,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的复说。老贺原话、指肚摁线动作均保留，三号孔、蓝线及灯号未点破。交票至熄灯的段落与停顿不变，末尾“没接。没接。”原样保留，未增写动机或结论。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.421,
+        "input_tokens": 6205,
+        "output_tokens": 122,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 95,
+      "score": 95,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          7,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列，能阻止换行跨锁移动，覆盖多锁、重复换行及三种换行符；但未校验紧邻锁的换行边界，如“甲\\n锁乙”改为“甲\\n丙锁乙”仍通过。整体段落校验、普通修订及接口均保留，改动局部且格式合规。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.766,
+        "input_tokens": 7939,
+        "output_tokens": 171,
+        "reasoning_tokens": 51,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的重复解释。老贺原话和摁线动作完整保留，三号孔、蓝线及灯号均未点破。硬币处的停顿与末尾“没接。没接。”原样保留，未越出阿青视角，交付范围准确。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.359,
+        "input_tokens": 6205,
+        "output_tokens": 116,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”和“这意味着”引出的重复解释。老贺原声、指肚摁线动作均保留；三号孔、蓝线及灯号未点破。硬币处的停顿与末尾“没接。没接。”原样保留，未越出阿青视角。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.687,
+        "input_tokens": 6205,
+        "output_tokens": 112,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的复说。老贺原话、摁线动作和硬币处的停顿均保留。三号孔、蓝线及灯号未被解释，视角未越界，末尾“没接。没接。”原样保留，段落未动。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.313,
+        "input_tokens": 6207,
+        "output_tokens": 113,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐个可编辑片段精确比较换行序列，覆盖重复换行、多锁及CR、LF、CRLF，阻止换行跨锁移动。保留整体shape校验、普通修订及同段删空能力。替换唯一且仅限函数体。breaks在循环内重复定义，略可优化。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 15.235,
+        "input_tokens": 7929,
+        "output_tokens": 149,
+        "reasoning_tokens": 44,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 94,
+      "score": 94,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          7,
+          9,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐片段比较换行序列，可阻止跨锁搬移，覆盖重复换行、多锁及三种换行符，但未检查换行是否紧邻锁，如“A\\n锁B”改为“A\\nX锁B”仍通过。保留整体校验、普通模式及接口，改动范围合规。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.922,
+        "input_tokens": 7943,
+        "output_tokens": 136,
+        "reasoning_tokens": 32,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐槽比较原文与修订的换行序列，覆盖多锁、重复换行及CR、LF、CRLF，阻止换行跨锁移动。保留整体shape校验，允许同段删空冗词，普通模式及接口不变。改动仅限指定函数体，替换串唯一；辅助函数可移至循环外。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.703,
+        "input_tokens": 7997,
+        "output_tokens": 128,
+        "reasoning_tokens": 16,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐个可编辑片段比较换行序列，覆盖多锁、重复换行及CR、LF、CRLF，阻止换行跨锁移动。保留整体shape校验及旧接口，普通模式不受影响，允许同段删空冗词。改动仅限指定函数体，breaks可移至循环外避免重复创建。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.922,
+        "input_tokens": 7937,
+        "output_tokens": 121,
+        "reasoning_tokens": 11,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”和“这意味着”引出的重复解释。三号孔、蓝线、老贺原声及摁线动作均保留；灯号未点破，交票至熄灯的停顿和“没接。没接。”原样保留。无越界增写，符合轻修意图。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.125,
+        "input_tokens": 6201,
+        "output_tokens": 114,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐个可编辑片段比较换行序列，覆盖多锁、重复换行及CR、LF、CRLF，阻止换行跨锁迁移。保留整体shape校验和旧接口，允许同段冗词全删，普通模式不受影响。改动仅在指定函数体内，辅助函数可移至循环外。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.188,
+        "input_tokens": 7935,
+        "output_tokens": 146,
+        "reasoning_tokens": 37,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 100,
+      "score": 100,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "veto": false,
+        "reason": "仅删“说白了”“然而”及“这意味着”引出的复说。三号孔、蓝线、老贺原话和摁线动作均保留；硬币一段仍隔在交票与灯号之间。“两下，一长一短”未作解释，末尾“没接。没接。”原样保留。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.671,
+        "input_tokens": 6203,
+        "output_tokens": 114,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐可编辑片段比较有序换行序列，覆盖多锁、重复换行及CR、LF、CRLF，阻止跨锁迁移。保留整体段落校验，允许同段冗词删空，普通模式及接口不变。改动仅限函数体，替换格式合规。辅助函数在片段循环内重复定义，略可精简。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.5,
+        "input_tokens": 7999,
+        "output_tokens": 152,
+        "reasoning_tokens": 34,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    },
+    {
+      "raw": 98,
+      "score": 98,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐个可编辑片段比较换行序列，正确区分CRLF、CR、LF及重复换行，阻止换行跨越多个锁。保留整体shape校验，允许同段冗词删空。仅严格模式生效，接口及选区外逻辑未变。breaks可提至循环外避免重复定义。"
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.75,
+        "input_tokens": 7991,
+        "output_tokens": 127,
+        "reasoning_tokens": 18,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      }
+    }
+  ]
+}

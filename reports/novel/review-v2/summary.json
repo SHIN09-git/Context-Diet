@@ -1,0 +1,324 @@
+{
+  "engineering": {
+    "groups": {
+      "A": {
+        "n": 3,
+        "scores": [
+          95,
+          94,
+          98
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 95,
+        "variance": 4.333333333333333,
+        "mean_input": 39224.0,
+        "worker": {
+          "input_tokens": 117672,
+          "cached_input_tokens": 0,
+          "output_tokens": 535,
+          "reasoning_tokens": 56,
+          "elapsed_seconds": 47.172,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 23873,
+          "cached_input_tokens": 0,
+          "output_tokens": 434,
+          "reasoning_tokens": 101,
+          "elapsed_seconds": 43.438,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 90.61,
+        "distinct_artifacts": 3
+      },
+      "B": {
+        "n": 3,
+        "scores": [
+          98,
+          98,
+          98
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 98,
+        "variance": 0,
+        "mean_input": 11114.0,
+        "worker": {
+          "input_tokens": 33342,
+          "cached_input_tokens": 0,
+          "output_tokens": 571,
+          "reasoning_tokens": 31,
+          "elapsed_seconds": 42.312,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 23925,
+          "cached_input_tokens": 0,
+          "output_tokens": 429,
+          "reasoning_tokens": 94,
+          "elapsed_seconds": 42.438,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 84.75,
+        "distinct_artifacts": 3
+      },
+      "C": {
+        "n": 3,
+        "scores": [
+          98,
+          98,
+          98
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 98,
+        "variance": 0,
+        "mean_input": 9393.333333333334,
+        "worker": {
+          "input_tokens": 28180,
+          "cached_input_tokens": 3456,
+          "output_tokens": 629,
+          "reasoning_tokens": 202,
+          "elapsed_seconds": 43.219,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 23797,
+          "cached_input_tokens": 3456,
+          "output_tokens": 406,
+          "reasoning_tokens": 73,
+          "elapsed_seconds": 43.157000000000004,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 86.376,
+        "distinct_artifacts": 1
+      }
+    },
+    "comparisons": {
+      "BC": {
+        "delta": 0,
+        "additional_input": 1720.666666666666,
+        "mcv": 0.0,
+        "retain": false,
+        "retest": false
+      },
+      "AB": {
+        "delta": -3,
+        "additional_input": 28110.0,
+        "mcv": -0.10672358591248667,
+        "retain": false,
+        "retest": false
+      },
+      "AC": {
+        "delta": -3,
+        "additional_input": 29830.666666666664,
+        "mcv": -0.1005676485048943,
+        "retain": false,
+        "retest": false
+      }
+    },
+    "provisional": "C",
+    "retest": true
+  },
+  "writing": {
+    "groups": {
+      "A": {
+        "n": 3,
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 100,
+        "variance": 0,
+        "mean_input": 6819.666666666667,
+        "worker": {
+          "input_tokens": 20459,
+          "cached_input_tokens": 0,
+          "output_tokens": 288,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 36.672,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 18613,
+          "cached_input_tokens": 0,
+          "output_tokens": 350,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 37.656,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 74.328,
+        "distinct_artifacts": 1
+      },
+      "B": {
+        "n": 3,
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 100,
+        "variance": 0,
+        "mean_input": 6120.666666666667,
+        "worker": {
+          "input_tokens": 18362,
+          "cached_input_tokens": 0,
+          "output_tokens": 288,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 36.234,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 18609,
+          "cached_input_tokens": 10368,
+          "output_tokens": 346,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 37.61,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 73.844,
+        "distinct_artifacts": 1
+      },
+      "C": {
+        "n": 3,
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "successes": 3,
+        "success_rate": 1.0,
+        "hard_violations": 0,
+        "eligible": true,
+        "median": 100,
+        "variance": 0,
+        "mean_input": 5731.666666666667,
+        "worker": {
+          "input_tokens": 17195,
+          "cached_input_tokens": 0,
+          "output_tokens": 288,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 40.062,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "judge": {
+          "input_tokens": 18615,
+          "cached_input_tokens": 3456,
+          "output_tokens": 349,
+          "reasoning_tokens": 0,
+          "elapsed_seconds": 38.405,
+          "document_reads": 0,
+          "tool_calls": 0,
+          "invalid_calls": 0,
+          "revisions": 0,
+          "human_interventions": 0,
+          "api_cost": null
+        },
+        "cost_per_success": null,
+        "wall_seconds": 78.467,
+        "distinct_artifacts": 1
+      }
+    },
+    "comparisons": {
+      "BC": {
+        "delta": 0,
+        "additional_input": 389.0,
+        "mcv": 0.0,
+        "retain": false,
+        "retest": false
+      },
+      "AB": {
+        "delta": 0,
+        "additional_input": 699.0,
+        "mcv": 0.0,
+        "retain": false,
+        "retest": false
+      },
+      "AC": {
+        "delta": 0,
+        "additional_input": 1088.0,
+        "mcv": 0.0,
+        "retain": false,
+        "retest": false
+      }
+    },
+    "provisional": "C",
+    "retest": false
+  }
+}

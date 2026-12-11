@@ -1,0 +1,286 @@
+[
+  {
+    "source": "CONTRIBUTING.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "CONTRIBUTING.md",
+      "B": "CONTRIBUTING.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      },
+      "B": {
+        "mean_input": 11114.0,
+        "median_v1": 90,
+        "median_v2": 98
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "TESTING.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "TESTING.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "SECURITY.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "SECURITY.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "docs/PIPELINE_RELIABILITY.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "docs/PIPELINE_RELIABILITY.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "docs/OPEN_SOURCE_GUIDE.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "docs/OPEN_SOURCE_GUIDE.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "PUBLIC_RELEASE_CHECKLIST.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "PUBLIC_RELEASE_CHECKLIST.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "docs/AGENT_TOOL_API.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "docs/AGENT_TOOL_API.md",
+      "B": "docs/AGENT_TOOL_API.md#局部修订"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      },
+      "B": {
+        "mean_input": 11114.0,
+        "median_v1": 90,
+        "median_v2": 98
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "docs/AGENT_PROJECT_AUTHORIZATION.md",
+    "task": "engineering",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "docs/AGENT_PROJECT_AUTHORIZATION.md"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区的段落保护修复",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 39224.0,
+        "median_v1": 94,
+        "median_v2": 95
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留原文。分离贡献规范与接口指导再复验"
+  },
+  {
+    "source": "RevisionAI:system",
+    "task": "writing",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "RevisionAI:system",
+      "B": "RevisionAI:system"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区定稿去 AI 味",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 6819.666666666667,
+        "median_v1": 97,
+        "median_v2": 100
+      },
+      "B": {
+        "mean_input": 6120.666666666667,
+        "median_v1": 97,
+        "median_v2": 100
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留指引。在更复杂的多种修订任务上检验按需加载"
+  },
+  {
+    "source": "LessAiToneSkill:revision",
+    "task": "writing",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "condition_refs": {
+      "A": "LessAiToneSkill:revision",
+      "B": "LessAiToneSkill:revision"
+    },
+    "rounds": [
+      "novel-v1",
+      "review-v2"
+    ],
+    "trigger": "严格选区定稿去 AI 味",
+    "measured_individual_gain": null,
+    "measured_individual_input": null,
+    "observed_groups": {
+      "A": {
+        "mean_input": 6819.666666666667,
+        "median_v1": 97,
+        "median_v2": 100
+      },
+      "B": {
+        "mean_input": 6120.666666666667,
+        "median_v1": 97,
+        "median_v2": 100
+      }
+    },
+    "possible_downside": "增大投递量，尚未分离单份材料对质量的影响",
+    "confidence": "仅集合初筛，复评重复使用原提交",
+    "strategy": "保留指引。在更复杂的多种修订任务上检验按需加载"
+  }
+]
