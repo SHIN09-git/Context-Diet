@@ -1,0 +1,41 @@
+{
+  "source": {
+    "repository": "SHIN09-git/novel",
+    "commit": "88516009efc4787d9c1792bbeef7644d71fa6104",
+    "tree": "d3ead5b6ba4801114abc1b4f02aec9dbe0ef38ff",
+    "ref": "main",
+    "checked_on": "2026-12-12",
+    "version": "0.1.6-preview.25"
+  },
+  "files_considered": 1018,
+  "candidates": 477,
+  "markdown": 55,
+  "tools": 91,
+  "bytes": 7174824,
+  "statements": 14415,
+  "purposes": {
+    "rule": 1,
+    "documentation": 53,
+    "candidate": 362,
+    "fixture": 11,
+    "prompt": 37,
+    "descriptor": 13
+  },
+  "reviewed": 18,
+  "layers": {
+    "L3": 10991,
+    "L1": 1753,
+    "L2": 1090,
+    "L4": 413,
+    "L5": 168
+  },
+  "agents": {
+    "product": 2624,
+    "unknown": 11517,
+    "developer": 274
+  },
+  "repeats": 340,
+  "conflict_candidates": 0,
+  "estimate": "ceil(non-ASCII characters + ASCII characters / 4), not measured model input",
+  "statements_sha256": "ab06bc2e0bb42010515b52cb7a4cc12696ef5f7b6fd9d6e600ab2fe5d3046493"
+}

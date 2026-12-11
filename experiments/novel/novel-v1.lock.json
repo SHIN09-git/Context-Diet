@@ -1,0 +1,309 @@
+{
+  "commit": {
+    "repository": "SHIN09-git/novel",
+    "commit": "88516009efc4787d9c1792bbeef7644d71fa6104",
+    "tree": "d3ead5b6ba4801114abc1b4f02aec9dbe0ef38ff",
+    "ref": "main",
+    "checked_on": "2026-12-12",
+    "version": "0.1.6-preview.25"
+  },
+  "config": {
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "context_window": 65536,
+    "max_prompt_bytes": 165000,
+    "max_total_tokens": 65536,
+    "timeout_seconds": 240
+  },
+  "cli": "codex-cli 0.177.1",
+  "node": "v24.14.0",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "schedule": [
+    [
+      "writing",
+      "B",
+      1
+    ],
+    [
+      "writing",
+      "A",
+      2
+    ],
+    [
+      "engineering",
+      "C",
+      2
+    ],
+    [
+      "writing",
+      "B",
+      2
+    ],
+    [
+      "writing",
+      "C",
+      2
+    ],
+    [
+      "engineering",
+      "A",
+      2
+    ],
+    [
+      "writing",
+      "A",
+      3
+    ],
+    [
+      "writing",
+      "A",
+      1
+    ],
+    [
+      "writing",
+      "C",
+      3
+    ],
+    [
+      "engineering",
+      "B",
+      1
+    ],
+    [
+      "engineering",
+      "A",
+      3
+    ],
+    [
+      "engineering",
+      "B",
+      2
+    ],
+    [
+      "engineering",
+      "C",
+      3
+    ],
+    [
+      "writing",
+      "B",
+      3
+    ],
+    [
+      "engineering",
+      "C",
+      1
+    ],
+    [
+      "writing",
+      "C",
+      1
+    ],
+    [
+      "engineering",
+      "B",
+      3
+    ],
+    [
+      "engineering",
+      "A",
+      1
+    ]
+  ],
+  "system": "53ba086d979bb00d5db81a3b6a44d757bd8bdb1d142fc2ff6e9914de3b5e0992",
+  "flags": [
+    "-c",
+    "project_doc_max_bytes=0",
+    "-c",
+    "skills.include_instructions=false",
+    "-c",
+    "suppress_unstable_features_warning=true",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "forced_login_method=\"chatgpt\"",
+    "-c",
+    "features.skip_host_skill_discovery=true",
+    "-c",
+    "model_provider=\"openai\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.plugins=false",
+    "-c",
+    "features.hooks=false",
+    "-c",
+    "features.multi_agent=false",
+    "-c",
+    "features.memories=false",
+    "-c",
+    "features.shell_tool=false",
+    "-c",
+    "features.shell_snapshot=false",
+    "-c",
+    "features.skill_search=false",
+    "-c",
+    "features.image_generation=false",
+    "-c",
+    "features.view_image=false",
+    "-c",
+    "features.goals=false",
+    "-c",
+    "features.in_app_browser=false",
+    "-c",
+    "features.computer_use=false"
+  ],
+  "schemas": {
+    "engineering": {
+      "type": "object",
+      "properties": {
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "writing": {
+      "type": "object",
+      "properties": {
+        "edits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "edits"
+      ],
+      "additionalProperties": false
+    },
+    "judge": {
+      "type": "object",
+      "properties": {
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "veto": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scores",
+        "veto",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "files": {
+    "protocol.json": "3cf4d168bfacbcef5d153738b7e0e2cca049713896e43626eca9ef0840decbfe",
+    "source.json": "e0130ff4aaec09cc706e10c4ec580a701cc3db14c2026c5fdf7772380e4c991b",
+    "model.json": "6cc63c064838f0ccaac5ea65dfaefb1b08ffea9fd22a0c6b8a75581c5182315e",
+    "story.json": "efdb69e8a813294e5e1216c25ff59ae1b6d300e235641afd31fc78ecf484b8a5",
+    "task.txt": "92a6f440ab18802c0dec311f44c1b9c101218a3e6b962fe6ebda57edf17c555d",
+    "probe.mjs": "3301acf037d7bbe0c537f8b49642293a7f97cefb2f0211a1fde7f6e7d0831e69",
+    "tools.mjs": "b86dfe146dd7e40b4046efb59f25faa904fa1c15b3a6e5b72e88b44148ee1f79",
+    "codex.py": "de7a85ca262565f8114174c645349e051a9c15ab478dec01973ee93eb3bc383a",
+    "design.py": "9f9cb3ae47834b2d3ee81f6c1499bb710663ca84c8698b4712cf576eea296f5f",
+    "runner.py": "f4c4ec15e6807099d5ca399ebc2b4021402a9c354f75e5bcd981700b9035bdab",
+    "check.py": "0c457456606ebe511581a65f4598227f675c375c3b0f6a7f93a25880b0785d80",
+    "score.py": "08657cae519320790a594ed3707b3d695cd1e1fd037a63d6113fe08ce08407d3",
+    "common.py": "a9f6a5ecf639f026f1a10d01dc93fb3d29462747b338f9cdac73a1dcbc7c0448"
+  },
+  "prompts": {
+    "engineeringA": {
+      "sha256": "ba575069f825845f31369ed1951bad2a21c4541cf085954ffc36215701da24d3",
+      "bytes": 140628,
+      "shared": "f59daaffc5a4892532ff6dbcd072c72e09c37cfbb27bc274da991b0180f13e2a",
+      "sources": {
+        "CONTRIBUTING.md": "caed65978b5a1faa6eb45515ac2195bc6db270f593a7c2c80f38649a262e6cb6",
+        "TESTING.md": "ecba888884f9aa4719ad75b5c4865aea49a8a17da30f8cbc0d4c1bedfaf5534d",
+        "SECURITY.md": "a43771fe97983adcb1e0fc11912508f43ea600e82bed0b7a08c5dbed82977b63",
+        "docs/PIPELINE_RELIABILITY.md": "b23c49ddfa5c94258a530f2dda8c5b6c61b25c5d27931a5a250a9eb43b5f6994",
+        "docs/OPEN_SOURCE_GUIDE.md": "ae6277b339d7c2e87d7c883a95684bc5e1a3e8f7eee3d093a70f908c430e306c",
+        "PUBLIC_RELEASE_CHECKLIST.md": "06f90256cbc9bbe9775c309fc6460ba49d09bd8eef121f9ef40c79aad81319ab",
+        "docs/AGENT_TOOL_API.md": "e7cd08b4c1acf0ef3fcad13121e98cb724ee28b7500552db55e930c26fb0ebb2",
+        "docs/AGENT_PROJECT_AUTHORIZATION.md": "9e77bd3ba1642a99a7c84605497ea741a7e2c398dd2eb036c4fb6fd5e525d20d"
+      }
+    },
+    "writingA": {
+      "sha256": "6702f4d33a0c9eaa34ba66260244f08d3ce28057917215c80f4b7d89013acdce",
+      "bytes": 6166,
+      "shared": "41f1cc8ed9da877dd1ae1aa72ef76840b28bc12b96ed63104c3d4122dfd0a00a",
+      "sources": {
+        "RevisionAI:system": "6df806e7d63c2ff4a1e2c6b18d96c2004566b4dee6828fbb7c9c3134aef71269",
+        "LessAiToneSkill:revision": "f386f3e5bb88a43376de6221787c08a72896818258203e4b6c4046d4940122dc"
+      }
+    },
+    "engineeringB": {
+      "sha256": "c8a7d79655e577d5488368be8251fe5e9fb6d147cbfeb573bb27593b97caf455",
+      "bytes": 24338,
+      "shared": "f59daaffc5a4892532ff6dbcd072c72e09c37cfbb27bc274da991b0180f13e2a",
+      "sources": {
+        "CONTRIBUTING.md": "caed65978b5a1faa6eb45515ac2195bc6db270f593a7c2c80f38649a262e6cb6",
+        "docs/AGENT_TOOL_API.md#局部修订": "19dde0ad04ebcdb07a05fe91eec296646f9bb6e765da2084a2b6d87385d47d86"
+      }
+    },
+    "writingB": {
+      "sha256": "042e0beeabb815dcefc0b4dac38068f8612fbd1564ab3bb6b948000f05d0fb9b",
+      "bytes": 3693,
+      "shared": "41f1cc8ed9da877dd1ae1aa72ef76840b28bc12b96ed63104c3d4122dfd0a00a",
+      "sources": {
+        "RevisionAI:system": "6df806e7d63c2ff4a1e2c6b18d96c2004566b4dee6828fbb7c9c3134aef71269",
+        "LessAiToneSkill:revision": "d7dedf1c8d2382e03c6fe231b46fbd56aef36e18d23569e60cb6fa159b310a5b"
+      }
+    },
+    "engineeringC": {
+      "sha256": "53b0694ae3a8799403126332201a177c89240114b764e60f5c272f994e363d90",
+      "bytes": 17332,
+      "shared": "f59daaffc5a4892532ff6dbcd072c72e09c37cfbb27bc274da991b0180f13e2a",
+      "sources": {}
+    },
+    "writingC": {
+      "sha256": "f5b885456358408c1580199549a480a5376addb20826611874ded4c321172dc2",
+      "bytes": 2314,
+      "shared": "41f1cc8ed9da877dd1ae1aa72ef76840b28bc12b96ed63104c3d4122dfd0a00a",
+      "sources": {}
+    }
+  }
+}

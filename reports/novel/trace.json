@@ -1,0 +1,572 @@
+[
+  {
+    "id": "D01",
+    "source": {
+      "path": "CONTRIBUTING.md",
+      "line": 47,
+      "anchor": "AI 输出写入项目数据前必须先校验和 normalize",
+      "line_hash": "31809bb966e32d41"
+    },
+    "layer": "L1",
+    "agent": "developer",
+    "action": "ENFORCE",
+    "reason": "局部修订返回值已检查，不能外推到全部写入口",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/services/ai/RevisionAI.ts",
+        "line": 74,
+        "anchor": "value => applySelectedEdits",
+        "line_hash": "04eba64b46d05230"
+      },
+      {
+        "path": "src/agent/revision/agentRevisionGeneration.ts",
+        "line": 85,
+        "anchor": "if (plan) inspectSelectedRevision",
+        "line_hash": "9d42f4d12726d2e6"
+      },
+      {
+        "path": "scripts/validate-selected-revision-contract.mjs",
+        "line": 36,
+        "anchor": "s9.3",
+        "line_hash": "ff0b62f4b4385330"
+      }
+    ],
+    "atoms": [
+      "ab388782067abca5-1"
+    ]
+  },
+  {
+    "id": "D02",
+    "source": {
+      "path": "CONTRIBUTING.md",
+      "line": 26,
+      "anchor": "npm run typecheck",
+      "line_hash": "982c1455e5e73c8c"
+    },
+    "layer": "L3",
+    "agent": "developer",
+    "action": "KEEP",
+    "reason": "贡献者也需要本地复现命令，CI 只能检测",
+    "enforcement": "detection",
+    "evidence": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 27,
+        "anchor": "run: npm run typecheck",
+        "line_hash": "e9a0ba29c4fb0b32"
+      },
+      {
+        "path": "package.json",
+        "line": 20,
+        "anchor": "\"typecheck\":",
+        "line_hash": "0b181989b59e54e3"
+      }
+    ],
+    "atoms": [
+      "d85f1bdd31972c38-1"
+    ]
+  },
+  {
+    "id": "D03",
+    "source": {
+      "path": "CONTRIBUTING.md",
+      "line": 27,
+      "anchor": "npm test",
+      "line_hash": "328e123c63857fd8"
+    },
+    "layer": "L3",
+    "agent": "developer",
+    "action": "KEEP",
+    "reason": "相同命令还在测试指南中，使用者不同",
+    "enforcement": "detection",
+    "evidence": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 30,
+        "anchor": "run: npm test",
+        "line_hash": "203e3254f6dcc3e4"
+      },
+      {
+        "path": "TESTING.md",
+        "line": 15,
+        "anchor": "npm.cmd test",
+        "line_hash": "260c31c71ac72500"
+      }
+    ],
+    "atoms": [
+      "1b9ac3aeef3c8922-1"
+    ]
+  },
+  {
+    "id": "D04",
+    "source": {
+      "path": "CONTRIBUTING.md",
+      "line": 28,
+      "anchor": "npm run build",
+      "line_hash": "16c0e4305ac213df"
+    },
+    "layer": "L3",
+    "agent": "developer",
+    "action": "KEEP",
+    "reason": "构建不保证业务正确",
+    "enforcement": "detection",
+    "evidence": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 33,
+        "anchor": "run: npm run build",
+        "line_hash": "f36d39c570409674"
+      },
+      {
+        "path": "package.json",
+        "line": 12,
+        "anchor": "\"build\": \"tsc",
+        "line_hash": "5b5e457f7ce891d0"
+      }
+    ],
+    "atoms": [
+      "09c5e682ac2eb71f-1"
+    ]
+  },
+  {
+    "id": "D05",
+    "source": {
+      "path": "TESTING.md",
+      "line": 7,
+      "anchor": "这里使用的故事内容均为 synthetic test data",
+      "line_hash": "4cd04e6d0fd7cea8"
+    },
+    "layer": "L5",
+    "agent": "developer",
+    "action": "PROTECT",
+    "reason": "fixture 作为回归依据，禁止用真实作品替换",
+    "enforcement": "none",
+    "evidence": [
+      {
+        "path": "scripts/fixtures/agent-selected-revision.mjs",
+        "line": 40,
+        "anchor": "const projectId",
+        "line_hash": "aba8634f704adac9"
+      }
+    ],
+    "atoms": [
+      "a32e4523cf032c1f-1"
+    ]
+  },
+  {
+    "id": "P01",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 27,
+      "anchor": "只读工具必须只读打开现有数据",
+      "line_hash": "4ffb39a629e98aa6"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "SQLite 存在只读打开路径，未检查每条工具分派",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/storage/SqliteStorageService.ts",
+        "line": 76,
+        "anchor": "readonly: true, fileMustExist: true",
+        "line_hash": "dc3ca15b6e49cecd"
+      },
+      {
+        "path": "src/storage/sqlite/sqliteLibrary.ts",
+        "line": 23,
+        "anchor": "readonly: true",
+        "line_hash": "1b7f3e40a0e3b8ff"
+      }
+    ],
+    "atoms": [
+      "9bb44d4052619f5e-1"
+    ]
+  },
+  {
+    "id": "P02",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 25,
+      "anchor": "归档作品仍可读取，恢复后才能继续写作",
+      "line_hash": "4101f0dc4b3181be"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "已有归档写入检查，确认分派覆盖率之前保留",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/agent/tools/agentArchiveGuard.ts",
+        "line": 15,
+        "anchor": "assertProjectWritable(data",
+        "line_hash": "c728338d3ac27112"
+      },
+      {
+        "path": "docs/AGENT_PROJECT_AUTHORIZATION.md",
+        "line": 21,
+        "anchor": "继续写作或修订前需先恢复",
+        "line_hash": "785077323fde5c01"
+      }
+    ],
+    "atoms": [
+      "33cb7d22b4a0040d-1"
+    ]
+  },
+  {
+    "id": "P03",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 22,
+      "anchor": "不能把自填 `confirm`",
+      "line_hash": "6642a9bdd1394fe7"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "INVESTIGATE",
+    "reason": "旧项目普通确认与已启用授权的提交有不同前置条件。不能把 confirm 当授权，也不能声称所有旧路径都禁用确认",
+    "enforcement": "conditional",
+    "evidence": [
+      {
+        "path": "docs/AGENT_PROJECT_AUTHORIZATION.md",
+        "line": 57,
+        "anchor": "没有启用过全库管理权",
+        "line_hash": "279dda545120190f"
+      },
+      {
+        "path": "src/agent/revision/agentRevisionCommits.ts",
+        "line": 176,
+        "anchor": "requiresGrant: preview",
+        "line_hash": "c18b4fd185cf3118"
+      },
+      {
+        "path": "src/agent/tools/agentRevisionToolDefinitions.ts",
+        "line": 107,
+        "anchor": "confirm is not authority",
+        "line_hash": "0a5e5d2207f82ad8"
+      }
+    ],
+    "atoms": [
+      "b4a78e5bba8ae137-1"
+    ]
+  },
+  {
+    "id": "P04",
+    "source": {
+      "path": "docs/AGENT_TOOL_API.md",
+      "line": 83,
+      "anchor": "两者不要同时传",
+      "line_hash": "6ee1911b90288cd9"
+    },
+    "layer": "L2",
+    "agent": "product",
+    "action": "GENERATE",
+    "reason": "start 和 occurrence 互斥。参数表可从 Schema 生成，示例仍有用途",
+    "enforcement": "schema+runtime",
+    "evidence": [
+      {
+        "path": "src/agent/tools/agentRevisionToolDefinitions.ts",
+        "line": 18,
+        "anchor": "not: { required: ['start', 'occurrence']",
+        "line_hash": "a133ee2438c76a75"
+      },
+      {
+        "path": "src/services/revision/selectedRevision.ts",
+        "line": 19,
+        "anchor": "start 与原文不符",
+        "line_hash": "670af17f542fb69c"
+      },
+      {
+        "path": "scripts/validate-selected-revision-contract.mjs",
+        "line": 27,
+        "anchor": "start: src.indexOf(last), occurrence",
+        "line_hash": "17df4e12d298f54e"
+      }
+    ],
+    "atoms": [
+      "552ecaa17885f5a5-1"
+    ]
+  },
+  {
+    "id": "P05",
+    "source": {
+      "path": "docs/AGENT_TOOL_API.md",
+      "line": 83,
+      "anchor": "不能与 `selections` 混用",
+      "line_hash": "6ee1911b90288cd9"
+    },
+    "layer": "L2",
+    "agent": "product",
+    "action": "GENERATE",
+    "reason": "旧范围与严格选区互斥",
+    "enforcement": "schema+runtime",
+    "evidence": [
+      {
+        "path": "src/agent/tools/agentRevisionToolDefinitions.ts",
+        "line": 66,
+        "anchor": "not: { required: ['targetRange', 'selections']",
+        "line_hash": "16e732cc90aaba82"
+      },
+      {
+        "path": "src/agent/revision/agentRevisionCandidates.ts",
+        "line": 36,
+        "anchor": "targetRange 和 selections 不能同时使用",
+        "line_hash": "9b94a68ab0cdc85c"
+      }
+    ],
+    "atoms": [
+      "d0d35483cfee3cda-1"
+    ]
+  },
+  {
+    "id": "P06",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 29,
+      "anchor": "用 `keep` 锁定原句",
+      "line_hash": "4e32a6b0d6e90b8d"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "重新拼接保护字面内容，不能推断锁定对白仍在同一段",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/shared/types/revision.ts",
+        "line": 40,
+        "anchor": "keep: string[]",
+        "line_hash": "6476b90b62358328"
+      },
+      {
+        "path": "src/services/revision/selectedRevision.ts",
+        "line": 127,
+        "anchor": "literal(p.text)",
+        "line_hash": "dd52acc8320df119"
+      },
+      {
+        "path": "scripts/validate-selected-revision-contract.mjs",
+        "line": 42,
+        "anchor": "私自修改",
+        "line_hash": "28e01cd8e3b2799e"
+      }
+    ],
+    "atoms": [
+      "50d3b412f627a854-1"
+    ]
+  },
+  {
+    "id": "P07",
+    "source": {
+      "path": "docs/AGENT_TOOL_API.md",
+      "line": 80,
+      "anchor": "多选区使用全章审稿",
+      "line_hash": "b9feb1a81e48afef"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "已存在运行时限制。保留操作引导避免无效调用",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/agent/revision/agentRevisionSelection.ts",
+        "line": 35,
+        "anchor": "ranges.length !== 1",
+        "line_hash": "2c158a549a20530a"
+      },
+      {
+        "path": "src/agent/tools/agentRevisionToolDefinitions.ts",
+        "line": 38,
+        "anchor": "multiple strict selections",
+        "line_hash": "74665c825545b0ee"
+      }
+    ],
+    "atoms": [
+      "d47eadf97af3a3c1-1"
+    ]
+  },
+  {
+    "id": "P08",
+    "source": {
+      "path": "docs/AGENT_TOOL_API.md",
+      "line": 79,
+      "anchor": "记下 `selectionDiffHash`",
+      "line_hash": "c6d94da318eafd97"
+    },
+    "layer": "L3",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "指纹绑定不证明读者实际理解差异",
+    "enforcement": "runtime",
+    "evidence": [
+      {
+        "path": "src/agent/revision/agentRevisionSelection.ts",
+        "line": 26,
+        "anchor": "selectionDiffHash !== expected",
+        "line_hash": "8bbe69bcc58c1ce1"
+      },
+      {
+        "path": "src/agent/revision/agentRevisionCandidates.ts",
+        "line": 157,
+        "anchor": "requireSelectionDiff(",
+        "line_hash": "f889bee2eca5e51c"
+      }
+    ],
+    "atoms": [
+      "c25c5bc4904504c8-1"
+    ]
+  },
+  {
+    "id": "P09",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 33,
+      "anchor": "默认不在初稿生成阶段调用",
+      "line_hash": "2cda089d3ade60bb"
+    },
+    "layer": "L3",
+    "agent": "product",
+    "action": "LAZY_LOAD",
+    "reason": "只在适用的修订入口加载，独立审稿另有适配",
+    "enforcement": "conditional",
+    "evidence": [
+      {
+        "path": "src/services/ai/RevisionAI.ts",
+        "line": 39,
+        "anchor": "? LESS_AI_TONE_REVISION_GUIDANCE",
+        "line_hash": "1ec5a64fd26a7e71"
+      },
+      {
+        "path": "src/services/ai/LessAiToneSkill.ts",
+        "line": 29,
+        "anchor": "LESS_AI_TONE_REVIEW_GUIDANCE",
+        "line_hash": "217f019395c2f69f"
+      }
+    ],
+    "atoms": [
+      "11e4f93c8595d22f-1"
+    ]
+  },
+  {
+    "id": "P10",
+    "source": {
+      "path": "src/services/ai/LessAiToneSkill.ts",
+      "line": 12,
+      "anchor": "对话位置不变",
+      "line_hash": "e21ae3ddf1c5deba"
+    },
+    "layer": "L1",
+    "agent": "product",
+    "action": "ENFORCE",
+    "reason": "严格选区的现有段落检查覆盖整体形状。应另验锁定对白所在段，未锁对白由人审",
+    "enforcement": "partial",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "line": 39,
+        "anchor": "引用和对话位置",
+        "line_hash": "e13d5d13efbab3e9"
+      },
+      {
+        "path": "src/services/revision/selectedRevision.ts",
+        "line": 104,
+        "anchor": "JSON.stringify(shape(range.text))",
+        "line_hash": "8d057e3054c9d0ba"
+      },
+      {
+        "path": "scripts/validate-selected-revision-contract.mjs",
+        "line": 46,
+        "anchor": "s1.1', text: '她\\n走。",
+        "line_hash": "12d821fdec926f60"
+      }
+    ],
+    "atoms": [
+      "33a28ec42842567b-1"
+    ]
+  },
+  {
+    "id": "P11",
+    "source": {
+      "path": "src/services/ai/LessAiToneSkill.ts",
+      "line": 10,
+      "anchor": "作者真实的句长",
+      "line_hash": "5be52cec1410d377"
+    },
+    "layer": "L4",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "保留作者声音需要判断，不能用句长阈值推断",
+    "enforcement": "none",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "line": 37,
+        "anchor": "作者真实的标点",
+        "line_hash": "8dd999efe55b67bf"
+      },
+      {
+        "path": "src/services/ai/RevisionAI.ts",
+        "line": 39,
+        "anchor": "? LESS_AI_TONE_REVISION_GUIDANCE",
+        "line_hash": "1ec5a64fd26a7e71"
+      }
+    ],
+    "atoms": [
+      "870f93d9d73b9129-1"
+    ]
+  },
+  {
+    "id": "P12",
+    "source": {
+      "path": "src/services/ai/RevisionAI.ts",
+      "line": 37,
+      "anchor": "保留故事事实和伏笔边界",
+      "line_hash": "34239e42a4741e34"
+    },
+    "layer": "L4",
+    "agent": "product",
+    "action": "KEEP",
+    "reason": "模型指导与事实核对各有作用，应用器只校验局部结构",
+    "enforcement": "none",
+    "evidence": [
+      {
+        "path": "src/services/revision/selectedRevision.ts",
+        "line": 110,
+        "anchor": "inspectSelectedRevision(plan, source, revisedText",
+        "line_hash": "81a41e678f63527b"
+      }
+    ],
+    "atoms": [
+      "e165d8f857865b88-1"
+    ]
+  },
+  {
+    "id": "P13",
+    "source": {
+      "path": "AGENTS.md",
+      "line": 47,
+      "anchor": "Use the registered",
+      "line_hash": "e319c42868630c7b"
+    },
+    "layer": "L3",
+    "agent": "product",
+    "action": "INVESTIGATE",
+    "reason": "英语摘要与中文局部同义。若客户端已注入中文，可测试仅去掉重复注入。保留文件内的英文入口",
+    "enforcement": "none",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "line": 7,
+        "anchor": "优先使用已注册",
+        "line_hash": "2ca26add9dc61290"
+      }
+    ],
+    "atoms": [
+      "54db9eb0c2380fbe-1"
+    ]
+  }
+]

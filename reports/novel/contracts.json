@@ -1,0 +1,1010 @@
+{
+  "agent.listAvailableChannels": {
+    "risk": "read",
+    "description": "List registered chat channels and the local Codex CLI option for a failed model step. No library read, credential disclosure, balance check or model call.",
+    "required": [],
+    "schema_hash": "5c2d4aec93d43a7a87b2f4298fdb63114f0a171719f133662c29688fa0b2e219",
+    "schema_bytes": 248,
+    "schema_tokens_estimate": 62
+  },
+  "agent.previewChapterAcceptance": {
+    "risk": "write_preview",
+    "description": "Bind an explicit director acceptance decision to the exact current draft, reports and target chapter. Preview only. Acceptance may disagree with a review without claiming it passed.",
+    "required": [
+      "projectId",
+      "operationId",
+      "agentRunId",
+      "jobId",
+      "draftId",
+      "mode",
+      "reason"
+    ],
+    "schema_hash": "bb1ceeef6d1ab579cf2c3f2d3f5bd509dded98db2b6f1c9560d27002de6abdc4",
+    "schema_bytes": 833,
+    "schema_tokens_estimate": 209
+  },
+  "agent.applyChapterAcceptance": {
+    "risk": "write_commit",
+    "description": "Commit the exact acceptance preview under an active author-issued project grant. Creates a version; does not apply memory candidates. Repeated calls are idempotent.",
+    "required": [
+      "projectId",
+      "previewId",
+      "expectedPreviewHash"
+    ],
+    "schema_hash": "0160ad828bc532920c3752194e35d35211ff49e1d00a4d6c21475e0af01296ee",
+    "schema_bytes": 546,
+    "schema_tokens_estimate": 137
+  },
+  "agent.previewChapterSettlement": {
+    "risk": "write_preview",
+    "description": "Preview one reviewed chapter commit, optional final title and explicit decisions for candidates from this exact draft. Empty decisions leave all pending.",
+    "required": [
+      "projectId",
+      "agentRunId",
+      "jobId",
+      "draftId",
+      "operationId",
+      "reason",
+      "decisions"
+    ],
+    "schema_hash": "fab3842c5906dcef608bc2017cc01517840b6d24cb0daa3a0883775c9f96c29b",
+    "schema_bytes": 5802,
+    "schema_tokens_estimate": 1451
+  },
+  "agent.applyChapterSettlement": {
+    "risk": "write_commit",
+    "description": "Apply the exact preview under the current grant as a single atomic write. Returns chapter and candidate receipts; retry does not reapply.",
+    "required": [
+      "projectId",
+      "previewId",
+      "expectedPreviewHash"
+    ],
+    "schema_hash": "0e0d10a99d51b959b7817d2e1e27ffc3492540c5be22dfd238c31b1a84df8773",
+    "schema_bytes": 540,
+    "schema_tokens_estimate": 135
+  },
+  "agent.getChapterTask": {
+    "risk": "read",
+    "description": "Read the complete editable chapter task and exact source references. Defaults to the latest job for chapterOrder; pass sourceJobId or sourceSnapshotId for an exact source.",
+    "required": [],
+    "schema_hash": "8b0d3045521fc95cd259a101c6f0d621e251296d36ef0f6300d2c86863ec2c35",
+    "schema_bytes": 603,
+    "schema_tokens_estimate": 151
+  },
+  "agent.previewChapterTaskEdit": {
+    "risk": "write_preview",
+    "description": "Preview a chapter-task replacement through the same deterministic W06 service as the UI. Creates no records and calls no model. Returns impact, immutable operation hash, authorization action metadata and the next pipeline command.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "chapterOrder",
+      "task",
+      "budgetMode",
+      "budgetMaxTokens",
+      "pipelineMode"
+    ],
+    "schema_hash": "f45640a40b8fb7e657ec46e786194e98c2a3fbb79e3bd5f9b0dba1aeaa7e75ea",
+    "schema_bytes": 2787,
+    "schema_tokens_estimate": 698
+  },
+  "agent.applyChapterTaskEdit": {
+    "risk": "write_commit",
+    "description": "Apply an exact previewed chapter-task edit under an active author-issued edit_chapter_task grant. Creates a new idle job while preserving the source run, draft and manual snapshot. This only saves deterministic context and never starts AI.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "chapterOrder",
+      "task",
+      "budgetMode",
+      "budgetMaxTokens",
+      "pipelineMode",
+      "expectedPreviewHash",
+      "expectedRevision"
+    ],
+    "schema_hash": "ccb8433cc816d436432fd73e481cbd94908e803349c61aef1e8c368c0804ae10",
+    "schema_bytes": 3002,
+    "schema_tokens_estimate": 752
+  },
+  "agent.previewChapterTitleRename": {
+    "risk": "write_preview",
+    "description": "Read-only preview of one or more official chapter titles. manual uses the entered title, keep preserves the original chapter-number prefix, strip removes it. Returns every chapter order, old/new title, current grant and storage revision. Never calls AI.",
+    "required": [
+      "projectId",
+      "operationId",
+      "prefixMode",
+      "edits"
+    ],
+    "schema_hash": "49ff7817681e4cc2a664944c4ea2c9d1d77ada17bf84af1dd305b2cc9708d7d7",
+    "schema_bytes": 738,
+    "schema_tokens_estimate": 185
+  },
+  "agent.applyChapterTitleRename": {
+    "risk": "write_commit",
+    "description": "Commit the exact preview (previewHash as expectedPreviewHash) under one current manage_chapters grant covering every chapter. Reuse the operationId and original preview on retry. Title changes and receipt are atomic.",
+    "required": [
+      "projectId",
+      "operationId",
+      "prefixMode",
+      "edits",
+      "expectedRevision",
+      "expectedPreviewHash"
+    ],
+    "schema_hash": "c47ba4238c76d3d3234f50e46faf1287b8d1a9de24a8c0fed94664001c7c3d91",
+    "schema_bytes": 884,
+    "schema_tokens_estimate": 221
+  },
+  "agent.getChapterTitleHistory": {
+    "risk": "read",
+    "description": "Read official title rename receipts, newest first. Filter by chapterId to see just its old and new titles, without reading prose.",
+    "required": [
+      "projectId"
+    ],
+    "schema_hash": "51b7ce9ecf89477cd8bcf6b6d9b9ab08116f25a7acbfe7f8210a606238feb803",
+    "schema_bytes": 440,
+    "schema_tokens_estimate": 110
+  },
+  "agent.getWorldRecords": {
+    "risk": "read",
+    "description": "Read one project-scoped world collection with stable pagination. Compact is the default; detail=full returns the complete permitted record fields. No reports or inferred canon are generated.",
+    "required": [
+      "entity"
+    ],
+    "schema_hash": "4db41ffde373e08014ae7d04809ee3e9d76fc57f78a84706175ea90bc4c84d3a",
+    "schema_bytes": 616,
+    "schema_tokens_estimate": 154
+  },
+  "agent.getWorldRecord": {
+    "risk": "read",
+    "description": "Read one project-scoped world record. For a character, cardReview summarizes human review and confirmed facts. detail=full adds short evidence excerpts and chapter locators. Reads do not mark cards reviewed.",
+    "required": [
+      "entity",
+      "id"
+    ],
+    "schema_hash": "ad82ce2bf12700e6dff20fecaf0a09d41e92fb2c530cb516f5d17203ddcff2d7",
+    "schema_bytes": 675,
+    "schema_tokens_estimate": 169
+  },
+  "agent.getWorldActionReceipt": {
+    "risk": "read",
+    "description": "Read one persisted world-management receipt by operationId, including the authorized before/after audit snapshot. Compact is the default; request detail=full only when needed.",
+    "required": [
+      "operationId"
+    ],
+    "schema_hash": "faf92b1eb3a0f39be3ce782d2268c48be6c657c99d539eca31431c556833c65a",
+    "schema_bytes": 382,
+    "schema_tokens_estimate": 96
+  },
+  "agent.getWorldActionHistory": {
+    "risk": "read",
+    "description": "Read project-scoped persisted world-management receipts with stable pagination. Compact output preserves identifiers, enums, fingerprints, and audit links.",
+    "required": [],
+    "schema_hash": "498fb3a84b0bac9e2fc1ba6834c61a315a113f27ac12901c882b15e87cc697e0",
+    "schema_bytes": 441,
+    "schema_tokens_estimate": 111
+  },
+  "agent.previewWorldAction": {
+    "risk": "write_preview",
+    "description": "Preview a strict allowlisted world-management action. The source must be an explicit agent_director action; AI detection or review output cannot become canon by itself. Return fingerprint is required for apply.",
+    "required": [
+      "entity",
+      "action",
+      "operationId",
+      "source"
+    ],
+    "schema_hash": "20231e0bc8909e1edfefb526756906b7a502c0e3cd9f4e588cc8031a1e3d740b",
+    "schema_bytes": 6887,
+    "schema_tokens_estimate": 1723
+  },
+  "agent.applyWorldAction": {
+    "risk": "write_commit",
+    "description": "Apply a previewed world-management action under an active author-issued project-wide edit_world grant. The handler derives the project and omits chapter scope; no caller acknowledgement can authorize a write. Reuse operationId for exact retries; no delete operation exists.",
+    "required": [
+      "entity",
+      "action",
+      "operationId",
+      "source",
+      "expectedFingerprint"
+    ],
+    "schema_hash": "6413e4b130259a59c8af4e5cf43198c80a7c4cd82c99c0e017e0d77fa59c356b",
+    "schema_bytes": 6909,
+    "schema_tokens_estimate": 1728
+  },
+  "agent.getStoryBible": {
+    "risk": "read",
+    "description": "Read the saved Story Bible. Compact gives populated fields and short excerpts; detail=full returns all saved Bible fields, without prompt compression.",
+    "required": [],
+    "schema_hash": "843a12ef67800ee5e682af0ece0197fdcbe161e915479a5b9b3753eb26f93fc4",
+    "schema_bytes": 385,
+    "schema_tokens_estimate": 97
+  },
+  "agent.getStageSummaries": {
+    "risk": "read",
+    "description": "List saved stage summaries, newest chapter range first. Filter by overlapping chapter range or exact summaryId. Set detail=full for complete saved fields, including legacy notes.",
+    "required": [],
+    "schema_hash": "231b24367c97847452a17404ce2d88a9b9bc838e45a833cb4804600766f624e1",
+    "schema_bytes": 792,
+    "schema_tokens_estimate": 198
+  },
+  "agent.listBookCreationSlots": {
+    "risk": "read",
+    "description": "List unused one-book reservations authorized in the desktop book list. Does not grant access or create a book.",
+    "required": [],
+    "schema_hash": "a7c665e18decb524e78f307153aa99b9866fa648511e98bf4965f5ff80a9e9a9",
+    "schema_bytes": 168,
+    "schema_tokens_estimate": 42
+  },
+  "agent.createProject": {
+    "risk": "write_commit",
+    "description": "Open a new book with library management rights (omit projectId), or use a one-book reservation. The author grant continues to cover the created book. Reuse operationId to replay.",
+    "required": [
+      "operationId",
+      "reason",
+      "name"
+    ],
+    "schema_hash": "5744adf1d699ec194e41c4b96990d843df6f775598c2d2901b974e22263fb659",
+    "schema_bytes": 930,
+    "schema_tokens_estimate": 233
+  },
+  "agent.previewBookReferenceEdit": {
+    "risk": "read",
+    "description": "Preview a Story Bible update, stage-summary create/update or inverse of a recorded edit. For restore pass restoreOperationId instead of entity/patch; later edits are never replaced implicitly.",
+    "required": [
+      "operationId",
+      "reason"
+    ],
+    "schema_hash": "b6d4fb1ab6d8b8d6eff808917b5a4cd44ed80d16fe9bb7e84e4efb4a1ef50ee5",
+    "schema_bytes": 1201,
+    "schema_tokens_estimate": 301
+  },
+  "agent.applyBookReferenceEdit": {
+    "risk": "write_commit",
+    "description": "Apply an exact Book Reference preview under the author grant. Writes the saved text and its before/after receipt together; no model call.",
+    "required": [
+      "operationId",
+      "reason",
+      "expectedFingerprint"
+    ],
+    "schema_hash": "435e29c5b77b88be3a0be9fc41d895e71b6256ec3aab848c1d30965b0e3eb27b",
+    "schema_bytes": 1065,
+    "schema_tokens_estimate": 267
+  },
+  "agent.getLibraryAuthorization": {
+    "risk": "read",
+    "description": "Check whether the desktop author granted library management for the current data file. Cannot grant or revoke.",
+    "required": [],
+    "schema_hash": "a7c665e18decb524e78f307153aa99b9866fa648511e98bf4965f5ff80a9e9a9",
+    "schema_bytes": 168,
+    "schema_tokens_estimate": 42
+  },
+  "agent.getLibraryActionHistory": {
+    "risk": "read",
+    "description": "List signed-off Agent project creation, metadata edits, archives and restores across the library. Read one exact receipt with agent.getWorldActionReceipt.",
+    "required": [],
+    "schema_hash": "7343e4c8265ef4f80348da21c434d0eca8e6898f309469cac5d899d9ee6c0705",
+    "schema_bytes": 347,
+    "schema_tokens_estimate": 87
+  },
+  "agent.previewProjectAction": {
+    "risk": "read",
+    "description": "Preview an update to project metadata, an archive, a restore, or a revert of a previous project action. Archives retain all manuscript, versions and runs. Read-only and never uses AI.",
+    "required": [
+      "action",
+      "operationId",
+      "reason"
+    ],
+    "schema_hash": "3089d826e02f71785c43fc63ee1ee2150ec29a6fae3b2e0bbd1db1dc4c7b8eaf",
+    "schema_bytes": 745,
+    "schema_tokens_estimate": 187
+  },
+  "agent.applyProjectAction": {
+    "risk": "write_commit",
+    "description": "Apply the exact project preview under active library rights. Use patch for update; use restoreOperationId for revert. The project and before/after receipt are saved atomically.",
+    "required": [
+      "action",
+      "operationId",
+      "reason",
+      "expectedFingerprint"
+    ],
+    "schema_hash": "461269d1d7d7f981acbcac50d1b434b657e8b00d82073be6a59eb12873b6eb36",
+    "schema_bytes": 821,
+    "schema_tokens_estimate": 206
+  },
+  "agent.preflightDraftText": {
+    "risk": "read",
+    "description": "Locally check unsaved prose for format, visible character count and applicable mechanical HardCanon findings. No model, persistence or acceptance. Use nextOffset for more evidence.",
+    "required": [
+      "projectId",
+      "chapterOrder",
+      "body"
+    ],
+    "schema_hash": "58ce2c4d04468a7efac9b109a828c6cffb79a88c95a907b3daf57f7ad2940a51",
+    "schema_bytes": 422,
+    "schema_tokens_estimate": 106
+  },
+  "agent.getProjectAuthorization": {
+    "risk": "read",
+    "description": "Read author-issued grants for this project and database. Only the desktop author UI can grant or revoke; imported AppData and confirm flags cannot grant authority.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.startBookRevisionBatch": {
+    "risk": "write_preview",
+    "description": "Register an ordered batch of existing chapters. Pass stable chapter IDs; it opens the first revision work item and does not run AI. Each chapter must be reviewed and committed before reviewing the next.",
+    "required": [
+      "operationId",
+      "goal",
+      "chapterIds"
+    ],
+    "schema_hash": "626a4b0b1a7770e8226ec355607b3f4dba9c29f979453b2d57ad2874cf6f0acd",
+    "schema_bytes": 689,
+    "schema_tokens_estimate": 173
+  },
+  "agent.reviewRevisionVersion": {
+    "risk": "write_preview",
+    "description": "Review this exact formal-chapter revision using the configured reviewer model and existing quality gate; save combined continuity evidence. Does not write chapter prose. Reuse operationId to avoid repeated review.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "versionId",
+      "expectedVersionHash"
+    ],
+    "schema_hash": "b741fc0df7cb5fc1cd4015841f2477fd01edc9ac4852fb6dfdb97039dcd2fbff",
+    "schema_bytes": 1023,
+    "schema_tokens_estimate": 256
+  },
+  "agent.getRevisionReview": {
+    "risk": "read",
+    "description": "Read a revision candidate review bound to the run and version. detail=full returns the saved quality and consistency reports.",
+    "required": [
+      "agentRunId",
+      "versionId"
+    ],
+    "schema_hash": "efb3e2eb84fb87159a3764fd36a8622976b9f8f5eb04dd0b77888132e645a8bf",
+    "schema_bytes": 473,
+    "schema_tokens_estimate": 119
+  },
+  "agent.getRevisionSessions": {
+    "risk": "read",
+    "description": "Read project-scoped revision sessions, requests and candidates. Supply chapterId or draftId to obtain current source hashes even before creating a session. Full text requires detail=full.",
+    "required": [],
+    "schema_hash": "05755b6f61386b55f5698d1d5d72ebf15aa9e7157ce14c4dffcc97d6d1e851ae",
+    "schema_bytes": 445,
+    "schema_tokens_estimate": 112
+  },
+  "agent.getRevisionVersion": {
+    "risk": "read",
+    "description": "Read a revision candidate, source binding and hashes. Strict selections expose readDiff; compact output omits the chapter body. A saved candidate is not a formal commit.",
+    "required": [
+      "versionId"
+    ],
+    "schema_hash": "aef2dbe506179a0462fbf8d61c31ad03255d77cd53239abff856612fc06105e7",
+    "schema_bytes": 414,
+    "schema_tokens_estimate": 104
+  },
+  "agent.getRevisionSelectionDiff": {
+    "risk": "read",
+    "description": "Read changes for each strict selection: exact start, before, after and keep passages (secrets redacted). Returns selectionDiffHash for a decision; does not expand the surrounding chapter.",
+    "required": [
+      "versionId"
+    ],
+    "schema_hash": "7ae85d687779dc3b9246e1cd53ddb7c14831bedee16248f44da4f709cebbec2a",
+    "schema_bytes": 363,
+    "schema_tokens_estimate": 91
+  },
+  "agent.createRevisionRequest": {
+    "risk": "write_preview",
+    "description": "Create a source-bound revision request in an existing or new revision session. Requires an existing project AgentRun. Does not generate or replace prose.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "instruction"
+    ],
+    "schema_hash": "eb8371b4af8f0948efb167ea41f288b801409f85cf62daa78823848bd1fef7bc",
+    "schema_bytes": 2201,
+    "schema_tokens_estimate": 551
+  },
+  "agent.generateRevisionVersion": {
+    "risk": "write_preview",
+    "description": "Generate a pending revision through AIService using the persisted request, rebuilt project context and the same revision-role settings as UI (frozen source job config for drafts, current global role otherwise). Strict candidates return readDiff. Never saves fallback prose or commits a chapter.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "requestId",
+      "expectedRequestHash"
+    ],
+    "schema_hash": "071d5db052284539e186666705489af630dfc4da5603d55d5d23419b70be2d0f",
+    "schema_bytes": 1149,
+    "schema_tokens_estimate": 288
+  },
+  "agent.createManualRevisionVersion": {
+    "risk": "write_preview",
+    "description": "Save caller-written full text as a draft candidate for a full-text revision request, with the same source and request checks as generation. Makes no model call and does not commit a chapter.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "requestId",
+      "expectedRequestHash",
+      "body"
+    ],
+    "schema_hash": "02e0a15a38d265ccc06a79cf6463ad6656587e43e96e440bfa1ad40eb983e5ff",
+    "schema_bytes": 1189,
+    "schema_tokens_estimate": 298
+  },
+  "agent.editRevisionVersion": {
+    "risk": "write_preview",
+    "description": "Fork-edit a pending/draft candidate, preserving the previous text as superseded history. Requires current candidate and source hashes. Strict selection candidates cannot be replaced with full text.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "versionId",
+      "expectedVersionHash",
+      "body"
+    ],
+    "schema_hash": "60964d7f9ef28432bf24dd22842190a7388142857f027085f8c7bd43ee9442b8",
+    "schema_bytes": 879,
+    "schema_tokens_estimate": 220
+  },
+  "agent.rejectRevisionVersion": {
+    "risk": "write_preview",
+    "description": "Reject a pending revision candidate without changing the draft or chapter. Strict selections require expectedSelectionDiffHash from agent.getRevisionSelectionDiff.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "versionId",
+      "expectedVersionHash"
+    ],
+    "schema_hash": "65573af9263e2c2dba6b379c27df1674e3aa30b10cf92e94a086de7fe8936b3b",
+    "schema_bytes": 1032,
+    "schema_tokens_estimate": 258
+  },
+  "agent.applyRevisionToDraft": {
+    "risk": "write_preview",
+    "description": "Apply a revision only to the current unaccepted draft. Strict selections require expectedSelectionDiffHash. Invalidates old diagnostics and returns a work item for re-review. Never changes the official chapter.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "versionId",
+      "expectedVersionHash"
+    ],
+    "schema_hash": "4159672e7c81b5c3dcca15f123585a9787f3327e9523609f627fc140be35fed0",
+    "schema_bytes": 1075,
+    "schema_tokens_estimate": 269
+  },
+  "agent.previewRevisionCommit": {
+    "risk": "write_preview",
+    "description": "Preview an exact revision commit. Strict chapter selections require expectedSelectionDiffHash and a current passing quality and consistency review. Supply expectedQualityGateReportId for strict selections, book creative rights and revision batches. For strict draft revisions use agent.applyRevisionToDraft instead.",
+    "required": [
+      "agentRunId",
+      "operationId",
+      "reason",
+      "expectedSourceHash",
+      "expectedChapterHash",
+      "versionId",
+      "expectedVersionHash"
+    ],
+    "schema_hash": "5c784efe7b862f7c708d5930b9c71922722f34eafbd5ac9b8d965f03192e8f51",
+    "schema_bytes": 1281,
+    "schema_tokens_estimate": 321
+  },
+  "agent.applyApprovedRevisionCommit": {
+    "risk": "write_commit",
+    "description": "Apply an exact revision preview through RevisionCommitBundle storage with revisedBy=agent and Agent provenance; chapter version source is agent_revision. Use ordinary confirm=true acknowledgement or an active apply_revision grant. Previews requiring human authorization always need the grant; confirm is not authority. Retries recover the same commit without rolling back later prose. No automatic canon updates.",
+    "required": [
+      "agentRunId",
+      "previewId",
+      "expectedPreviewHash"
+    ],
+    "schema_hash": "d3263c93dd407dee5fa72c2fde6f14615d40aeba0c578a231bd0f93c67d79450",
+    "schema_bytes": 515,
+    "schema_tokens_estimate": 129
+  },
+  "agent.getCandidateDecisionHistory": {
+    "risk": "read",
+    "description": "Read project-scoped candidate decision and undo receipts, newest first. Compact summaries omit field snapshots; detail=full includes redacted before/after values. Legacy or remapped receipts without effects cannot be undone.",
+    "required": [],
+    "schema_hash": "61b038c52806dfea15bbd069a2c6d7d67fff0bb86885db39421a205710b9f6fc",
+    "schema_bytes": 541,
+    "schema_tokens_estimate": 136
+  },
+  "agent.previewCandidateDecisionUndo": {
+    "risk": "read",
+    "description": "Read a compensating undo preview from current data, including fingerprint, conflicts and project-grant eligibility. No writes. detail=full shows before/after/current field values. Use the returned fingerprint and storage revision for undo.",
+    "required": [
+      "receiptId"
+    ],
+    "schema_hash": "aac278956c1419064efa13fa5ecda81935bbcc376db38d8a20481f8b40b49e1e",
+    "schema_bytes": 434,
+    "schema_tokens_estimate": 109
+  },
+  "agent.undoCandidateDecision": {
+    "risk": "write_commit",
+    "description": "Undo a previewed candidate decision through the existing transactional command/storage chain as an Agent. Requires confirm=true to acknowledge the exact preview and stable operationId/command fields for retry. High-risk undo also needs an active accept_high_risk_candidates grant; acknowledgement is not authority. Restores only recorded fields and preserves later unrelated edits.",
+    "required": [
+      "operationId",
+      "receiptId",
+      "expectedFingerprint",
+      "reason",
+      "confirm"
+    ],
+    "schema_hash": "cc5958a429acc981a2d9386753fee2faf75bbfbe6c3bd7b8403e27419bbd2e2a",
+    "schema_bytes": 1224,
+    "schema_tokens_estimate": 306
+  },
+  "agent.getDecisionInbox": {
+    "risk": "read",
+    "description": "Read pending candidate event groups using the shared inbox grouping. Compact by default; no candidate is accepted.",
+    "required": [],
+    "schema_hash": "dd23f6cfca1ffd84dd28575b79da5ec10803dab8ed149c8a58336f35318fc8ef",
+    "schema_bytes": 731,
+    "schema_tokens_estimate": 183
+  },
+  "agent.previewCandidateDecisions": {
+    "risk": "read",
+    "description": "Preview memory and character-state decisions with shared-kernel fingerprints and risk warnings. Read-only; compact by default.",
+    "required": [
+      "decisions"
+    ],
+    "schema_hash": "e0f63e85ae38e59f0282e9eeab0c9fdfe3c1773e909d38f7c02bf317b7729328",
+    "schema_bytes": 5511,
+    "schema_tokens_estimate": 1378
+  },
+  "agent.applyCandidateDecisions": {
+    "risk": "write_commit",
+    "description": "Apply previewed candidate decisions atomically as an agent. High-risk acceptance requires an active author-issued accept_high_risk_candidates project grant; client flags do not grant permission. Keep operationId and command fields stable for retries.",
+    "required": [
+      "operationId",
+      "decisions",
+      "reason"
+    ],
+    "schema_hash": "e17934f588f591462c1499cf2d81169d0cb81ecdcd0eef10d6b6694ad07a616e",
+    "schema_bytes": 6218,
+    "schema_tokens_estimate": 1555
+  },
+  "agent.listProjects": {
+    "risk": "read",
+    "description": "List projects using compact metadata. The default lists active projects; use status archived or all to include archived books.",
+    "required": [],
+    "schema_hash": "012010727bc935106cec385515df82825c4f8807d6332f0e759442ca599aef91",
+    "schema_bytes": 294,
+    "schema_tokens_estimate": 74
+  },
+  "agent.getProjectDigest": {
+    "risk": "read",
+    "description": "Read a compact project digest, latest chapters, active direction, and pending review counts.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.getNextChapterTarget": {
+    "risk": "read",
+    "description": "Find the next assignable chapter order, not evidence that earlier chapters were written back. Use agent.getBookProgress for manuscript coverage and gaps.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.getProjectUsage": {
+    "risk": "read",
+    "description": "Read known project-wide provider token counts, dispatches, gaps and user-priced estimates by phase and currency. Includes unaccepted work. No balance lookup or model call.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.estimateProjectUsage": {
+    "risk": "read",
+    "description": "Estimate one planned request locally against the project rate card. Use a counted input or a saved snapshot, not both. A snapshot excludes later prompt wrapping. Unknowns and subscription costs stay unknown.",
+    "required": [
+      "provider",
+      "model"
+    ],
+    "schema_hash": "66e98bda23a4aae521565bb5a6ca87b27fa2bc61667c58189829935f58f6769d",
+    "schema_bytes": 584,
+    "schema_tokens_estimate": 146
+  },
+  "agent.getBookProgress": {
+    "risk": "read",
+    "description": "Read the current manuscript word count, goal, missing chapter ranges and paged writeback evidence. Historical text counts; drafts, archives and previous versions do not. No prose or model call.",
+    "required": [],
+    "schema_hash": "6c650ce7a7a2dfd54092513973523b667ec060a62f671d8f9105b17a530172da",
+    "schema_bytes": 519,
+    "schema_tokens_estimate": 130
+  },
+  "agent.getBookContinuityReport": {
+    "risk": "read",
+    "description": "Read project-scoped continuity findings in the current manuscript: conflicts, evidence to verify, and open threads. Returns counts and a page of chapter IDs, current versions, content hashes and short quotes. No writes, full chapters, or model calls.",
+    "required": [],
+    "schema_hash": "e93a84acff1a80b8fd00690c17074c252a96a679ec136516fcbbbe7830b0d545",
+    "schema_bytes": 1156,
+    "schema_tokens_estimate": 289
+  },
+  "agent.getArchivedChapters": {
+    "risk": "read",
+    "description": "List archived chapters and retained version counts for a project.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.getChapterWorkItem": {
+    "risk": "read",
+    "description": "Resume directing a project from its persisted run. Returns the first unfinished chapter, task/draft/report read references, last verified commit, and next action. The task goal is included when preparing a new chapter; use task.read for the complete contract. Supply agentRunId when several runs are open. No writes or model calls.",
+    "required": [],
+    "schema_hash": "c137e767ddabc6bbfc6737907096bede5ce01978cb87890ce14a802d505ea63b",
+    "schema_bytes": 399,
+    "schema_tokens_estimate": 100
+  },
+  "agent.getChapterProductionState": {
+    "risk": "read",
+    "description": "Read current chapter, latest job, drafts, diagnostics, version count, and pending review counts.",
+    "required": [
+      "chapterOrder"
+    ],
+    "schema_hash": "9e35df27c39b9301733ffc3d81300dd7634b956188cb6bed202e8973aefd5bb9",
+    "schema_bytes": 366,
+    "schema_tokens_estimate": 92
+  },
+  "agent.getChapterVersionChain": {
+    "risk": "read",
+    "description": "Read the version chain for a chapter.",
+    "required": [
+      "chapterOrder"
+    ],
+    "schema_hash": "9e35df27c39b9301733ffc3d81300dd7634b956188cb6bed202e8973aefd5bb9",
+    "schema_bytes": 366,
+    "schema_tokens_estimate": 92
+  },
+  "agent.getChapterText": {
+    "risk": "read",
+    "description": "Read chapter text with compact defaults. Full prose requires detail=full or includeProse=true.",
+    "required": [
+      "chapterOrder"
+    ],
+    "schema_hash": "12884ffb443e6b8e013c84f5c0c6ed8d4b956fa04d3c170231122f803e595a88",
+    "schema_bytes": 579,
+    "schema_tokens_estimate": 145
+  },
+  "agent.exportManuscriptRange": {
+    "risk": "read",
+    "description": "Return current nonblank manuscript bodies in chapter order, with missingChapters for every gap. Supply an exact projectId and an inclusive window of at most 10 chapter numbers; split longer ranges into adjacent windows. Credentials are redacted. No drafts, archived chapters, or file output.",
+    "required": [
+      "projectId",
+      "fromChapter",
+      "toChapter"
+    ],
+    "schema_hash": "a8dc7ec1bcaac4d471b4ead19e7831d4d2bf348722c00e90b3314ca2639da5f9",
+    "schema_bytes": 417,
+    "schema_tokens_estimate": 105
+  },
+  "agent.getDraftText": {
+    "risk": "read",
+    "description": "Read draft text with compact defaults. Full prose requires detail=full or includeProse=true.",
+    "required": [
+      "draftId"
+    ],
+    "schema_hash": "ac882b6dbc6f9005c40a47a3f96ab871424aafe6ed4dffa4aa244e2142434356",
+    "schema_bytes": 789,
+    "schema_tokens_estimate": 198
+  },
+  "agent.getDraftReviewReport": {
+    "risk": "read",
+    "description": "Read a full report for this exact draft: quality, consistency, novelty, redundancy, editorial verdict, or current HardCanon. Use the work item hash and report ID to reject replaced evidence. Does not call a model.",
+    "required": [
+      "jobId",
+      "draftId",
+      "kind"
+    ],
+    "schema_hash": "0542b9fa03c8a8105ee7e18ec784d8c864582f94fbfcf0ceab627debee170bb4",
+    "schema_bytes": 631,
+    "schema_tokens_estimate": 158
+  },
+  "agent.getPromptSnapshot": {
+    "risk": "read",
+    "description": "Read a prompt context snapshot summary or full prompt when explicitly requested.",
+    "required": [
+      "snapshotId"
+    ],
+    "schema_hash": "25539e1d8f34922a8bb9c0f154e94165ccd1fcb1ec65bbd34b4c1c8fc821f288",
+    "schema_bytes": 504,
+    "schema_tokens_estimate": 126
+  },
+  "agent.getGenerationPrompt": {
+    "risk": "read",
+    "description": "Read the generation prompt for a job with compact defaults. Full prompt requires detail=full or includePrompt=true.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "6fb1c740c2b8f466f772f10df7b1e148618e3f68294a164be0508167152c4f18",
+    "schema_bytes": 494,
+    "schema_tokens_estimate": 124
+  },
+  "agent.getVersionDetail": {
+    "risk": "read",
+    "description": "Read a chapter version body with compact defaults.",
+    "required": [
+      "chapterOrder",
+      "versionId"
+    ],
+    "schema_hash": "5ac38e4a4f576d8f824a5b9e24f916b11ba54048f1b96497b55d611bb5267332",
+    "schema_bytes": 621,
+    "schema_tokens_estimate": 156
+  },
+  "agent.getVersionDiff": {
+    "risk": "read",
+    "description": "Read a compact diff between two chapter versions.",
+    "required": [
+      "chapterOrder",
+      "fromVersionId",
+      "toVersionId"
+    ],
+    "schema_hash": "dd896b8115541add7f56b257f1f7f64466656d5253cc5b3fc49b9acfade8f9fe",
+    "schema_bytes": 504,
+    "schema_tokens_estimate": 126
+  },
+  "agent.getRunDiagnostics": {
+    "risk": "read",
+    "description": "Read job steps, trace counters, and author summary. Incomplete prose is only a step fragment, not a draft. Use detail=full to read its body.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "29f3a62105f1232756bdef23a36e45519a40e2ff300453b7611d9ca673a3ea2d",
+    "schema_bytes": 406,
+    "schema_tokens_estimate": 102
+  },
+  "agent.inspectPipelineJob": {
+    "risk": "read",
+    "description": "Alias of agent.getRunDiagnostics for CLI/MCP parity.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "29f3a62105f1232756bdef23a36e45519a40e2ff300453b7611d9ca673a3ea2d",
+    "schema_bytes": 406,
+    "schema_tokens_estimate": 102
+  },
+  "agent.getFullRunTrace": {
+    "risk": "read",
+    "description": "Read run trace with compact defaults. Full diagnostics require detail=full or includeDiagnostics=true.",
+    "required": [],
+    "schema_hash": "ce0c7af1c2ff48f63d21fb3e77f1e046bb406ab1932542dde2c8e079e54cdb2a",
+    "schema_bytes": 515,
+    "schema_tokens_estimate": 129
+  },
+  "agent.getCandidateDetail": {
+    "risk": "read",
+    "description": "Read memory or character-state candidate details.",
+    "required": [
+      "candidateId"
+    ],
+    "schema_hash": "9834bce13d9c4a95e79b990ab33f1051edf24128e82f298e0e3d13546f7f88da",
+    "schema_bytes": 506,
+    "schema_tokens_estimate": 127
+  },
+  "agent.getPendingHumanReviewItems": {
+    "risk": "read",
+    "description": "Read pending review counts for a project.",
+    "required": [],
+    "schema_hash": "a317881e66afc2f0b8dd1e14e37c57b60876be0709f1ab5cf614ba0b5d8cf349",
+    "schema_bytes": 306,
+    "schema_tokens_estimate": 77
+  },
+  "agent.getAcceptanceRecommendation": {
+    "risk": "read",
+    "description": "Assess the current draft against its reports and active HardCanon rules. Use detail=full for every matched passage and count.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "8c2d036f9b07cdfaef169941a703ff65943584c484f266d5a560fdd6b1956ffe",
+    "schema_bytes": 344,
+    "schema_tokens_estimate": 86
+  },
+  "agent.startAgentRun": {
+    "risk": "write_preview",
+    "description": "Create a single-chapter AgentRun and matching pipeline job/steps. Does not execute the AI provider.",
+    "required": [
+      "chapterOrder"
+    ],
+    "schema_hash": "105a30153be533d0350b2fa674a61cf37058ddd0fefd8f4bdb61b52cfa77e6f2",
+    "schema_bytes": 2157,
+    "schema_tokens_estimate": 540
+  },
+  "agent.runChapterPipeline": {
+    "risk": "write_preview",
+    "description": "Execute one complete standard chapter workflow through context planning, generation, review, diagnostics, and quality gate. It stops before acceptance.",
+    "required": [
+      "chapterOrder"
+    ],
+    "schema_hash": "35a2df8e82f519e377e774f9f54479f10a7cc4764306d286d64390868f851a0c",
+    "schema_bytes": 3231,
+    "schema_tokens_estimate": 809
+  },
+  "agent.retryChapterPipeline": {
+    "risk": "write_preview",
+    "description": "Resume an existing Agent chapter job from its first failed or unfinished step. Completed earlier steps are restored, not rerun.",
+    "required": [
+      "agentRunId",
+      "jobId"
+    ],
+    "schema_hash": "3d034b7371536d7a96d7be0bf30f441b0af019066ae0e981ab77df3b90ea4787",
+    "schema_bytes": 2104,
+    "schema_tokens_estimate": 526
+  },
+  "agent.previewChapterWritingRequest": {
+    "risk": "read",
+    "description": "Free, read-only preview for a prepared handoff. Returns available reference IDs, estimated input tokens, model and a dispatch fingerprint. detail=full includes the two messages (secrets redacted).",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "2f6ac5e132dbbf67e84f0c0db2bbc6954a065a1fbb93699dd9237a0623bb7341",
+    "schema_bytes": 1174,
+    "schema_tokens_estimate": 294
+  },
+  "agent.generateChapterDraftFromHandoff": {
+    "risk": "write_preview",
+    "description": "Ask the configured prose model to draft with your input on an existing handoff. Omit writingInput for the default. Reusing the same handoff/input returns its work item without another model call. Review and acceptance are separate.",
+    "required": [
+      "jobId",
+      "agentRunId",
+      "handoffId"
+    ],
+    "schema_hash": "528a7739f4ff78c7d303c4e0d193ac4436f1dc0039878be1420ce6bccfe4dba3",
+    "schema_bytes": 1104,
+    "schema_tokens_estimate": 276
+  },
+  "agent.getChapterDraftHandoff": {
+    "risk": "read",
+    "description": "Read the current writing messages, formal plan, and included HardCanon IDs for an Agent-written draft.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "29b6e4a517e911512902c5f1c3aacaa77250c0d61eca3bd2f1d0a76f4c12da3c",
+    "schema_bytes": 281,
+    "schema_tokens_estimate": 71
+  },
+  "agent.submitChapterDraft": {
+    "risk": "write_preview",
+    "description": "Submit prose for the current handoff on the same job, then run the usual diagnostics and review. Does not accept the chapter.",
+    "required": [
+      "agentRunId",
+      "jobId",
+      "handoffId",
+      "title",
+      "body"
+    ],
+    "schema_hash": "5b70b560462696a77acb35c0c1442fe35a2363dc880ee2d4b374bbc42ab90dc0",
+    "schema_bytes": 694,
+    "schema_tokens_estimate": 174
+  },
+  "agent.getPipelineProgress": {
+    "risk": "read",
+    "description": "Read structured progress, elapsed time, cancellation state, and the recoverable step for an existing pipeline job.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "29b6e4a517e911512902c5f1c3aacaa77250c0d61eca3bd2f1d0a76f4c12da3c",
+    "schema_bytes": 281,
+    "schema_tokens_estimate": 71
+  },
+  "agent.cancelChapterPipeline": {
+    "risk": "write_preview",
+    "description": "Request cancellation of a running Agent pipeline without concurrently rewriting AppData. Completed steps remain recoverable.",
+    "required": [
+      "jobId"
+    ],
+    "schema_hash": "49cab8d97758ad3c44525a49d7ce0e33fb54c50a099e266f11fc248763c3b802",
+    "schema_bytes": 308,
+    "schema_tokens_estimate": 77
+  },
+  "agent.continueAgentRun": {
+    "risk": "write_preview",
+    "description": "Create a multi-chapter AgentRun queue while preparing only the current chapter job.",
+    "required": [
+      "startChapterOrder",
+      "chapterCount"
+    ],
+    "schema_hash": "01a6255d5aafba55413195d58fdecc494fe32fd62ad5be908f4b61ee7fdf0a30",
+    "schema_bytes": 655,
+    "schema_tokens_estimate": 164
+  },
+  "agent.recordDraftDecision": {
+    "risk": "write_preview",
+    "description": "Record the director's explicit decision and reason for the pinned current draft: reject it or defer the decision. Does not accept a chapter, change canon, or call a model.",
+    "required": [
+      "agentRunId",
+      "draftId",
+      "operationId",
+      "reason",
+      "decision",
+      "expectedDraftContentHash"
+    ],
+    "schema_hash": "88bc90db3fa5b1ef0733d4d40aa6046627a7006dcae6e87ae0d840cb7510acb0",
+    "schema_bytes": 669,
+    "schema_tokens_estimate": 168
+  },
+  "agent.recordAcceptanceDecision": {
+    "risk": "write_preview",
+    "description": "Create an AgentDecision and AgentActionPreview for a job. This does not apply the commit.",
+    "required": [
+      "agentRunId",
+      "jobId"
+    ],
+    "schema_hash": "125df8a8a7daf066c07018c1da7fee2cf52c20d5accc388b6e2c10341b3e67ef",
+    "schema_bytes": 325,
+    "schema_tokens_estimate": 82
+  },
+  "agent.getActionPreviews": {
+    "risk": "read",
+    "description": "List action previews for an AgentRun.",
+    "required": [
+      "agentRunId"
+    ],
+    "schema_hash": "c4a67b7fcdd7c329ffa0d32523940172a9efa78715c8cf6392b8b2dc0eabdf2c",
+    "schema_bytes": 291,
+    "schema_tokens_estimate": 73
+  },
+  "agent.archiveChapter": {
+    "risk": "write_commit",
+    "description": "Archive a chapter without deleting its prose, versions, commits, or diagnostics. Accepts explicit Agent acknowledgement or an active manage_chapters grant covering this chapter.",
+    "required": [
+      "chapterId"
+    ],
+    "schema_hash": "2060a680407522ebcbbf78165d9fa47f05d58ec4a4f7d80785d726d8082a72dc",
+    "schema_bytes": 410,
+    "schema_tokens_estimate": 103
+  },
+  "agent.restoreArchivedChapter": {
+    "risk": "write_commit",
+    "description": "Restore an archived chapter. If its former order is occupied, it moves to the current end. Accepts explicit Agent acknowledgement or a manage_chapters grant covering both old and new orders.",
+    "required": [
+      "chapterId"
+    ],
+    "schema_hash": "2060a680407522ebcbbf78165d9fa47f05d58ec4a4f7d80785d726d8082a72dc",
+    "schema_bytes": 410,
+    "schema_tokens_estimate": 103
+  },
+  "agent.applyApprovedChapterCommit": {
+    "risk": "write_commit",
+    "description": "Apply an approved chapter commit preview through the same transaction-backed commit path as the desktop app.",
+    "required": [
+      "previewId"
+    ],
+    "schema_hash": "6c0f49c7fa594430fcef2dd6778ecba0a34f9234d131ea988b612e09d227661b",
+    "schema_bytes": 352,
+    "schema_tokens_estimate": 88
+  },
+  "agent.getAgentRunSummary": {
+    "risk": "read",
+    "description": "Read a compact AgentRun summary.",
+    "required": [
+      "agentRunId"
+    ],
+    "schema_hash": "c4a67b7fcdd7c329ffa0d32523940172a9efa78715c8cf6392b8b2dc0eabdf2c",
+    "schema_bytes": 291,
+    "schema_tokens_estimate": 73
+  }
+}

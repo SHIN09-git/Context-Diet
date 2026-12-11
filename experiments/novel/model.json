@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "context_window": 65536,
+  "max_prompt_bytes": 165000,
+  "max_total_tokens": 65536,
+  "timeout_seconds": 240
+}

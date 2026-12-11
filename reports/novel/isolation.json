@@ -1,0 +1,25 @@
+{
+  "probe": "debug prompt-input before preregistration, no experimental input",
+  "cli": "codex-cli 0.177.1",
+  "markers": {
+    "Available skills": 0,
+    "lieflat": 0,
+    "Context-Diet": 0,
+    "novel-director": 0,
+    "<skills_instructions>": 0,
+    "AGENTS.md instructions": 0,
+    "exec_command": 1,
+    "view_image": 0,
+    "apply_patch": 3
+  },
+  "namespaces": [
+    "functions",
+    "clock",
+    "collaboration"
+  ],
+  "system_match": true,
+  "worker_smoke": {
+    "status": "ready"
+  },
+  "limits": "Diagnostic preview, not a transcript of the hidden server prompt. Remaining tools reject a trial if observed."
+}
