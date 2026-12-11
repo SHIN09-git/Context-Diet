@@ -16,5 +16,7 @@
  ["P10","src/services/ai/LessAiToneSkill.ts","对话位置不变","L1","product","ENFORCE","严格选区的现有段落检查覆盖整体形状。应另验锁定对白所在段，未锁对白由人审","partial",["AGENTS.md|引用和对话位置","src/services/revision/selectedRevision.ts|JSON.stringify(shape(range.text))","scripts/validate-selected-revision-contract.mjs|s1.1', text: '她\\n走。"]],
  ["P11","src/services/ai/LessAiToneSkill.ts","作者真实的句长","L4","product","KEEP","保留作者声音需要判断，不能用句长阈值推断","none",["AGENTS.md|作者真实的标点","src/services/ai/RevisionAI.ts|? LESS_AI_TONE_REVISION_GUIDANCE"]],
  ["P12","src/services/ai/RevisionAI.ts","保留故事事实和伏笔边界","L4","product","KEEP","模型指导与事实核对各有作用，应用器只校验局部结构","none",["src/services/revision/selectedRevision.ts|inspectSelectedRevision(plan, source, revisedText"]],
- ["P13","AGENTS.md","Use the registered","L3","product","INVESTIGATE","英语摘要与中文局部同义。若客户端已注入中文，可测试仅去掉重复注入。保留文件内的英文入口","none",["AGENTS.md|优先使用已注册"]]
+ ["P13","AGENTS.md","Use the registered","L3","product","INVESTIGATE","英语摘要与中文局部同义。若客户端已注入中文，可测试仅去掉重复注入。保留文件内的英文入口","none",["AGENTS.md|优先使用已注册"]],
+ ["P14","docs/AGENT_TOOL_API.md","npm.cmd run agent:setup:codex","L3","product","REMOVE","仅当同一上下文已投递根指南中完全相同的安装命令，去掉重复投递。保留原文件和面向人类的配置条件","none",["AGENTS.md|npm.cmd run agent:setup:codex","package.json|\"agent:setup:codex\""]],
+ ["P15","src/services/ai/LessAiToneSkill.ts","changedSummary 列出实际命中的规则编号","L2","product","INVESTIGATE","技能要求摘要，严格选区输出示例只列 edits，应用器容许可选元数据。存在指引张力，不能定性为运行时冲突","conditional",["src/services/ai/RevisionAI.ts|返回 {\"edits\"","src/services/revision/selectedRevision.ts|'edits', 'changedSummary', 'risks'"]]
 ]

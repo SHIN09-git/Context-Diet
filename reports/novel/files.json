@@ -9,9 +9,9 @@
     "default": null,
     "on_demand": null,
     "layers": {
-      "L3": 37,
+      "L3": 39,
       "L1": 11,
-      "L2": 6,
+      "L2": 7,
       "L4": 8
     },
     "evidence_ids": [
@@ -89,7 +89,7 @@
     "sha256": "06f90256cbc9bbe9775c309fc6460ba49d09bd8eef121f9ef40c79aad81319ab",
     "tokens_estimate": 1310,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -115,10 +115,10 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 807,
+      "L3": 809,
       "L2": 44,
       "L4": 76,
-      "L1": 73
+      "L1": 75
     },
     "evidence_ids": [],
     "duplicates": [
@@ -301,7 +301,7 @@
     "sha256": "80d40acbc1ed6d9c3600b17eb5334312f5be20a833eede6d51a80f9238e7573b",
     "tokens_estimate": 8133,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -331,16 +331,17 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 458,
+      "L3": 460,
       "L1": 60,
-      "L2": 152,
+      "L2": 153,
       "L4": 9
     },
     "evidence_ids": [
       "P04",
       "P05",
       "P07",
-      "P08"
+      "P08",
+      "P14"
     ],
     "duplicates": [
       "AGENTS.md",
@@ -348,6 +349,7 @@
     ],
     "conflicts": [],
     "enforcement": [
+      "none",
       "runtime",
       "schema+runtime"
     ],
@@ -409,7 +411,7 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 77,
+      "L3": 78,
       "L4": 8,
       "L1": 5,
       "L2": 3
@@ -426,7 +428,7 @@
     "sha256": "574298f1f47d870a67ab719ed0354a9eb83f461d097c98e54563c5b24c3d5f01",
     "tokens_estimate": 3566,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -453,7 +455,7 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 265,
+      "L3": 266,
       "L4": 40,
       "L1": 22,
       "L2": 11
@@ -477,7 +479,7 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 25,
+      "L3": 26,
       "L1": 3,
       "L2": 1
     },
@@ -605,7 +607,7 @@
     "sha256": "ae6277b339d7c2e87d7c883a95684bc5e1a3e8f7eee3d093a70f908c430e306c",
     "tokens_estimate": 1749,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -629,12 +631,12 @@
     "sha256": "3d9cc008d92156f944a93a433c3873693a398fe919df0b146474f2e0e89686fb",
     "tokens_estimate": 2058,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 62,
+      "L3": 63,
       "L1": 8,
       "L2": 12,
       "L4": 1
@@ -653,7 +655,7 @@
     "sha256": "3a13f14e7f5421bd55161ab1967c754dfb4a7243eec9f22e1982586cb83b2afd",
     "tokens_estimate": 1300,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -677,7 +679,7 @@
     "sha256": "c686d35ba139e35cfc0faabb138e572fcf2e1b821ac3c961c4de2f2437562bca",
     "tokens_estimate": 2539,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -701,7 +703,7 @@
     "sha256": "83cc961ffd8ea3da1ccf6138fe34fd4fab50aadc3b0a0d1de0ca43d63fb78a46",
     "tokens_estimate": 2354,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -727,7 +729,7 @@
     "sha256": "5049c8718c62623c7ceaf908001f02f1774edd8ff5aaecee97b324d1d3675892",
     "tokens_estimate": 2801,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -754,7 +756,7 @@
     "sha256": "70e2fee0208a1c1daf3ce9c26a16dd28a1fa599c8b04d51fa8c360e5834df7fe",
     "tokens_estimate": 1950,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -781,7 +783,7 @@
     "sha256": "7325a3d1272933e5647dfe88f1396fd8a35dce02e26692c06e1517901daeea2a",
     "tokens_estimate": 3174,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -808,12 +810,12 @@
     "sha256": "37ac34301872ca0a584e1dbe27416025994b1ea27c2d880bd898bf0cc7ebca5b",
     "tokens_estimate": 2668,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 102,
+      "L3": 103,
       "L1": 11,
       "L4": 1,
       "L2": 4
@@ -835,7 +837,7 @@
     "sha256": "701811c807d060897fab012d37f624ca29327cf2446c3776fe8acd786bb4300e",
     "tokens_estimate": 1902,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -860,7 +862,7 @@
     "sha256": "5838b7f1ab55be4478518a5a1f209f0c48cb5d631c894cc0e19093c076e87029",
     "tokens_estimate": 2378,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -884,7 +886,7 @@
     "sha256": "c236e1ce3d9e7e3829ba6891c01c921aff76331c95840916fe0c6162525f407f",
     "tokens_estimate": 3918,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -934,7 +936,7 @@
     "sha256": "b23c49ddfa5c94258a530f2dda8c5b6c61b25c5d27931a5a250a9eb43b5f6994",
     "tokens_estimate": 2088,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -984,7 +986,7 @@
     "default": false,
     "on_demand": true,
     "layers": {
-      "L3": 1523,
+      "L3": 1524,
       "L1": 196,
       "L2": 75,
       "L4": 61
@@ -1075,7 +1077,7 @@
     "sha256": "fab1ca005724bcbd16d1872c6b07006cca4b7a1dffa4a6e012d8ddb9227aa6bc",
     "tokens_estimate": 5798,
     "purpose": "documentation",
-    "agent": "unknown",
+    "agent": "developer",
     "load": "on_demand",
     "default": false,
     "on_demand": true,
@@ -2152,7 +2154,7 @@
     "on_demand": null,
     "layers": {
       "L3": 27,
-      "L1": 7,
+      "L1": 9,
       "L4": 2
     },
     "evidence_ids": [],
@@ -3395,7 +3397,7 @@
     "default": null,
     "on_demand": null,
     "layers": {
-      "L3": 8,
+      "L3": 9,
       "L1": 1
     },
     "evidence_ids": [],
@@ -7038,10 +7040,10 @@
     "bytes": 742,
     "sha256": "6702f43859bd5f684459a2172c1aa4808920f0db546ae1c9096f6474ce34ec34",
     "tokens_estimate": 199,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 1
@@ -7095,10 +7097,10 @@
     "bytes": 3256,
     "sha256": "a3287c90aa964d46ca3cfa74cf4b8f9f93ab91eb4fe55b741ea7015349bd91b8",
     "tokens_estimate": 835,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 6
@@ -7172,10 +7174,10 @@
     "bytes": 24289,
     "sha256": "e5d771a9a5688c3b88c4bfcfebb2cb081d271e517754c68d50344635b8613fcc",
     "tokens_estimate": 6112,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 19
@@ -7488,6 +7490,7 @@
     "default": null,
     "on_demand": null,
     "layers": {
+      "L1": 2,
       "L4": 1
     },
     "evidence_ids": [],
@@ -7512,7 +7515,9 @@
       "L4": 2
     },
     "evidence_ids": [],
-    "duplicates": [],
+    "duplicates": [
+      "src/renderer/src/views/generation/generationPipelineHelpers.ts"
+    ],
     "conflicts": [],
     "enforcement": [],
     "action": "INVESTIGATE",
@@ -7657,10 +7662,10 @@
     "bytes": 2827,
     "sha256": "bcdff28c146f8266f20c358c91b0b6530a8b12cf0615d5cf096c6d205edf0e4b",
     "tokens_estimate": 721,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 6,
@@ -7677,10 +7682,10 @@
     "bytes": 2101,
     "sha256": "53da6e74b1b3c291846bd09f537d19f011d79e115bdc29269a4a610f5e0bcbe7",
     "tokens_estimate": 544,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 7,
@@ -7698,10 +7703,10 @@
     "bytes": 1029,
     "sha256": "217e42f1914d9b0fe7b3b71db92d250062f7ab984d2bf92d6c265ca35fd1d6ff",
     "tokens_estimate": 262,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 1
@@ -7717,10 +7722,10 @@
     "bytes": 5641,
     "sha256": "9421ea0752ebd1aa426361ab2469216cbf21195de36b3357e9ba7b92b700cb4e",
     "tokens_estimate": 1458,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 12,
@@ -7737,10 +7742,10 @@
     "bytes": 2330,
     "sha256": "cab2240b024e2a9c0c7c0c2cf711415704905c33004b24a2bc51b366e0dd33ff",
     "tokens_estimate": 610,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 7
@@ -7756,10 +7761,10 @@
     "bytes": 3420,
     "sha256": "a738577f4c3730965022762e318d1b6d598f7e177a38d1e6fd8a316cd8826928",
     "tokens_estimate": 886,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 17,
@@ -7777,10 +7782,10 @@
     "bytes": 841,
     "sha256": "e50ff10726ef63ccdfb2eed54c9c52c32cbd5b694bde2ed056df68c274ee56f2",
     "tokens_estimate": 213,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 4
@@ -7796,10 +7801,10 @@
     "bytes": 3242,
     "sha256": "4e15195bad3d1a202ca14e7182d26c501b772304fd5f4c0735b9d36bf32f9810",
     "tokens_estimate": 828,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 7
@@ -7815,10 +7820,10 @@
     "bytes": 2625,
     "sha256": "9c2fbca2026e1afeb4d8313d3f06e18f9d98a3a837f60241da1fa2a7721f515e",
     "tokens_estimate": 672,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L4": 1,
@@ -7835,10 +7840,10 @@
     "bytes": 1414,
     "sha256": "8888f577fb183172cdc8fc8cd2453ff7a7f7b898f29d022a79530f6e300e5d8f",
     "tokens_estimate": 356,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 1
@@ -7854,10 +7859,10 @@
     "bytes": 4086,
     "sha256": "1ad8bed6e4cf74ac62fcab3b912b4abd24ff6eeaa5b091fdc0f3f70a76c93b5a",
     "tokens_estimate": 1038,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 2,
@@ -7875,10 +7880,10 @@
     "bytes": 7486,
     "sha256": "d3da85de4f882586173847529b41ea7f1a9d610bd8018d0a7edb6ced2154b9c8",
     "tokens_estimate": 1879,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 2
@@ -7894,10 +7899,10 @@
     "bytes": 9332,
     "sha256": "ee6ba38939289b5ce7e0143f600a8af22039acb6892e2271a11766f59588b395",
     "tokens_estimate": 2365,
-    "purpose": "prompt",
-    "agent": "product",
-    "load": "runtime_conditional",
-    "default": false,
+    "purpose": "candidate",
+    "agent": "unknown",
+    "load": "unconfirmed",
+    "default": null,
     "on_demand": null,
     "layers": {
       "L3": 14
@@ -8321,7 +8326,7 @@
     "on_demand": null,
     "layers": {
       "L3": 8,
-      "L1": 3
+      "L1": 5
     },
     "evidence_ids": [],
     "duplicates": [],
@@ -8736,7 +8741,7 @@
     "default": false,
     "on_demand": null,
     "layers": {
-      "L3": 23,
+      "L3": 26,
       "L2": 6,
       "L1": 2,
       "L4": 5
@@ -8782,18 +8787,20 @@
     "default": false,
     "on_demand": null,
     "layers": {
-      "L3": 34,
+      "L3": 33,
       "L4": 14,
       "L1": 5,
-      "L2": 1
+      "L2": 2
     },
     "evidence_ids": [
       "P10",
-      "P11"
+      "P11",
+      "P15"
     ],
     "duplicates": [],
     "conflicts": [],
     "enforcement": [
+      "conditional",
       "none",
       "partial"
     ],

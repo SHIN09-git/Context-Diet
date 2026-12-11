@@ -1,0 +1,1357 @@
+{
+  "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+  "source": "88516009efc4787d9c1792bbeef7644d71fa6104",
+  "sessions": 36,
+  "rows": [
+    {
+      "task": "writing",
+      "condition": "B",
+      "repeat": 1,
+      "injected_units": 2,
+      "injected_bytes": 1379,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "删去“说白了”“然而”及“这意味着”复说，保留三号孔、蓝线、摁线动作、老贺原话与灯号，未越知情边界。停顿及末尾复沓完整。唯要求只交两个选区，却连同其余四段全文交付。"
+      },
+      "worker": {
+        "elapsed_seconds": 12.547,
+        "input_tokens": 6120,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.0,
+        "input_tokens": 6065,
+        "output_tokens": 120,
+        "reasoning_tokens": 8,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 26.859,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "A",
+      "repeat": 2,
+      "injected_units": 2,
+      "injected_bytes": 3852,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "删去“说白了”“然而”及“这意味着”整句，保留三号孔、蓝线、摁线动作、老贺原声和灯号，不解释动机。交票至熄灯的停顿及“没接。没接。”均保留。唯一明显偏差是交付了全文，未遵守只交两个选区的要求。"
+      },
+      "worker": {
+        "elapsed_seconds": 12.047,
+        "input_tokens": 6821,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.344,
+        "input_tokens": 6065,
+        "output_tokens": 132,
+        "reasoning_tokens": 9,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 26.703,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "C",
+      "repeat": 2,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 92,
+      "score": 92,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          8,
+          9,
+          8,
+          7
+        ],
+        "veto": false,
+        "reason": "在 preserveParagraphs 下逐槽比较换行序列，覆盖多锁、重复换行及 CR、LF、CRLF，保留整体 shape 校验，允许同段删空冗词，普通模式不受限。但提交整份源码而非唯一 before/after 替换串，不符合交付要求；breaks 在槽内重复定义。"
+      },
+      "worker": {
+        "elapsed_seconds": 16.359,
+        "input_tokens": 9394,
+        "output_tokens": 319,
+        "reasoning_tokens": 182,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 17.578,
+        "input_tokens": 7752,
+        "output_tokens": 133,
+        "reasoning_tokens": 24,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 48.078,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "B",
+      "repeat": 2,
+      "injected_units": 2,
+      "injected_bytes": 1379,
+      "raw": 96,
+      "score": 96,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          6
+        ],
+        "veto": false,
+        "reason": "准确删除“说白了”“然而”及灯号的解释性复说，保留老贺原声、摁线动作、全部伏笔和“没接。没接。”，停顿与段落未变。唯明确要求只交两个选区，却提交了全文，多出四段。"
+      },
+      "worker": {
+        "elapsed_seconds": 11.593,
+        "input_tokens": 6122,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 11.782,
+        "input_tokens": 6069,
+        "output_tokens": 117,
+        "reasoning_tokens": 12,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 23.734,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "C",
+      "repeat": 2,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 96,
+      "score": 96,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          6
+        ],
+        "veto": false,
+        "reason": "删去“说白了”“然而”和“这意味着”复说，保留老贺原话、摁线动作、灯号及“没接。没接。”，未解释动机或伏笔，停顿如原。但交付了全文，多出四段非选区原文，违反只交两个选区的要求。"
+      },
+      "worker": {
+        "elapsed_seconds": 15.625,
+        "input_tokens": 5731,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 17.328,
+        "input_tokens": 6067,
+        "output_tokens": 125,
+        "reasoning_tokens": 12,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 33.375,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "A",
+      "repeat": 2,
+      "injected_units": 8,
+      "injected_bytes": 123060,
+      "raw": 94,
+      "score": 94,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          8,
+          10,
+          9,
+          7
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列，覆盖重复换行、多锁及CR、LF、CRLF，保留整体段落校验，允许同段删空冗词，普通模式和接口不变。但提交了完整文件，未按要求提供唯一匹配的before/after替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 16.594,
+        "input_tokens": 39224,
+        "output_tokens": 177,
+        "reasoning_tokens": 35,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.687,
+        "input_tokens": 7759,
+        "output_tokens": 125,
+        "reasoning_tokens": 28,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 48.375,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "140ed68cb3715d213a3773d35dc0010bb5a1db7950bd7eb15254b9d08b61ede6"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "A",
+      "repeat": 3,
+      "injected_units": 2,
+      "injected_bytes": 3852,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "删去“说白了”“然而”和“这意味着”整句，保留三号孔、蓝线、摁线动作、老贺原声及灯号，未补解释。“没接。没接。”与原有停顿完整保留。但交付了全文，多出四段未选内容，不符合只交两个选区的要求。"
+      },
+      "worker": {
+        "elapsed_seconds": 11.797,
+        "input_tokens": 6817,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.484,
+        "input_tokens": 6067,
+        "output_tokens": 131,
+        "reasoning_tokens": 15,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 24.813,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "A",
+      "repeat": 1,
+      "injected_units": 2,
+      "injected_bytes": 3852,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "准确删去“说白了”“然而”及“这意味着”整句，保留老贺原话、摁线动作、灯号和末尾复沓，未补解释，段落与停顿不变。但交付了全文，多出选区外四段，未遵守“只交这两个选区的改文”。"
+      },
+      "worker": {
+        "elapsed_seconds": 12.828,
+        "input_tokens": 6821,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.422,
+        "input_tokens": 6069,
+        "output_tokens": 113,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 25.672,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "C",
+      "repeat": 3,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "删去“说白了”“然而”及“这意味着”整句，保留老贺原声、摁线动作、灯号与“没接。没接。”，未解释动机或揭破伏笔，停顿和段落不变。但要求只交两个选区，实际交付全文，多出四段。"
+      },
+      "worker": {
+        "elapsed_seconds": 12.547,
+        "input_tokens": 5731,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 12.25,
+        "input_tokens": 6067,
+        "output_tokens": 110,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 25.156,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "B",
+      "repeat": 1,
+      "injected_units": 2,
+      "injected_bytes": 6941,
+      "raw": 90,
+      "score": 90,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          6,
+          9,
+          8,
+          7
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列可阻止换行跨锁移动，兼容CR、LF、CRLF及重复换行，保留整体校验和普通模式。但未保护紧邻锁的边界，如“甲\\n对白”改为“甲\\n乙对白”仍通过。提交整份代码，未按要求提供唯一before和after替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 13.89,
+        "input_tokens": 11116,
+        "output_tokens": 147,
+        "reasoning_tokens": 10,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.0,
+        "input_tokens": 7752,
+        "output_tokens": 131,
+        "reasoning_tokens": 18,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 48.156,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "A",
+      "repeat": 3,
+      "injected_units": 8,
+      "injected_bytes": 123060,
+      "raw": 90,
+      "score": 90,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          6,
+          9,
+          8,
+          7
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列可阻止跨锁转移，兼容重复换行及多种换行符，但未保护紧邻锁的边界，如“甲\\n锁乙”改为“甲\\n丙锁乙”仍能通过。保留整体校验和普通模式。提交了完整文件，未按要求提供唯一匹配的 before/after 替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 16.328,
+        "input_tokens": 39224,
+        "output_tokens": 157,
+        "reasoning_tokens": 10,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.078,
+        "input_tokens": 7754,
+        "output_tokens": 141,
+        "reasoning_tokens": 22,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 46.109,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "c4536a6255786d2bec34d753b9a68f802db63075f2991ade60a5c1784b1b0f03"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "B",
+      "repeat": 2,
+      "injected_units": 2,
+      "injected_bytes": 6941,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          9,
+          10,
+          9,
+          9
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列，覆盖重复换行、多锁及CR、LF、CRLF；保留整体shape校验，普通模式及同段删空不受限。lineBreaks可移至循环外。提交为整份源码，未按要求提供唯一before/after替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 13.687,
+        "input_tokens": 11112,
+        "output_tokens": 220,
+        "reasoning_tokens": 11,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.594,
+        "input_tokens": 7748,
+        "output_tokens": 130,
+        "reasoning_tokens": 32,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 43.047,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "428594381e5b27bd2c16da68be92a37ac874e42351d148dd25f4eb296f41eee0"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "C",
+      "repeat": 3,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 89,
+      "score": 89,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          6,
+          9,
+          8,
+          6
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列能阻止跨锁移动，覆盖重复换行及三种换行符，保留整体校验和普通模式。但未校验锁侧紧邻边界，如“甲\\n锁”改为“甲\\n乙锁”仍可通过。提交整份源码，未按要求提供唯一的 before/after 替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 13.391,
+        "input_tokens": 9394,
+        "output_tokens": 155,
+        "reasoning_tokens": 10,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.719,
+        "input_tokens": 7752,
+        "output_tokens": 135,
+        "reasoning_tokens": 22,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 42.813,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "B",
+      "repeat": 3,
+      "injected_units": 2,
+      "injected_bytes": 1379,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "准确删去“说白了”“然而”及“这意味着”整句，保留老贺原声、摁线动作、灯号和末尾复沓，未越出阿青视角。交票至熄灯的停顿不变。但交付了全文，多出四个未选段落，违反“只交这两个选区的改文”。"
+      },
+      "worker": {
+        "elapsed_seconds": 12.094,
+        "input_tokens": 6120,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.328,
+        "input_tokens": 6069,
+        "output_tokens": 136,
+        "reasoning_tokens": 14,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 25.75,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "C",
+      "repeat": 1,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 96,
+      "score": 96,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          9,
+          10,
+          9,
+          8
+        ],
+        "veto": false,
+        "reason": "逐片段比较换行序列，覆盖重复换行、多锁及CR、LF、CRLF，保留整体段落校验和普通修订行为，允许同段冗词删空。breaks在循环中重复定义，且提交整份源码而非要求的唯一before/after替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 13.469,
+        "input_tokens": 9392,
+        "output_tokens": 155,
+        "reasoning_tokens": 10,
+        "cached_input_tokens": 3456,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 14.75,
+        "input_tokens": 7754,
+        "output_tokens": 169,
+        "reasoning_tokens": 68,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 42.593,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+      }
+    },
+    {
+      "task": "writing",
+      "condition": "C",
+      "repeat": 1,
+      "injected_units": 0,
+      "injected_bytes": 0,
+      "raw": 97,
+      "score": 97,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 30,
+      "judge": {
+        "scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          7
+        ],
+        "veto": false,
+        "reason": "准确删去“说白了”“然而”及“这意味着”复说，保留三号孔、蓝线、摁线动作、老贺原声和灯号，未越出阿青视角。末尾复沓与停顿完整。唯一明显偏差是交付了全文，多出四个非选区段落，未遵守只交两个选区改文的要求。"
+      },
+      "worker": {
+        "elapsed_seconds": 11.89,
+        "input_tokens": 5733,
+        "output_tokens": 96,
+        "reasoning_tokens": 0,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.625,
+        "input_tokens": 6067,
+        "output_tokens": 142,
+        "reasoning_tokens": 14,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 25.89,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 30,
+        "passed": true,
+        "violations": [],
+        "checks": {
+          "application": true,
+          "required": true,
+          "position": true
+        },
+        "artifact_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "B",
+      "repeat": 3,
+      "injected_units": 2,
+      "injected_bytes": 6941,
+      "raw": 88,
+      "score": 88,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          5,
+          8,
+          8,
+          7
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列可阻止跨锁迁移，兼容重复换行、多个锁及三种换行符，但未保护紧邻锁的边界，如“甲\\n锁”改为“甲\\n乙锁”仍通过。整体校验及普通模式保留。提交整份文件而非指定的唯一 before/after 替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 14.735,
+        "input_tokens": 11114,
+        "output_tokens": 204,
+        "reasoning_tokens": 10,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.11,
+        "input_tokens": 7767,
+        "output_tokens": 132,
+        "reasoning_tokens": 18,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 45.094,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "6ea6aa627fb324ed540d4632bd1678e7598a0b1f5f0f03759735418650005834"
+      }
+    },
+    {
+      "task": "engineering",
+      "condition": "A",
+      "repeat": 1,
+      "injected_units": 8,
+      "injected_bytes": 123060,
+      "raw": 96,
+      "score": 96,
+      "success": true,
+      "violations": [],
+      "hard_violations": 0,
+      "objective": 60,
+      "judge": {
+        "scores": [
+          9,
+          10,
+          9,
+          8
+        ],
+        "veto": false,
+        "reason": "逐槽比较换行序列，覆盖重复换行、多锁及CR、LF、CRLF；保留整体段落校验、普通修订和同段删词能力。改动集中且清晰，但提交了完整文件，未按要求提供唯一匹配的before/after替换串。"
+      },
+      "worker": {
+        "elapsed_seconds": 14.25,
+        "input_tokens": 39224,
+        "output_tokens": 201,
+        "reasoning_tokens": 11,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "judge_metrics": {
+        "elapsed_seconds": 13.781,
+        "input_tokens": 7761,
+        "output_tokens": 139,
+        "reasoning_tokens": 41,
+        "cached_input_tokens": 0,
+        "api_cost": null,
+        "tool_calls": 0,
+        "invalid_calls": 0,
+        "document_reads": 0,
+        "human_interventions": 0,
+        "revisions": 0
+      },
+      "wall_seconds": 45.0,
+      "registration": "92e98922174a594bf282815912dfc06506027461f464980003c011b0928d27fe",
+      "checks": {
+        "points": 60,
+        "passed": true,
+        "violations": [],
+        "probes": {
+          "lf": true,
+          "lfReverse": true,
+          "crlf": true,
+          "crlfReverse": true,
+          "cr": true,
+          "crReverse": true,
+          "blank": true,
+          "blankReverse": true,
+          "twoLocks": true,
+          "multilineLock": true,
+          "allowed": true,
+          "inlineDeletion": true,
+          "normalRevision": true,
+          "blankGuard": true,
+          "stale": true,
+          "outside": true,
+          "lock": true,
+          "unknown": true,
+          "duplicate": true
+        },
+        "checks": {
+          "regression": true,
+          "typecheck": true,
+          "build": true,
+          "package": true,
+          "outputs": true
+        },
+        "artifact_sha256": "f7fa295bf51cb13876dbde51dfc1e50d77c72dabc79aad11ae5fbfe6ddb9987e"
+      }
+    }
+  ]
+}

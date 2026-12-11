@@ -182,7 +182,7 @@
       }
     ],
     "atoms": [
-      "9bb44d4052619f5e-1"
+      "8cec501fdf5506a1-1"
     ]
   },
   {
@@ -567,6 +567,68 @@
     ],
     "atoms": [
       "54db9eb0c2380fbe-1"
+    ]
+  },
+  {
+    "id": "P14",
+    "source": {
+      "path": "docs/AGENT_TOOL_API.md",
+      "line": 114,
+      "anchor": "npm.cmd run agent:setup:codex",
+      "line_hash": "1b85c7918ef5802b"
+    },
+    "layer": "L3",
+    "agent": "product",
+    "action": "REMOVE",
+    "reason": "仅当同一上下文已投递根指南中完全相同的安装命令，去掉重复投递。保留原文件和面向人类的配置条件",
+    "enforcement": "none",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "line": 10,
+        "anchor": "npm.cmd run agent:setup:codex",
+        "line_hash": "1b85c7918ef5802b"
+      },
+      {
+        "path": "package.json",
+        "line": 32,
+        "anchor": "\"agent:setup:codex\"",
+        "line_hash": "91fbcc78bec7f0e7"
+      }
+    ],
+    "atoms": [
+      "f530ec43ef9abb8b-1"
+    ]
+  },
+  {
+    "id": "P15",
+    "source": {
+      "path": "src/services/ai/LessAiToneSkill.ts",
+      "line": 26,
+      "anchor": "changedSummary 列出实际命中的规则编号",
+      "line_hash": "0c1bb3853dbec8ee"
+    },
+    "layer": "L2",
+    "agent": "product",
+    "action": "INVESTIGATE",
+    "reason": "技能要求摘要，严格选区输出示例只列 edits，应用器容许可选元数据。存在指引张力，不能定性为运行时冲突",
+    "enforcement": "conditional",
+    "evidence": [
+      {
+        "path": "src/services/ai/RevisionAI.ts",
+        "line": 42,
+        "anchor": "返回 {\"edits\"",
+        "line_hash": "7cc3317e0a42766b"
+      },
+      {
+        "path": "src/services/revision/selectedRevision.ts",
+        "line": 81,
+        "anchor": "'edits', 'changedSummary', 'risks'",
+        "line_hash": "6c6ebdc5be7059cf"
+      }
+    ],
+    "atoms": [
+      "a3a7346d863b4815-1"
     ]
   }
 ]

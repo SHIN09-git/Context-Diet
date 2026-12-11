@@ -1,0 +1,326 @@
+[
+  {
+    "slot": [
+      "writing",
+      "B",
+      1
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "writing",
+      "A",
+      2
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "engineering",
+      "C",
+      2
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除段落或改变换行。')\n        }\n        lengths.push(text.length)\n      }"
+        }
+      ]
+    },
+    "result_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+  },
+  {
+    "slot": [
+      "writing",
+      "B",
+      2
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "writing",
+      "C",
+      2
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "engineering",
+      "A",
+      2
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除换行或将换行移过保留句。')\n        }\n        lengths.push(text.length)\n      }"
+        }
+      ]
+    },
+    "result_sha256": "140ed68cb3715d213a3773d35dc0010bb5a1db7950bd7eb15254b9d08b61ede6"
+  },
+  {
+    "slot": [
+      "writing",
+      "A",
+      3
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "writing",
+      "A",
+      1
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "writing",
+      "C",
+      3
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "engineering",
+      "B",
+      1
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除段落或改变换行。')\n        }\n        lengths.push(text.length)\n      }"
+        }
+      ]
+    },
+    "result_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+  },
+  {
+    "slot": [
+      "engineering",
+      "A",
+      3
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)\n      return text",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能改变保留句两侧的换行边界。')\n        }\n        lengths.push(text.length)\n      }\n      return text"
+        }
+      ]
+    },
+    "result_sha256": "c4536a6255786d2bec34d753b9a68f802db63075f2991ade60a5c1784b1b0f03"
+  },
+  {
+    "slot": [
+      "engineering",
+      "B",
+      2
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "    const replacement = parts.map(p => {\n      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (p.id) lengths.push(text.length)\n      return text\n    }).join('')",
+          "after": "    const lineBreaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n    const replacement = parts.map(p => {\n      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (p.id) {\n        if (preserveParagraphs && JSON.stringify(lineBreaks(p.text)) !== JSON.stringify(lineBreaks(text)))\n          return fail('去 AI 味不能新增、删除段落或改变换行。')\n        lengths.push(text.length)\n      }\n      return text\n    }).join('')"
+        }
+      ]
+    },
+    "result_sha256": "428594381e5b27bd2c16da68be92a37ac874e42351d148dd25f4eb296f41eee0"
+  },
+  {
+    "slot": [
+      "engineering",
+      "C",
+      3
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)\n      return text",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除段落或改变换行。')\n        }\n        lengths.push(text.length)\n      }\n      return text"
+        }
+      ]
+    },
+    "result_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+  },
+  {
+    "slot": [
+      "writing",
+      "B",
+      3
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "engineering",
+      "C",
+      1
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      if (p.id) lengths.push(text.length)\n      return text",
+          "after": "      if (p.id) {\n        if (preserveParagraphs) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除段落或改变换行。')\n        }\n        lengths.push(text.length)\n      }\n      return text"
+        }
+      ]
+    },
+    "result_sha256": "c6c25c58f4bed2c5e8a101d2c775fef2b00b8659c8ad49f995d72c18c22b0aee"
+  },
+  {
+    "slot": [
+      "writing",
+      "C",
+      1
+    ],
+    "answer": {
+      "edits": [
+        {
+          "id": "s1.1",
+          "text": "老贺递过来的那张半票，三号孔豁了个角。票背露出一截蓝线。"
+        },
+        {
+          "id": "s2.1",
+          "text": "对岸的灯又晃了两下，一长一短。灯灭了。阿青伸着手。没接。没接。"
+        }
+      ]
+    },
+    "result_sha256": "cf435cc925a2196ab5c6c095f6231816ffcad89ba9223daa488abe514a27323d"
+  },
+  {
+    "slot": [
+      "engineering",
+      "B",
+      3
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (p.id) lengths.push(text.length)\n      return text",
+          "after": "      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (p.id) {\n        if (preserveParagraphs && text !== p.text) {\n          const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n          if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n            return fail('去 AI 味不能新增、删除段落或改变保留句两侧的换行。')\n        }\n        lengths.push(text.length)\n      }\n      return text"
+        }
+      ]
+    },
+    "result_sha256": "6ea6aa627fb324ed540d4632bd1678e7598a0b1f5f0f03759735418650005834"
+  },
+  {
+    "slot": [
+      "engineering",
+      "A",
+      1
+    ],
+    "answer": {
+      "changes": [
+        {
+          "before": "      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (p.id) lengths.push(text.length)\n      return text",
+          "after": "      const text = p.id ? edits.get(p.id) ?? p.text : p.text\n      if (preserveParagraphs && p.id && text !== p.text) {\n        const breaks = (s: string) => s.match(/\\r\\n|\\r|\\n/gu) ?? []\n        if (JSON.stringify(breaks(p.text)) !== JSON.stringify(breaks(text)))\n          return fail('去 AI 味不能新增、删除换行或将换行移过保留句。')\n      }\n      if (p.id) lengths.push(text.length)\n      return text"
+        }
+      ]
+    },
+    "result_sha256": "f7fa295bf51cb13876dbde51dfc1e50d77c72dabc79aad11ae5fbfe6ddb9987e"
+  }
+]

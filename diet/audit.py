@@ -11,6 +11,10 @@ MD = {".md", ".mdx", ".mdc", ".rst", ".txt", ".prompt", ".jinja", ".jinja2", ".m
 CODE = {".ts", ".mts", ".js", ".mjs", ".tsx", ".jsx", ".cjs"}
 DIRECTIONS = re.compile(r"必须|不得|只能|需要|禁止|请|不要|不能|只输出|你是|应当|先读|you are |must |never |do not ", re.I)
 IGNORE = {".git", "node_modules", "dist", ".lab", ".runs", ".venv", "__pycache__"}
+ACTIONS = {"KEEP", "INVESTIGATE", "LAZY_LOAD", "GENERATE", "ENFORCE", "REMOVE", "PROTECT"}
+KEY_DOCS = {"AGENTS.md", "CONTRIBUTING.md", "TESTING.md", "SECURITY.md", "docs/AGENT_TOOL_API.md",
+            "docs/AGENT_PROJECT_AUTHORIZATION.md", "src/services/ai/LessAiToneSkill.ts",
+            "src/services/ai/RevisionAI.ts", "src/services/ai/AIPromptTemplates.ts"}
 
 
 def adapter(op, obj, root=BASE):
@@ -57,8 +61,8 @@ def clauses(line):
         if i % 2:
             piece += item
             continue
-        for part in re.split(r"(?<=[。！？；;])|(?<=\.)\s+(?=[A-Z])|(?<=，)(?=不得|禁止|不能|必须|不要|只在)", item):
-            if piece and piece[-1] in "。！？；;.，" and part:
+        for part in re.split(r"(?<=[。！？；;])|(?<=\.)\s+(?=[A-Z])|(?<=[，、])(?=不得|禁止|不能|必须|不要|只在|不初始化|不切换|不写入)", item):
+            if piece and piece[-1] in "。！？；;.，、" and part:
                 yield piece.strip()
                 piece = ""
             piece += part
@@ -76,10 +80,33 @@ def anchors(root):
         return dict(path=path, line=i, anchor=anchor, line_hash=digest(s)[:16])
     links = []
     for key, p, text, level, who, action, reason, kind, refs in load(EXP / "evidence.json"):
+        if action not in ACTIONS or (level=="L5" and action!="PROTECT"):
+            raise ValueError(f"Invalid action for {key}")
         source = find(p, text)
         links.append(dict(id=key, source=source, layer=level, agent=who, action=action, reason=reason,
                           enforcement=kind, evidence=[find(*ref.split("|", 1)) for ref in refs]))
     return links
+
+
+def schema_fields(tools):
+    """Address compiled properties by JSON pointer, including arrays and alternatives."""
+    def walk(tool, schema, pointer):
+        if not isinstance(schema, dict):
+            return
+        for name, child in schema.get("properties", {}).items():
+            pos = pointer + "/properties/" + name.replace("~","~0").replace("/","~1")
+            yield dict(id=digest(tool + pos)[:16], tool=tool, pointer=pos, agent="product",
+                       layer="L2", action="GENERATE", required=name in schema.get("required",[]),
+                       type=child.get("type"), enum=child.get("enum"), schema_sha256=digest(encode(child)),
+                       enforcement="declared_schema", load="tool_discovery")
+            yield from walk(tool, child, pos)
+        if "items" in schema:
+            yield from walk(tool, schema["items"], pointer+"/items")
+        for key in ("oneOf","anyOf","allOf"):
+            for i,child in enumerate(schema.get(key, [])):
+                yield from walk(tool,child,f"{pointer}/{key}/{i}")
+    for t in tools:
+        yield from walk(t["name"], t["inputSchema"], "/inputSchema")
 
 
 def scan(root, out, novel=False):
@@ -140,10 +167,17 @@ def scan(root, out, novel=False):
             continue
         if not rows and not (suffix in MD or rules or skill):
             continue
+        if novel and n.startswith("src/renderer/") and role=="prompt":
+            role = "candidate"  # Interface copy in the Prompt editor isn't necessarily a model instruction.
+            rows = [(line,text,"candidate") for line,text,_ in rows]
         who = "developer"
         if role in {"descriptor", "prompt", "fixture"} or (novel and n in {
                 "AGENTS.md", "docs/AGENT_PROJECT_AUTHORIZATION.md", "docs/AGENT_TOOL_API.md"}):
             who = "product"
+        elif novel and (n.startswith("docs/OPTIMIZATION_") or n in {
+                "docs/AGENT_RUNTIME_PLAN.md","docs/PIPELINE_RELIABILITY.md","docs/OPEN_SOURCE_GUIDE.md",
+                "docs/RELEASE_ARTIFACTS.md","PUBLIC_RELEASE_CHECKLIST.md","docs/BACKEND_PERFORMANCE_REVIEW.md"}):
+            who = "developer"
         elif role == "candidate" or (role == "documentation" and n not in {"CONTRIBUTING.md", "TESTING.md", "SECURITY.md"}):
             who = "unknown"
         load_mode = {"rule": "client_dependent", "skill": "on_demand", "prompt": "runtime_conditional",
@@ -164,7 +198,7 @@ def scan(root, out, novel=False):
                 key = f"{base}-{seen[base]}"
                 level = layer(phrase, kind)
                 action = {"L5": "PROTECT", "L4": "KEEP", "L2": "GENERATE" if kind == "descriptor" else "INVESTIGATE"}.get(level, "INVESTIGATE")
-                if kind == "candidate":
+                if kind == "candidate" and level != "L5":
                     action = "INVESTIGATE"
                 row = dict(id=key, path=n, line=line, text=phrase, agent=who, layer=level, tokens_estimate=tokens(phrase),
                            action=action, confidence="low", role=kind, evidence=[], duplicate_of=None, conflict_with=None)
@@ -205,12 +239,17 @@ def scan(root, out, novel=False):
     save(out / "trace.json", links)
     save(details / "tools.json", tools)
     if tools:
+        fields = list(schema_fields(tools))
+        (out / "fields.jsonl").write_text("".join(encode(a) + "\n" for a in fields), "utf8", newline="\n")
+        (out / "key-statements.jsonl").write_text("".join(encode(a) + "\n" for a in atoms
+                                     if a["path"] in KEY_DOCS), "utf8", newline="\n")
         save(out / "contracts.json", {t["name"]: dict(risk=t.get("riskLevel"), description=t["description"],
              required=t["inputSchema"].get("required", []), schema_hash=digest(encode(t["inputSchema"])),
              schema_bytes=len(encode(t["inputSchema"]).encode()), schema_tokens_estimate=tokens(encode(t["inputSchema"])))
              for t in tools})
     summary = dict(source=PIN if novel else None, files_considered=len(names), candidates=len(files),
                    markdown=sum(n.lower().endswith(".md") for n in files), tools=len(tools),
+                   schema_fields=len(fields) if tools else 0,
                    bytes=sum(f["bytes"] for f in files.values()), statements=len(atoms),
                    purposes=Counter(f["purpose"] for f in files.values()), reviewed=len(links),
                    layers=Counter(a["layer"] for a in atoms), agents=Counter(a["agent"] for a in atoms),
