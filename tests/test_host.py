@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 import unittest
 
-from acm.base import Job, Invalid, check, digest, encode, fingerprint, shape
+from acm.base import Job, Invalid, Fault, check, digest, encode, fingerprint, shape
 from acm.code import Code
 from acm.host import CompatibleCode, Host, task_schema
 from acm.novel import Novel
@@ -37,6 +37,54 @@ def simulated(host,actions=None,found=""):
 
 
 class Transfer(unittest.TestCase):
+    def test_reject_out_of_contract_work_before_memory_or_business_changes(self):
+        class Limited(Catalogue):
+            schema=shape(found={"type":"string","maxLength":2})
+        h=Host(Limited(1))
+        _,call=simulated(h,[OP("drop","advice")],found="M70214")
+        with self.assertRaisesRegex(Invalid,"schema bounds"):
+            h.accept(call)
+        self.assertFalse(h.job.done)
+        self.assertFalse(h.shelf.off)
+        self.assertTrue(h.journal()["failed"])
+
+    def test_nested_bounds_and_unsupported_contracts(self):
+        class Nested(Catalogue):
+            schema=shape(found={"type":"array","minItems":1,"maxItems":2,
+                                "items":{"type":"integer","minimum":-5,"maximum":5}})
+            def act(self,w,m,turn):
+                self.done=True
+                return "done"
+        for v in ([],[1,2,3],[-6],[0,6]):
+            h=Host(Nested(1))
+            _,call=simulated(h,found=v)
+            with self.assertRaisesRegex(Invalid,"schema bounds"):
+                h.accept(call)
+            self.assertFalse(h.job.done)
+        h=Host(Nested(1))
+        _,call=simulated(h,found=[-5,5])
+        h.accept(call)
+        self.assertTrue(Host.restore(Nested(1),h.journal()).job.done)
+        for spec in ({"type":"string","pattern":"abc"},
+                     {"type":"integer","minimum":9,"maximum":8},
+                     {"type":"array","maxItems":-1,"items":{"type":"string"}}):
+            class Unsupported(Catalogue):
+                schema=shape(found=spec)
+            with self.assertRaises(Invalid):
+                Host(Unsupported(1))
+
+    def test_unrenderable_envelope_is_terminal(self):
+        h=Host(Catalogue(1),byte_limit=200)
+        with self.assertRaisesRegex(Fault,"mandatory envelope"):
+            h.request()
+        self.assertTrue(h.finished)
+        self.assertTrue(h.journal()["failed"])
+        self.assertFalse(h.steps)
+        with self.assertRaises(Invalid):
+            h.request()
+        with self.assertRaises(Invalid):
+            Host.restore(Catalogue(1),h.journal())
+
     def test_directory_start_is_restorable_for_an_unregistered_job(self):
         host=Host(Catalogue(7),arm="E",turns=3)
         p,c=simulated(host,[OP("pin","inventory"),OP("read","advice")])

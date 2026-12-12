@@ -21,6 +21,54 @@ from .provider import MODEL
 from .study import assert_call
 
 
+# assert_call checks the strict types, object fields and string enums used in
+# the original trials. The public host also advertises these scalar/array limits.
+_BOUNDS = {"integer": ("minimum", "maximum"), "array": ("minItems", "maxItems"),
+           "string": ("minLength", "maxLength")}
+
+
+def _check_schema(node):
+    """Reject unsupported constraints before spending a model call."""
+    kind=node.get("type")
+    keys={"object":{"properties","required","additionalProperties"},
+          "array":{"items"},"string":{"enum"},"integer":set(),"boolean":set()}
+    check(kind in keys,"unsupported schema type")
+    allowed=keys[kind] | {"type","description","title"} | set(_BOUNDS.get(kind,()))
+    check(node.keys() <= allowed,"unsupported schema constraint")
+    if kind in _BOUNDS:
+        low,high=_BOUNDS[kind]
+        for k in (low,high):
+            if k in node:
+                check(type(node[k]) is int and (kind=="integer" or node[k]>=0),"invalid schema bound")
+        if low in node and high in node:
+            check(node[low]<=node[high],"contradictory schema bounds")
+    if kind=="object":
+        props=node["properties"]
+        check(node.get("additionalProperties") is False and set(node["required"])==props.keys(),
+              "object schemas must require exactly their declared fields")
+        for child in props.values():
+            _check_schema(child)
+    elif kind=="array":
+        _check_schema(node["items"])
+    elif "enum" in node:
+        values=node["enum"]
+        check(type(values) is list and values and all(type(v) is str for v in values),"invalid string enum")
+
+
+def _check_bounds(value,node):
+    kind=node["type"]
+    if kind in _BOUNDS:
+        low,high=_BOUNDS[kind]
+        n=value if kind=="integer" else len(value)
+        check(node.get(low,n)<=n<=node.get(high,n),"response outside schema bounds")
+    if kind=="object":
+        for key,child in node["properties"].items():
+            _check_bounds(value[key],child)
+    elif kind=="array":
+        for item in value:
+            _check_bounds(item,node["items"])
+
+
 def task_schema(job: Job, arm="D"):
     """Express model-visible cardinalities without turning them into more prompt prose."""
     check(arm in ("A","B","C","D","E"),"unknown policy")
@@ -112,6 +160,7 @@ class Host(Runtime):
         self.limits=dict(turns=turns,bytes=byte_limit,retrieval=lexical_bytes,total_bytes=turns*byte_limit)
         self.schema=task_schema(job,arm)
         check(size(encode(self.schema))<=MODEL["max_schema_bytes"],"contract exceeds limit")
+        _check_schema(self.schema)
         self.parent=fingerprint([self.subject,self.limits])
         self.steps=[]
         self.memo=self.feedback=self.history=""
@@ -127,7 +176,12 @@ class Host(Runtime):
 
     def request(self):
         check(self._pending is None and not self.finished,"nothing to request")
-        prompt,_=super().request()
+        try:
+            prompt,_=super().request()
+        except Exception:
+            # release() may already have advanced the job. Never silently repeat it.
+            self._failed=True
+            raise
         self._pending=Packet(len(self.steps)+1,prompt,deepcopy(self.schema),digest(prompt),
                              self.limits["turns"]-len(self.steps),MODEL["max_seconds"],MODEL["window"])
         return deepcopy(self._pending)
@@ -141,6 +195,7 @@ class Host(Runtime):
             record=deepcopy(call)
             check(record["thread_sha256"] not in self._threads,"the provider reused a thread")
             answer=assert_call(record,p.prompt,p.schema)
+            _check_bounds(answer,p.schema)
             self._threads.add(record["thread_sha256"])
             return deepcopy(super().accept(answer,record))
         except Exception:
