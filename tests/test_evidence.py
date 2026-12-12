@@ -17,7 +17,7 @@ from acm.portable import audit
 from acm.ledger import correct
 from acm.protocols import conditions, plan, replay, verify
 from acm.study import request_record
-from acm.synthesis import calibration,matched,totals
+from acm.synthesis import calibration,handoff,matched,totals
 from tests.test_acm import OP, offline_call, render
 from tests.test_rounds import ordinary
 from acm.memory import Shelf
@@ -192,6 +192,18 @@ class Auditing(TestCase):
 
 
 class Fields(TestCase):
+    def test_handoff_is_only_source_if_the_literal_is_absent_everywhere_else(self):
+        import json
+        prev=dict(rejected=[],call=dict(answer_text=json.dumps({"memo":"A1234 B5678"})))
+        card=dict(steps=[prev,{}],delivery={"1":{"rows":[dict(id="row",seal="A1234",stub="B5678")]}})
+        fields=[dict(correct=True,turn=2,wave=1,id="row",field=k,present=True,original_sha256=digest(v))
+                for k,v in [("seal","A1234"),("stub","B5678")]]
+        trial=dict(id="fixture",arm="E",variant=1,fields=fields)
+        result=handoff(card,trial,["first","上次交接：A1234 B5678\n上次回执：\n[copy raw]\nB5678"])
+        self.assertEqual((result["in_previous_memo"],result["only_in_previous_memo"]),(2,1))
+        self.assertTrue(result["events"][0]["only_in_memo"])
+        self.assertFalse(result["events"][1]["only_in_memo"])
+
     def test_catalogue_agrees_with_real_search_and_rejects_drift(self):
         shelf=Shelf("D")
         shelf.put("limits","Do not edit","rule")

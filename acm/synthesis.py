@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import json
 
 from .archive import evidence, json_bytes, read_blob, safe, write_once
 from .base import REPORTS, check, digest, load
 from .evidence import cost
-from .explorer import verify_document
+from .explorer import unpack,verify_document
 from .portable import audit
 from .protocols import conditions, verify
 from .study import assert_call
@@ -102,6 +103,41 @@ def capacity(baseline,tight):
     return compare
 
 
+def handoff(card,trial,prompts):
+    """Trace correct literal fields seen only in the previous handoff at submission.
+
+    This is a descriptive test, not a new score or proof of causal necessity.
+    A literal duplicated in a draft or search hit is not exclusive to the handoff.
+    """
+    found=[]
+    missing=0
+    for f in trial["fields"]:
+        if not f["correct"]:
+            continue
+        n=f["turn"]
+        records=card["delivery"][str(f["wave"])]["rows"]
+        value=next(row[f["field"]] for row in records if row["id"]==f["id"])
+        check(digest(value)==f["original_sha256"],"literal mismatch")
+        prompt=prompts[n-1]
+        check((value in prompt)==f["present"],"different field exposure")
+        missing+=value not in prompt
+        if n==1:
+            continue
+        prev=card["steps"][n-2]
+        if "memo" in prev["rejected"]:
+            continue
+        memo=json.loads(prev["call"]["answer_text"])["memo"]
+        if value not in memo:
+            continue
+        segment="上次交接："+memo+"\n上次回执："
+        check(prompt.count(segment)==1,"ambiguous handoff")
+        exclusive=value not in prompt.replace(segment,"",1)
+        found.append(dict(turn=n,wave=f["wave"],item=f["id"],field=f["field"],only_in_memo=exclusive))
+    return dict(id=trial["id"],arm=trial["arm"],variant=trial["variant"],correct=sum(f["correct"] for f in trial["fields"]),
+                correct_without_literal=missing,in_previous_memo=len(found),
+                only_in_previous_memo=sum(x["only_in_memo"] for x in found),events=found)
+
+
 def report():
     pilot=calibration()
     state=load(REPORTS/"limit"/"eligibility.json")
@@ -123,7 +159,14 @@ def report():
         result=audit(key)
         trials=load(REPORTS/key/"trials.json")
         data[key]=trials
-        displayed=verify_document((REPORTS/key/"index.html").read_bytes(),bundle,trials) if trials else 0
+        tracing=[]
+        displayed=0
+        if trials:
+            html=(REPORTS/key/"index.html").read_bytes()
+            displayed=verify_document(html,bundle,trials)
+            for card,trial,shown in zip(bundle["cards"],trials,unpack(html)["rows"],strict=True):
+                if trial["task"]=="ledger":
+                    tracing.append(handoff(card,trial,[t["prompt"] for t in shown["turns"]]))
         if key!="limit":
             controls[key]=matched(trials,result)
         reservations.extend(bundle["meter"]["reservations"])
@@ -134,7 +177,7 @@ def report():
         check(displayed==values["actor_calls"]+values["cards"],"missing requests in published viewer")
         extra=cost([x["call"] for x in bundle["extras"]])
         check(values["total"]+extra["tokens"]==cost(measured)["tokens"],"unassigned session cost")
-        summaries[key]=dict(status=result["status"],results=values,displayed_packets=displayed,
+        summaries[key]=dict(status=result["status"],results=values,displayed_packets=displayed,handoffs=tracing,
                             measured_extras=extra,elapsed_seconds=result["elapsed_seconds"],
                             missing=result["missing"],unmeasured=result["unmeasured"])
     ids=[s["thread"] for s in calls]+[r["thread_sha256"] for r in pilot]
