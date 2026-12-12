@@ -3,15 +3,17 @@ from __future__ import annotations
 
 import argparse
 import base64
+import gzip
 import json
 from pathlib import Path
 
 from .archive import compress,evidence,write_once,report_directory
-from .base import TRACES, LOCAL, check, load
+from .base import TRACES, LOCAL, array, check, fingerprint, load, shape, size
 from .actions import transitions
-from .engine import judge_request
+from .engine import ACTION, JOBS, JUDGMENT, judge_request
 from .evidence import per_trial,field_observations
 from .protocols import plan,verify,replay
+from .study import assert_call,request_record
 
 
 def membership(prompt,view,previous):
@@ -30,6 +32,20 @@ def membership(prompt,view,previous):
         check(type_==visible.get(ref,"off"),"catalogue conflicts with delivery")
         fields[key]=[revision,type_,ref in hits,mode.endswith("!")]
     return fields
+
+
+def presentation(card,points,fields,prompts,judge_prompt):
+    turns=[]
+    for row,prompt in zip(card["steps"],prompts,strict=True):
+        call=row["call"]
+        catalogue=membership(prompt,row["view"],turns[-1]["memory"] if turns else [])
+        turns.append(dict(view=row["view"],usage=call["usage"],seconds=call["seconds"],
+               catalogue=catalogue,
+               prompt=prompt,output=json.loads(call["answer_text"]),feedback=row["feedback"],
+               effects=row["applied"],memory=row["memory"]))
+    return dict(summary=points,turns=turns,fields=fields,operations=transitions(card),
+                grade=card["grade"],review=json.loads(card["judge"]["answer_text"]),
+                judge_prompt=judge_prompt,delivery=card["delivery"])
 
 
 def records(name,preview=False,run_id="main"):
@@ -52,17 +68,7 @@ def records(name,preview=False,run_id="main"):
         rt,prompts=replay(card,slot,limits[slot["task"]],name=name)
         points=per_trial(card,timing[sid])
         fields=field_observations(card,rt,prompts)
-        turns=[]
-        for row,prompt in zip(card["steps"],prompts,strict=True):
-            call=row["call"]
-            catalogue=membership(prompt,row["view"],turns[-1]["memory"] if turns else [])
-            turns.append(dict(view=row["view"],usage=call["usage"],seconds=call["seconds"],
-                   catalogue=catalogue,
-                   prompt=prompt,output=json.loads(call["answer_text"]),feedback=row["feedback"],
-                   effects=row["applied"],memory=row["memory"]))
-        data.append(dict(summary=points,turns=turns,fields=fields,operations=transitions(card),
-                         grade=card["grade"],review=json.loads(card["judge"]["answer_text"]),
-                         judge_prompt=judge_request(rt.job)[0],delivery=card["delivery"]))
+        data.append(presentation(card,points,fields,prompts,judge_request(rt.job)[0]))
     return dict(name=name,seal=lock["sha256"],preview=preview,rows=data)
 
 
@@ -70,6 +76,43 @@ def document(data):
     html=Path(__file__).with_name("explorer.html").read_text("utf8")
     check(html.count("<!--EVIDENCE-->")==1,"invalid template")
     return html.replace("<!--EVIDENCE-->",base64.b64encode(compress(data)).decode()).encode()
+
+
+def unpack(html):
+    """Treat the published view as data. Never execute its scripts to validate its contents."""
+    template=Path(__file__).with_name("explorer.html").read_bytes()
+    prefix,suffix=template.split(b"<!--EVIDENCE-->")
+    check(html.startswith(prefix) and html.endswith(suffix),"unrecognized viewer template")
+    encoded=html[len(prefix):-len(suffix)]
+    return json.loads(gzip.decompress(base64.b64decode(encoded,validate=True)))
+
+
+def verify_document(html,bundle,trials):
+    """Bind all displayed user requests, judges, and answer schemas to sealed packet hashes offline."""
+    data=unpack(html)
+    check(not data["preview"] and data["name"]==bundle["protocol"] and
+          data["seal"]==bundle["seal"],"viewer registration")
+    count=0
+    for card,shown,trial in zip(bundle["cards"],data["rows"],trials,strict=True):
+        sub=card["subject"]
+        sid=sub["id"]
+        prompts=[s["prompt"] for s in shown["turns"]]
+        schema=shape(memory=array(ACTION),memo="string",work=JOBS[sub["task"]].schema)
+        packets=[(f"turn-{i:02}",p,schema,s["call"]) for i,(p,s) in enumerate(zip(prompts,card["steps"],strict=True),1)]
+        packets.append(("judge",shown["judge_prompt"],JUDGMENT,card["judge"]))
+        for tag,prompt,contract,call in packets:
+            assert_call(call,prompt,contract)
+            base=f"{sid}/{tag}/attempt-"
+            measured=bundle["observed"]
+            proof=measured[base+("2" if base+"2" in measured else "1")]
+            check(proof["packet"]==fingerprint(request_record(prompt,contract)),"viewer packet changed")
+            count+=1
+        check(all(size(p)==s["view"]["bytes"] for p,s in zip(prompts,card["steps"],strict=True)),
+              "viewer request length")
+        points=per_trial(card,bundle["timing"][sid])
+        check(shown==presentation(card,points,trial["fields"],prompts,shown["judge_prompt"]),
+              "viewer does not match the sealed record")
+    return count
 
 
 def build(name,preview=False,run_id="main"):

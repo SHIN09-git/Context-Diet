@@ -1,14 +1,19 @@
 """Offline fixtures for accounting, request attribution, and conditional quota gates."""
 from copy import deepcopy
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from acm.archive import audit_registry, rebuild, report_directory
-from acm.base import Invalid, REPORTS, TRACES, digest, fingerprint
+from acm.archive import audit_registry, export, rebuild, report_directory, verify_report
+from acm.base import Invalid, REPORTS, TRACES, digest, fingerprint, save
 from acm.decompose import split
 from acm.engine import Runtime, judge_request
-from acm.evidence import field_observations, recovery_events
-from acm.explorer import membership
+from acm.evidence import field_observations, recovery_events, per_trial
+from acm.explorer import membership,presentation,document,verify_document
+from acm.portable import audit
 from acm.ledger import correct
 from acm.protocols import conditions, plan, replay, verify
 from acm.study import request_record
@@ -42,6 +47,47 @@ def partial_bundle():
 
 
 class Auditing(TestCase):
+    def test_local_archive_round_trip_and_raw_tamper(self):
+        """Exercise raw disk I/O in a throwaway directory with synthetic data only."""
+        lock,bundle=partial_bundle()
+        card=bundle["cards"][0]
+        slot=card["subject"]
+        sid=slot["id"]
+        rt,prompts=replay(card,slot,card["limits"],name="v2")
+        with TemporaryDirectory() as tmp, patch("acm.archive.TRACES",Path(tmp)), \
+                patch("acm.archive.verify",return_value=lock), redirect_stdout(StringIO()):
+            base=Path(tmp)/"v2"/"local"
+            folder=base/sid
+            save(base/"meter.json",bundle["meter"])
+            save(base/"halted.json",bundle["end"])
+            for name,value in dict(card=card,submission=card["delivery"],sources=rt.shelf.raw(),
+                                   timing=bundle["timing"][sid],allocation=dict(subject=slot)).items():
+                save(folder/(name+".json"),value)
+            def record(tag,prompt,schema,call):
+                dest=folder/tag/"attempt-1"
+                save(dest/"input.json",request_record(prompt,schema))
+                save(dest/"usage.json",call)
+                save(dest/"events.json",[
+                    dict(type="thread.started",thread_id="offline-test"+prompt),
+                    dict(type="item.completed",item=dict(type="agent_message",text=call["answer_text"])),
+                    dict(type="turn.completed",usage=call["usage"])])
+            for i,(step,prompt) in enumerate(zip(card["steps"],prompts,strict=True),1):
+                tag=f"turn-{i:02}"
+                record(tag,prompt,rt.schema,step["call"])
+                save(folder/tag/"result.json",step)
+            record("judge",*judge_request(rt.job),card["judge"])
+            export("v2","local")
+            self.assertTrue((base/"report/evidence.json.gz").is_file())
+            self.assertEqual(audit("v2","local")["complete_cards"],1)
+            verify_report("v2","local","local")
+            save(folder/"judge/attempt-1/events.json",[])
+            from acm.base import Fault
+            with self.assertRaises(Fault):
+                verify_report("v2","local","local")
+            (base/"report/scores.csv").write_text("wrong",encoding="utf8")
+            with self.assertRaisesRegex(Invalid,"checksum"):
+                audit("v2","local")
+
     def test_new_resamples_do_not_publish_over_original_files(self):
         for name in ("v1","v2","limit"):
             self.assertEqual(report_directory(name),REPORTS/name)
@@ -112,6 +158,26 @@ class Auditing(TestCase):
             next(iter(bundle["observed"].values()))["packet"]=digest("wrong system")
             with self.assertRaisesRegex(Invalid,"system"):
                 rebuild(bundle)
+
+    def test_unauthenticated_view_cannot_replace_prompts_or_grades(self):
+        lock,bundle=partial_bundle()
+        card=bundle["cards"][0]
+        slot=card["subject"]
+        with patch("acm.archive.verify",return_value=lock):
+            trials,_=rebuild(bundle)
+        rt,prompts=replay(card,slot,card["limits"],name="v2")
+        points=per_trial(card,bundle["timing"][slot["id"]])
+        view=presentation(card,points,trials[0]["fields"],prompts,judge_request(rt.job)[0])
+        payload=dict(preview=False,seal=lock["sha256"],name="v2",rows=[view])
+        self.assertEqual(verify_document(document(payload),bundle,trials),9)
+        with self.assertRaises(Invalid):
+            verify_document(b"modified"+document(payload),bundle,trials)
+        view["summary"]["quality"]=0
+        with self.assertRaises(Invalid):
+            verify_document(document(payload),bundle,trials)
+        view["turns"][0]["prompt"]+="extra answer"
+        with self.assertRaisesRegex(Invalid,"prompt"):
+            verify_document(document(payload),bundle,trials)
 
     def test_session_cost_split_includes_extra_turns_and_cache(self):
         _,bundle=partial_bundle()

@@ -7,6 +7,7 @@ from collections import Counter
 from .archive import evidence, json_bytes, read_blob, safe, write_once
 from .base import REPORTS, check, digest, load
 from .evidence import cost
+from .explorer import verify_document
 from .portable import audit
 from .protocols import conditions, verify
 from .study import assert_call
@@ -122,6 +123,7 @@ def report():
         result=audit(key)
         trials=load(REPORTS/key/"trials.json")
         data[key]=trials
+        displayed=verify_document((REPORTS/key/"index.html").read_bytes(),bundle,trials) if trials else 0
         if key!="limit":
             controls[key]=matched(trials,result)
         reservations.extend(bundle["meter"]["reservations"])
@@ -129,9 +131,11 @@ def report():
         calls.extend(measured)
         unknown+=result["unmeasured"]
         values=totals(trials)
+        check(displayed==values["actor_calls"]+values["cards"],"missing requests in published viewer")
         extra=cost([x["call"] for x in bundle["extras"]])
         check(values["total"]+extra["tokens"]==cost(measured)["tokens"],"unassigned session cost")
-        summaries[key]=dict(status=result["status"],results=values,measured_extras=extra,elapsed_seconds=result["elapsed_seconds"],
+        summaries[key]=dict(status=result["status"],results=values,displayed_packets=displayed,
+                            measured_extras=extra,elapsed_seconds=result["elapsed_seconds"],
                             missing=result["missing"],unmeasured=result["unmeasured"])
     ids=[s["thread"] for s in calls]+[r["thread_sha256"] for r in pilot]
     check(len(set(ids))==len(ids),"reused thread across pilot or studies")
