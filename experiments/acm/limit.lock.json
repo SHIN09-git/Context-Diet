@@ -1,0 +1,45 @@
+{
+  "protocol": "limit",
+  "slots": [
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 1,
+      "phase": "primary",
+      "id": "02c49845c45098f4"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 3,
+      "phase": "primary",
+      "id": "0f30da0db254b2b3"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 2,
+      "phase": "primary",
+      "id": "e13748c2bd014b2a"
+    }
+  ],
+  "model": {
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.177.1",
+    "window": 131072,
+    "max_seconds": 210,
+    "max_completion_bytes": 24000,
+    "max_schema_bytes": 6000,
+    "max_request_bytes": 88000,
+    "max_quota_percent": 75
+  },
+  "inherits": "cf626ba69b147167ea23780950fcde4928647f71f01e967ce404c2a3e14dcdbd",
+  "inputs": {
+    "acm/protocols.py": "f80b9a7055fb94a25fadf0dd8a4f81f66552aec7db08447dc65f2457b56649eb",
+    "experiments/acm/limit.json": "abbdf33b8a1314c3656721ea5778e81f042de221c7d39c6646c9adf536d04d09",
+    "experiments/acm/v2.lock.json": "122680b182f2334d3c993168fa00115e06f4c9a990ae14c6d6cd9bb9560a26d6"
+  },
+  "created": "2026-12-12T00:36:24+00:00",
+  "sha256": "d9933a1dae4a4ecc7e63b556fab6231d05eaf0d71e8abc4561b13c21e7baa95e"
+}

@@ -11,7 +11,7 @@ from .base import REPORTS, TRACES, LOCAL, check, load
 from .actions import transitions
 from .engine import judge_request
 from .evidence import per_trial,field_observations
-from .rounds import plan,verify,replay
+from .protocols import plan,verify,replay
 
 
 def records(name,preview=False):

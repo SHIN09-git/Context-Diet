@@ -2,7 +2,7 @@
 import argparse
 from .base import *
 from .provider import quota, version
-from .rounds import verify, freeze, run as study
+from .protocols import verify, freeze, run as study
 
 
 def main():

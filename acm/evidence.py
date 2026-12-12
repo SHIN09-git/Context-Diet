@@ -203,6 +203,8 @@ def analyze_rows(rows):
 
 def decisions(cards,spec):
     """Keep the initial decision fixed even when a fourth block changes rank."""
+    if spec["id"]=="limit":
+        return {}
     if spec["id"]=="v2":
         from .rounds import contrast
         return contrast(cards)

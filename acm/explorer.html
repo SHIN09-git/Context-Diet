@@ -258,6 +258,9 @@ async function start(){
   if(archive.name==="v2"){
     tasks.ledger="合袋压力";arms.C="按号选册";arms.D="全量起步";arm="E";
   }
+  if(archive.name==="limit"){
+    tasks.ledger="24 KB 容量检查";arm="E";
+  }
   el("stamp").textContent=(archive.preview?"运行中 · ":archive.name.toUpperCase()+" · ")+rows.length+" 份交付 · 离线";
   el("seal").textContent="登记 SHA-256   "+archive.seal;
   const [id,n,t]=location.hash.slice(1).split("/");

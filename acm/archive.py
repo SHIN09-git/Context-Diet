@@ -13,7 +13,7 @@ from .base import DATA, REPORTS, TRACES, Invalid, check, digest, encode, fingerp
 from .engine import judge_request
 from .evidence import cost, per_trial, decisions, analyze_rows, field_observations
 from .provider import MODEL, interpret
-from .rounds import plan,verify,replay
+from .protocols import plan,verify,replay
 from .actions import transitions,session_rows,table
 
 
