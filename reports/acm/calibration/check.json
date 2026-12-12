@@ -1,0 +1,21 @@
+{
+  "sha256": "aa86a40225a0690cea7569d23f03617afd6e185ba19b2c248f75b5e793277221",
+  "usage": {
+    "input_tokens": 25768,
+    "output_tokens": 355,
+    "cached_input_tokens": 0,
+    "reasoning_output_tokens": 0,
+    "tokens": 26123,
+    "seconds": 58.08,
+    "count": 4,
+    "peak_input": 9089,
+    "peak_turn": 9243,
+    "money": null
+  },
+  "literal_present": [
+    true,
+    false,
+    false,
+    true
+  ]
+}

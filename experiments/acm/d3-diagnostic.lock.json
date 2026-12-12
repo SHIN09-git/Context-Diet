@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-12T00:17:53+00:00",
+  "protocol": {
+    "protocol": "d3-diagnostic-v1",
+    "scope": "Post-hoc, no changes to registered outcomes or prompts. Apply every case to every completed or incomplete d3 delivery with a score card. The liberal malformed suffix is informational only. No model calls or score changes.",
+    "scripts": {
+      "compatibility.py": "348b4db5a5c76d98a13963f11e1865d3b43f40bf85f0af55fa17903bbd07e9f9",
+      "probe_audit.py": "4fe3d919f329a69c3b5cd5dcb0be8887206c974eaf990f28908bc78dfe63278e"
+    },
+    "fixture_hash": "991f249f4f63a172e9a4ebd95d0980fc5c4b360c222ba36a31a4d370ee35585b",
+    "reference_hash": "f753ebf772fb12a37aa7dc47393cf214dc3c9b5ed17e1895f9de82c748986c44",
+    "counts": {
+      "plain": 64,
+      "typed": 32,
+      "incomplete": 36,
+      "suffix": 36,
+      "positions": 64,
+      "strict": 64
+    }
+  }
+}

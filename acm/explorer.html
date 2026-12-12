@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Context Diet · 上下文治理实验</title>
+<style>
+:root{--ink:#182f30;--faint:#536563;--rule:#d6dbd4;--wash:#f5f6f0;--paper:#fffefa;--teal:#006b60;--stone:#788d88;--mint:#e2efe8;--accent:#b44923;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--body:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.6 var(--body);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+button,select,input{font:inherit;color:inherit;border:0;background:none}
+button,select{cursor:pointer}
+button:hover,select:hover{background:#e7ede7}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cc6d46;outline-offset:2px}
+button{border-radius:4px}
+h1,h2,p{margin:0} h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.055em;line-height:1.35}
+h2{font-size:21px;letter-spacing:-.03em}
+code,.mono,td.num{font:13px/1.55 var(--mono)}
+.wrap{max-width:1200px;margin:auto;padding:0 36px}
+header{background:var(--ink);color:#f6f8ef}
+header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:58px}
+.brand{font:600 22px Georgia,serif;display:flex;align-items:center;gap:13px;letter-spacing:-.6px}
+.brand svg{color:#b1e5cf}
+header .info{color:#d0e4dc;font-size:12px;letter-spacing:.6px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:14px;padding:33px 0 23px}
+.kicker{font:600 11px/1.4 var(--mono);letter-spacing:1.7px;color:var(--teal);margin-bottom:5px}
+.section{background:var(--paper);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.headbar{padding:13px 21px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.group{display:flex;align-items:center;gap:4px}
+.group button,.tabs button{padding:6px 14px;white-space:nowrap}
+.group button.active{color:#fff;background:var(--teal);font-weight:600}
+.group.tasks{background:#e7ebe3;padding:4px;border-radius:7px}
+.group.tasks button{padding:7px 17px;font-size:14px}
+.group.tasks button.active{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #20361a18}
+small,.muted{color:var(--faint);font-size:12px}
+.compare{display:grid;grid-template-columns:1.25fr 1.14fr .65fr 2fr .83fr;gap:18px;align-items:center;padding:10px 24px;width:100%;text-align:left;border-radius:0}
+button.compare{border-bottom:1px solid #e9ece6;line-height:1.3;position:relative}
+button.compare.active{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
+.labels{color:var(--faint);font-size:12px;padding-top:12px;padding-bottom:5px}
+.chip{display:inline-block;width:24px;margin-right:11px;font:600 14px/24px var(--mono);background:#e6eae5;text-align:center;border-radius:4px}
+.active .chip{color:#fff;background:var(--teal)}
+.qual{white-space:nowrap}
+.spark{display:flex;align-items:center;gap:12px}
+.spark b{font:600 14px/1.5 var(--mono)}
+.spark .ticks{display:flex;gap:9px;align-items:center;font:12px/1 var(--mono);color:var(--faint)}
+.track{display:flex;align-items:center;gap:13px}
+.track i{height:8px;position:relative;overflow:hidden;background:#e3e8e1;flex:1;border-radius:2px}
+.track b{height:100%;display:block;background:#81958e}
+.active .track b{background:var(--teal)}
+.track .num{min-width:68px;text-align:right}
+.note{padding:11px 24px;font-size:12px;color:var(--faint);line-height:1.7}
+.section-title{margin:27px 0 13px;gap:8px}
+.section-title .group{font-size:13px;flex-wrap:wrap;justify-content:end}
+.section-title .group button{border:1px solid var(--rule);padding:4px 13px;background:var(--paper)}
+.section-title .group button.active{border-color:var(--teal);color:var(--teal);background:var(--mint)}
+.accent{color:var(--teal)}
+.warn{color:var(--accent)}
+.overview{display:grid;grid-template-columns:1fr 305px}
+.overview>div{padding:19px 24px 14px;min-width:0}
+.overview aside{padding:19px 22px;border-left:1px solid var(--rule);background:#f7f8f2;display:flex;flex-direction:column;gap:10px}
+.key{display:inline-block;width:8px;height:8px;background:var(--teal);margin-right:5px;border-radius:1px}
+.key.out{background:#c0663b;margin-left:16px}
+.chart{display:flex;gap:6px;height:158px;border-bottom:1px solid var(--rule);margin-top:8px;padding-bottom:2px;background:linear-gradient(to bottom,transparent 49.5%,#edf0e9 49.5%,#edf0e9 50.2%,transparent 50.2%)}
+.chart button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:3px 2px;font:12px/1.35 var(--mono)}
+.chart button.active{color:var(--teal);background:var(--mint);font-weight:600;box-shadow:inset 0 -2px var(--teal)}
+.chart .stack{display:flex;flex-direction:column;justify-content:end;width:60%;max-width:40px;min-height:2px}
+.stack i{background:#7e9991;display:block}
+.active .stack i{background:var(--teal)}
+.stack i:first-child{background:#c0663b;min-height:2px}
+.big{font:600 26px/1.1 var(--mono);letter-spacing:-1px}
+.stats{display:flex;gap:24px;align-items:center}
+.stats span,.stats strong{display:block}
+.stats strong{margin-top:6px}
+aside .row{font-size:13px}
+.rule{border-top:1px solid var(--rule)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);overflow:auto;padding:0 15px}
+.tabs button{padding:12px 14px;color:var(--faint);font-size:13px}
+.tabs button.active{box-shadow:inset 0 -2px var(--teal);font-weight:600;color:var(--teal)}
+.panel{padding:18px 24px 22px}
+.panel .row{margin-bottom:10px;flex-wrap:wrap}
+.panel strong{font-size:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#f2f4ee;padding:18px;border-radius:5px;font:13px/1.72 var(--mono),var(--body);max-height:560px;overflow:auto;margin:12px 0}
+input{border:1px solid var(--rule);border-radius:4px;padding:5px 9px;font-size:13px;min-width:0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+td,th{border-bottom:1px solid #e4e8e1;padding:8px 9px;overflow-wrap:anywhere}
+th{background:#f0f3ed;color:var(--faint);font-size:12px;font-weight:500;white-space:nowrap}
+tbody tr:last-child td{border:0}
+.over{overflow:auto}
+.hash{font:11px/1.6 var(--mono);overflow-wrap:anywhere}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--teal);font-size:13px}
+footer{padding:22px 0 38px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--faint);font-size:12px}
+.reason{font:16px/1.9 var(--body);max-width:72ch;margin:12px 0}
+.fail{color:var(--accent);padding:24px 0}
+.empty{padding:16px 0;font-size:13px;color:var(--faint)}
+@media(max-width:900px){.wrap{padding:0 20px}.overview{grid-template-columns:1fr 239px}.overview>div{padding:15px}.overview aside{padding:14px 16px}.compare{gap:10px;padding:10px 15px}.spark .ticks{display:none}.compare{grid-template-columns:1.4fr .8fr .6fr 2.1fr .86fr}.group.tasks button{padding:6px 12px}.chart button{font-size:11px}.chart{gap:3px}.track{gap:5px}.panel{padding:15px}.big{font-size:23px}}
+@media(max-width:720px){.intro{flex-direction:column;align-items:start;padding:24px 0 17px}.wrap{padding:0 14px}header .wrap{height:52px}.brand{font-size:19px}.brand svg{width:23px}header .info{letter-spacing:0;font-size:11px}.tasks{width:100%}.tasks button{flex:1}.group.tasks button{padding:7px 4px;font-size:13px}.headbar{gap:7px;padding:10px 12px}.headbar .group button{padding:4px 11px;font-size:12px}.compare{grid-template-columns:1.2fr .67fr .51fr .94fr;font-size:12px;gap:4px;padding:9px 11px}.compare>:last-child,.track i,.mobile-hide{display:none}.chip{width:18px;font:600 12px/20px var(--mono);margin-right:5px}.labels{font-size:11px}.track{justify-content:end}.track .num{font:12px/1.2 var(--mono);min-width:0}.spark b{font-size:13px}.compare.labels span:nth-child(4){text-align:right}.note{padding:10px 12px;font-size:11px}.section-title{align-items:start;flex-direction:column;margin-top:21px}.section-title .group button{padding:4px 11px}h2{font-size:19px}.overview{grid-template-columns:1fr}.overview aside{border-left:0;border-top:1px solid var(--rule);gap:6px}.overview>div{padding:13px 10px}.chart{height:133px}.chart button{font-size:10px;padding:3px 0}.overview aside .stats{justify-content:space-between}.stats strong{margin-top:4px}.big{font-size:20px}.tabs{gap:0;padding:0 5px}.tabs button{padding:10px;font-size:13px}.panel{padding:12px}.panel strong{font-size:14px}td,th{padding:7px 6px;font-size:12px}pre{padding:12px;font-size:12px}.reason{font-size:14px}.panel input{width:100%}}
+button.compare .mono:last-child,.labels span:last-child{text-align:right}
+#panel tr.evidence{background:#e2efe8}
+#panel[data-tab="fields"] td:first-child,#panel[data-tab="fields"] td:nth-child(3){white-space:nowrap}
+#panel[data-tab="pages"] td:first-child,#panel[data-tab="moves"] td:nth-child(2){min-width:98px}
+@media(max-width:720px){
+ .tabs{flex-wrap:wrap;padding:4px 3px}
+ .tabs button{font-size:12px;padding:7px 9px}
+ .chart button{font-size:clamp(8px,2.45vw,10px)}
+ .panel[data-tab="fields"] td,.panel[data-tab="fields"] th{padding:7px 4px;font-size:11px}
+ .panel[data-tab="fields"] td:first-child{font-size:12px}
+ .panel[data-tab="pages"] table,.panel[data-tab="moves"] table{min-width:514px}
+}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="29" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 3h28M1 10h21M1 17h14M1 24h7"/></svg>Context Diet</div><div class="info" id="stamp">本地实验档案</div></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker">AUTONOMOUS CONTEXT MANAGEMENT</p><h1>上下文治理实验</h1></div><div id="tasks" class="group tasks"></div></div>
+<section class="section" aria-label="策略对照">
+<div class="headbar"><div><strong>策略对照</strong><small class="mobile-hide">　选中一行查看逐轮记录</small></div><div id="scope" class="group"></div></div>
+<div id="compare"></div>
+<p class="note">质量满分 100<span class="mobile-hide">，括号内为各次得分</span>。作答 Token 包含上下文管理和实际输出，不含盲评。合格须已交付、达到 80 分且无严重违规。</p>
+</section>
+<div class="row section-title"><h2 id="name">正在读取记录</h2><div class="group" id="variants"></div></div>
+<section class="section" id="trace" hidden>
+<div class="overview"><div><div class="row"><strong>每次请求的用量</strong><small><i class="key"></i>输入<i class="key out"></i>输出</small></div><div id="chart" class="chart"></div><div id="caption" class="row" style="margin-top:9px"></div></div>
+<aside id="summary"></aside></div>
+<div class="rule"></div><div class="tabs" id="tabs"></div><div id="panel" class="panel"></div>
+</section>
+<div id="err" role="alert"></div>
+<footer><span>本地离线 · 不调用模型 · 数字取自 CLI 用量事件</span><span id="seal" class="hash"></span></footer>
+</main>
+<script id="data" type="application/octet-stream"><!--EVIDENCE--></script><script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=x=>x==null?"—":x.toLocaleString("en-US",{maximumFractionDigits:3});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const median=values=>{const a=values.slice().sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.length>>1])/2};
+const sum=(rows,fn)=>rows.reduce((acc,d)=>acc+fn(d),0);
+const tasks={code:"软件工程",novel:"四章小说",ledger:"账册压力"};
+const arms={A:"固定完整",B:"静态精简",C:"固定检索",D:"模型自主"};
+const modes={raw:"常驻",read:"临时原文",summary:"摘要",off:"未投递"};
+const ops={drop:"移出",pin:"固定",unpin:"解除固定",search:"检索",read:"临时读取",restore:"恢复原件",first:"前移",summarize:"压缩"};
+const results={rejected:"请求被拒",no_next_turn:"末轮未再投递",capacity_interruption:"超限暂停",hit:"命中",miss:"未命中",new_version:"已有新版",already_hidden:"原已移出",unconfirmed:"未证实",restored:"恢复原件",first_load:"首次调入",already_visible:"当前已可见",removed:"下轮已移出",summarized:"下轮仅摘要",moved:"已前移",ordered:"顺序已设",state_set:"状态已设"};
+const labels={pages:"投递清单",moves:"上下文操作",input:"请求原文",reply:"模型回答",delivery:"交付物",grade:"盲评与评分",fields:"签号追踪"};
+let archive,rows,task="ledger",arm="D",scope="primary",variant=1,turn=0,tab="pages",chosen;
+const active=(id,caption,on)=>'<button type="button" data-id="'+esc(id)+'" aria-pressed="'+on+'" class="'+(on?"active":"")+'">'+esc(caption)+'</button>';
+function group(id,options,current,change) {
+  el(id).innerHTML=Object.entries(options).map(([k,v])=>active(k,v,String(current)===k)).join("");
+  el(id).onclick=e=>{const b=e.target.closest("button");if(b) change(b.dataset.id)};
+}
+function table(cols,data){return '<div class="over"><table><thead><tr>'+cols.map(k=>"<th>"+esc(k)+"</th>").join("")+"</tr></thead><tbody>"+
+  data.map(r=>"<tr>"+r.map((v,i)=>"<td"+(i===0?' class="mono"':"")+">"+esc(v)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>"}
+const pre=x=>"<pre>"+esc(typeof x==="string"?x:JSON.stringify(x,null,2))+"</pre>";
+const summary=(heading,text)=>"<details><summary>"+esc(heading)+"</summary>"+pre(text)+"</details>";
+const empty=s=>'<div class="empty">'+esc(s)+'</div>';
+const stat=(caption,n)=>'<div><small>'+esc(caption)+'</small><strong class="big">'+esc(n)+'</strong></div>';
+const pair=(caption,n)=>'<div class="row"><span>'+esc(caption)+'</span><span class="mono">'+esc(n)+'</span></div>';
+function render(){
+  const available=Object.fromEntries(Object.entries(tasks).filter(([k])=>rows.some(r=>r.summary.task===k)));
+  if(!available[task])task=Object.keys(available)[0];
+  const taskRows=rows.filter(r=>r.summary.task===task);
+  if(!taskRows.some(r=>r.summary.phase==="retest"))scope="primary";
+  const set=taskRows.filter(r=>scope==="all"||r.summary.phase==="primary");
+  if(!set.some(r=>r.summary.arm===arm))arm=set[0].summary.arm;
+  const selected=set.filter(r=>r.summary.arm===arm).sort((x,y)=>x.summary.variant-y.summary.variant);
+  chosen=selected.find(r=>r.summary.variant===variant)||selected[0];
+  variant=chosen.summary.variant;
+  turn=Math.max(0,Math.min(turn,chosen.turns.length-1));
+  group("tasks",available,task,v=>{task=v;turn=0;variant=1;render()});
+  group("scope",taskRows.some(r=>r.summary.phase==="retest")?{primary:"初测",all:"含复验"}:{primary:"初测"},scope,v=>{scope=v;render()});
+  let html='<div class="compare labels"><span>策略</span><span>质量中位数</span><span>合格</span><span>作答 Token 总量</span><span>盲评 Token</span></div>';
+  const groups=Object.keys(arms).map(k=>set.filter(r=>r.summary.arm===k).map(r=>r.summary).sort((x,y)=>x.variant-y.variant)).filter(a=>a.length);
+  const max=Math.max(...groups.map(g=>sum(g,s=>s.worker.tokens)));
+  for(const g of groups) {
+    const k=g[0].arm,cost=sum(g,s=>s.worker.tokens),scores=g.map(s=>s.quality);
+    html+='<button class="compare '+(k===arm?'active':'')+'" aria-pressed="'+(k===arm)+'" data-id="'+k+'"><span><span class="chip">'+k+'</span>'+arms[k]+'</span>'+
+    '<span class="spark"><b>'+fmt(median(scores))+'</b><span class="ticks">('+scores.map(fmt).join(" / ")+')</span></span><span class="qual mono">'+g.filter(s=>s.qualified).length+' / '+g.length+'</span>'+
+    '<span class="track"><i><b style="width:'+(cost/max*100)+'%"></b></i><span class="num mono">'+fmt(cost)+'</span></span><span class="mono">'+fmt(sum(g,s=>s.judge.tokens))+'</span></button>';
+  }
+  el("compare").innerHTML=html;
+  el("compare").onclick=e=>{const b=e.target.closest("button");if(b){arm=b.dataset.id;turn=0;render()}};
+  group("variants",Object.fromEntries(selected.map(r=>[r.summary.variant,r.summary.phase==="retest"?"复验":"重复 "+r.summary.variant])),variant,v=>{variant=+v;turn=0;render()});
+  el("name").textContent=tasks[task]+" · "+arm+" "+arms[arm];
+  el("trace").hidden=false;
+  timeline();
+}
+function timeline(){
+  const s=chosen.summary,series=chosen.turns;
+  const t=series[turn],peak=s.worker.peak_turn;
+  const value=u=>u.input_tokens+u.output_tokens;
+  el("chart").innerHTML=series.map(({usage:u},i)=>{
+    const v=value(u);
+    return '<button aria-label="查看第'+(i+1)+'次请求，共'+fmt(v)+' Token" data-t="'+i+'" class="'+(i===turn?"active":"")+'" title="输入 '+fmt(u.input_tokens)+'，输出 '+fmt(u.output_tokens)+'"><span>'+((v/1000).toFixed(1))+'k</span>'+
+      '<span class="stack" style="height:'+(v/peak*70)+'%"><i style="height:'+(100*u.output_tokens/v)+'%"></i><i style="height:'+(100*u.input_tokens/v)+'%"></i></span><span>'+String(i+1).padStart(2,'0')+'</span></button>'
+  }).join("");
+  el("chart").onclick=e=>{let b=e.target.closest("button");if(b){turn=+b.dataset.t;timeline()}};
+  el("caption").innerHTML='<small>合计 <b>'+fmt(s.worker.tokens)+'</b> Token · '+series.length+' 次作答</small><small class="mono">'+esc(s.id)+'</small>';
+  el("summary").innerHTML='<div class="row"><strong>第 '+(turn+1)+' 次请求</strong><small>'+fmt(t.seconds)+' 秒</small></div>'+
+    '<div class="stats">'+stat("输入",fmt(t.usage.input_tokens))+stat("输出",fmt(t.usage.output_tokens))+'</div>'+
+    pair("其中缓存输入 / 推理输出",fmt(t.usage.cached_input_tokens)+" / "+fmt(t.usage.reasoning_output_tokens))+'<div class="rule"></div>'+
+    pair("实际投递 / 目录条目",t.view.pages.length+" / "+t.view.items)+pair("本轮管理操作",t.memory.length+" 次");
+  const available={...labels};
+  if(!chosen.fields.length) delete available.fields;
+  if(!available[tab]) tab="pages";
+  group("tabs",available,tab,v=>{tab=v;timeline()});
+  panel();
+  if(location.hash!=="#"+s.id+"/"+(turn+1)+"/"+tab) {
+    try {history.replaceState(null,"","#"+s.id+"/"+(turn+1)+"/"+tab)} catch{}
+  }
+}
+function panel(){
+  const t=chosen.turns[turn],s=chosen.summary;
+  let content="";
+  if(tab==="pages"){
+    const rows=t.view.pages,was=new Map((chosen.turns[turn-1]?.view.pages||[]).map(x=>[x.ref,x]));
+    const live=new Map(rows.map(x=>[x.ref,x])),changes=[];
+    for (let p of rows) {
+      let old=was.get(p.ref);
+      const change=turn===0?"首次投递":!old?"调入或新版本":old.mode!==p.mode?modes[old.mode]+" → "+modes[p.mode]:"保留";
+      changes.push([p.ref,modes[p.mode],change,fmt(p.bytes),p.sha256.slice(0,16)]);
+    }
+    for (let [ref,p] of was) if(!live.has(ref)) changes.push([ref,"未投递","移出或换版","—","—"]);
+    content='<div class="row"><strong>本轮全文、摘要与上轮差异</strong><input aria-label="筛选资料" placeholder="按名称或状态筛选" id="filter"></div>'+
+      '<div id="pageRows">'+table(["资料与版本","本轮形式","相对上轮","字节","SHA-256 前 16 位"],changes)+'</div>'+
+      (t.view.search_bytes?'<p class="note">另有搜索片段 '+fmt(t.view.search_bytes)+' 字节，见请求原文。</p>':'')+summary("完整投递记录",t.view);
+  } else if(tab==="moves") {
+    const events=chosen.operations.filter(e=>e.turn===turn+1);
+    content='<div class="row"><strong>本轮发起，核对下轮</strong><small>末轮没有后续投递证据</small></div>'+
+      (events.length?table(["操作","资料","操作前","下一次请求","证据"],events.map(e=>[ops[e.op]||e.op,e.ref||e.key||"全库",e.op==="search"?"—":modes[e.before],e.op==="search"?fmt(e.hits)+" 次命中":modes[e.after]||"—",results[e.result]])):empty("本轮没有上下文管理动作。"))+
+      summary("动作原文和回执",t.memory)+summary("上轮动作在本轮的投递结果",t.effects)+summary("业务处理回执",t.feedback);
+  } else if(tab==="input"){
+    content='<strong>投递给 CLI 的用户请求</strong><p class="muted">不含协议中固定的系统指令、结构约束与 CLI 内部文字。</p><div class="hash">'+esc(t.view.sha256)+'</div>'+pre(t.prompt);
+  } else if(tab==="reply"){
+    content='<strong>本轮结构化输出</strong>'+pre(t.output)+summary("业务回执",t.feedback);
+  } else if(tab==="grade"){
+    let g=chosen.grade;
+    content='<div class="row"><strong>质量 '+fmt(g.quality)+' 分 · '+(g.qualified?"合格":"未合格")+'</strong><small>自动 '+fmt(g.auto.points)+' · 盲评 '+fmt(g.blind)+' · 否决前 '+fmt(g.raw)+'</small></div>'+
+      '<p class="reason">'+esc(chosen.review.reason)+'</p>'+summary("完整评分卡",{...g,review:chosen.review})+summary("匿名评委实际收到的请求",chosen.judge_prompt);
+  } else if(tab==="delivery"){
+    const d=chosen.delivery;
+    if(task==="novel")content=d.chapters.map((b,i)=>'<strong>第 '+(i+1)+' 章</strong>'+pre(b)).join("")+summary("审稿、修订与终校", {review:d.review,revisions:d.revisions,note:d.note});
+    else if(task==="code")content=Object.entries(d).map(([k,v])=>'<strong class="mono">'+esc(k)+'</strong>'+pre(v)).join("")||empty("没有交付变更。");
+    else content=pre(d);
+  } else if(tab==="fields"){
+    content='<div class="row"><strong>签号是否在请求中出现</strong><small>按签号逐字匹配，首见与恢复分开记录</small></div>'+
+      table(["单号","批次","字段","可见轮次","主动找回","填写结果"],chosen.fields.map(f=>[f.id,f.wave,f.field==="seal"?"源签":"袋签",f.seen.join(", ")||"—",f.returns.map(x=>x.turn+" "+ops[x.op]).join(", ")||"—",f.correct?"正确":"不符"]));
+  }
+  el("panel").dataset.tab=tab;
+  el("panel").innerHTML=content;
+  if(tab==="fields")el("panel").querySelectorAll("tbody tr").forEach((r,i)=>{
+    if(chosen.fields[i].returns.some(x=>x.turn===turn+1))r.classList.add("evidence")
+  });
+  if(tab==="pages")el("filter").oninput=e=>{const q=e.target.value.toLowerCase();for(let row of el("pageRows").querySelectorAll("tbody tr"))row.hidden=!row.textContent.toLowerCase().includes(q)};
+}
+async function start(){
+  const encoded=el("data").textContent.trim();
+  const bytes=Uint8Array.from(atob(encoded),s=>s.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  archive=await new Response(stream).json();rows=archive.rows;
+  el("stamp").textContent=(archive.preview?"运行中 · ":archive.name.toUpperCase()+" · ")+rows.length+" 份交付 · 离线";
+  el("seal").textContent="登记 SHA-256   "+archive.seal;
+  const [id,n,t]=location.hash.slice(1).split("/");
+  const target=rows.find(r=>r.summary.id===id);
+  if(target){
+    task=target.summary.task;arm=target.summary.arm;variant=target.summary.variant;
+    if(target.summary.phase==="retest")scope="all";
+    turn=(Number.isInteger(+n)?+n:1)-1;
+    if(Object.hasOwn(labels,t))tab=t;
+  }
+  render();
+}
+start().catch(err=>{el("name").textContent="无法打开本地档案";el("err").className="fail";el("err").textContent="请使用支持 gzip 解压的浏览器打开完整文件。"+err.message;});
+</script>
+</body></html>

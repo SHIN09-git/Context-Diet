@@ -9,7 +9,7 @@ from .study import study
 def main():
     parser=argparse.ArgumentParser(prog="python -m acm")
     sub=parser.add_subparsers(dest="command",required=True)
-    for action in ("freeze","check","run","status","archive","replay","inspect","quota"):
+    for action in ("freeze","check","run","status","archive","replay","inspect","quota","audit"):
         arg=sub.add_parser(action)
         if action!="quota":
             arg.add_argument("--protocol",default="v1")
@@ -25,6 +25,9 @@ def main():
     a=parser.parse_args()
     if a.command=="quota":
         print(version(),quota())
+    elif a.command=="audit":
+        from .portable import audit
+        audit(a.protocol)
     elif a.command=="freeze":
         print(freeze(a.protocol))
     elif a.command=="check":
