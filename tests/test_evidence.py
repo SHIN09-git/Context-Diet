@@ -1,0 +1,172 @@
+"""Offline fixtures for accounting, request attribution, and conditional quota gates."""
+from copy import deepcopy
+from unittest import TestCase
+from unittest.mock import patch
+
+from acm.archive import audit_registry, rebuild
+from acm.base import Invalid, digest, fingerprint
+from acm.decompose import split
+from acm.engine import Runtime, judge_request
+from acm.evidence import field_observations, recovery_events
+from acm.explorer import membership
+from acm.ledger import correct
+from acm.protocols import conditions, plan, replay, verify
+from acm.study import request_record
+from tests.test_acm import OP, offline_call, render
+from tests.test_rounds import ordinary
+from acm.memory import Shelf
+
+
+def partial_bundle():
+    """Generate a deliberately incomplete synthetic run in memory only."""
+    lock=verify("v2",snapshot=False)
+    slot=next(s for s in lock["slots"] if s["arm"]=="E" and s["phase"]=="primary")
+    card=ordinary(slot)
+    rt,prompts=replay(card,slot,card["limits"],name="v2")
+    sid=slot["id"]
+    packets=[(f"turn-{i:02}",p,rt.schema,row["call"])
+             for i,(p,row) in enumerate(zip(prompts,card["steps"],strict=True),1)]
+    packets.append(("judge",*judge_request(rt.job),card["judge"]))
+    measured={}
+    for tag,prompt,schema,call in packets:
+        measured[f"{sid}/{tag}/attempt-1"]=dict(thread=call["thread_sha256"],usage=call["usage"],
+            prompt=digest(prompt),reply=digest(call["answer_text"]),seconds=call["seconds"],
+            packet=fingerprint(request_record(prompt,schema)))
+    meter=dict(registration=lock["sha256"],started="2026-01-01T00:00:00+00:00",
+               reservations=[dict(request=path,extra=False) for path in measured],
+               windows=[dict(at=i,windows=[dict(used_percent=50)]) for i in range(0,len(packets),4)])
+    return lock,dict(protocol="v2",seal=lock["sha256"],meter=meter,status="halted",primary_decisions=None,
+                     observed=measured,extras=[],cards=[card],missing={},timing={sid:dict(seconds=10)},
+                     end=dict(utc="2026-01-01T00:00:12+00:00"))
+
+
+class Auditing(TestCase):
+    def test_registry_rejects_corrupt_or_unregistered_sessions(self):
+        lock,original=partial_bundle()
+        def check(bundle):
+            audit_registry(bundle,lock,plan("v2"))
+        check(original)
+        wrong=deepcopy(original)
+        wrong["status"]="ended"
+        with self.assertRaises(Invalid):
+            check(wrong)
+        wrong=deepcopy(original)
+        wrong["meter"]["windows"].pop(1)
+        with self.assertRaises(Invalid):
+            check(wrong)
+        wrong=deepcopy(original)
+        proofs=list(wrong["observed"].values())
+        proofs[0]["thread"]=proofs[1]["thread"]
+        with self.assertRaises(Invalid):
+            check(wrong)
+        wrong=deepcopy(original)
+        wrong["cards"][0]["steps"][0]["memory"]=[]
+        with self.assertRaises(Invalid):
+            check(wrong)
+        wrong=deepcopy(original)
+        wrong["meter"]["reservations"][0]["extra"]=True
+        with self.assertRaises(Invalid):
+            check(wrong)
+
+    def test_rebuild_binds_schema_and_system_and_tracks_incomplete_run(self):
+        lock,bundle=partial_bundle()
+        with patch("acm.archive.verify",return_value=lock):
+            rows,result=rebuild(bundle)
+            self.assertEqual(result["measured"]["count"],9)
+            self.assertEqual(result["decisions"],{})
+            self.assertEqual(rows[0]["whole_tokens"],9*130)
+            next(iter(bundle["observed"].values()))["packet"]=digest("wrong system")
+            with self.assertRaisesRegex(Invalid,"system"):
+                rebuild(bundle)
+
+    def test_session_cost_split_includes_extra_turns_and_cache(self):
+        _,bundle=partial_bundle()
+        a=bundle["cards"][0]
+        b=deepcopy(a)
+        b["steps"].pop()
+        b["steps"][0]["call"]["usage"]["input_tokens"]-=5
+        b["steps"][1]["call"]["usage"]["cached_input_tokens"]=27
+        b["steps"][2]["call"]["usage"]["input_tokens"]+=13
+        self.assertEqual(split(a,b),dict(first=5,later=-13,unpaired=110,output=20,total=122,
+                                         cache=-27,judge=0,call_delta=1))
+
+
+class Fields(TestCase):
+    def test_catalogue_agrees_with_real_search_and_rejects_drift(self):
+        shelf=Shelf("D")
+        shelf.put("limits","Do not edit","rule")
+        shelf.put("item","M9031","fact")
+        render(shelf)
+        receipts=shelf.change([OP("drop","item"),OP("search","item","M9031")])
+        prompt,view=render(shelf,turn=2)
+        m=membership(prompt,view,receipts)
+        self.assertEqual(m["item"],["1","off",True,False])
+        self.assertEqual(m["limits"],["1","raw",False,True])
+        with self.assertRaises(Invalid):
+            membership(prompt.replace("item@1 fact 5 off","item@1 fact 5 raw"),view,receipts)
+
+    def test_only_hit_with_literal_counts_and_repeat_hits_do_not_multiply(self):
+        slot=dict(task="ledger",variant=1,arm="D",id="fixture")
+        rt=Runtime(slot,plan("v1")["tasks"]["ledger"])
+        key=rt.job.data[2][0][0]
+        other=key[0]+("001" if int(key[1:])>10 else "024")
+        book="book/"+key[0]
+        prompts=[]
+        for turn,ops in enumerate([[OP("drop",book)],
+                [OP("search",book,other),OP("search",book,key),OP("search",book,key)],[]],1):
+            prompt,_=rt.request()
+            prompts.append(prompt)
+            w=dict(wave=0,rows=[],note="",finish=False)
+            if turn==3:
+                w.update(wave=1,rows=[correct(rt.job.data,1,k) for k in rt.job.data[2][0]],note="fixture")
+            value=dict(memory=ops,memo="",work=w)
+            rt.accept(value,offline_call(prompt,value))
+        card=dict(steps=rt.steps)
+        def returns():
+            return next(x for x in field_observations(card,rt,prompts)
+                        if x["id"]==key and x["field"]=="seal")["returns"]
+        self.assertEqual(returns(),[dict(op="search",turn=3)])
+        # One hit in the same book is unrelated. A literal elsewhere in the request is insufficient.
+        rt.steps[1]["memory"]=rt.steps[1]["memory"][:1]
+        rt.steps[2]["applied"]=rt.steps[2]["applied"][:1]
+        self.assertEqual(returns(),[])
+
+    def test_a_new_drop_cannot_cause_an_earlier_restore(self):
+        item=dict(ref="ref@1",mode="raw")
+        drop=dict(op="drop",ok=True,ref=item["ref"])
+        load=dict(op="read",ref=item["ref"],visible=True,recovered=True)
+        def step(n,ops,applied,pages):
+            return dict(view=dict(turn=n,pages=pages),memory=ops,applied=applied)
+        steps=[step(1,[drop],[],[item]),step(2,[],[],[]),step(3,[drop],[load],[item])]
+        self.assertEqual(recovery_events(dict(steps=steps))[0]["previously_reduced_at"],1)
+
+
+class Limits(TestCase):
+    def test_combined_gate_accounts_for_both_reserves_and_prior_pressure(self):
+        def eligible(normal=731,technical=15,percent=71,paused=False,missing=False):
+            rows=[dict(extra=False)]*normal+[dict(extra=True)]*technical
+            one=dict(status="ended",missing={},meter=dict(reservations=rows))
+            two=dict(status="ended",missing={"id":"failure"} if missing else {},meter=dict(reservations=[]),
+                     cards=[dict(subject=dict(arm="E"),steps=[dict(view=dict(overflow=int(paused)))])])
+            return conditions([one,two],[dict(used_percent=percent)] if percent is not None else [])["eligible"]
+        self.assertTrue(eligible())
+        for kw in [dict(normal=732),dict(technical=16),dict(percent=72),dict(percent=None),
+                   dict(paused=True),dict(missing=True)]:
+            with self.subTest(kw=kw):
+                self.assertFalse(eligible(**kw))
+
+    def test_locked_capacity_schedule_is_paired_and_really_constrained(self):
+        from acm.rounds import DispatchTrial
+        lock=verify("limit",snapshot=False)
+        self.assertEqual(sorted(s["variant"] for s in lock["slots"]),[1,2,3])
+        for s in lock["slots"]:
+            limits=plan("limit")["tasks"]["ledger"]
+            compact=DispatchTrial(s,limits)
+            compact.request()
+            self.assertFalse(compact.view["overflow"])
+            full=DispatchTrial({**s,"arm":"A"},limits)
+            full.request()
+            self.assertEqual(full.shelf.raw(),compact.shelf.raw())
+            self.assertGreater(full.view["overflow"],0)
+            self.assertLessEqual(full.view["bytes"],24000)
+            self.assertTrue(all(full.shelf.point(p["ref"]).kind=="rule" for p in full.view["pages"]))

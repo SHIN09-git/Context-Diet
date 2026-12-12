@@ -1,6 +1,7 @@
 """Offline by default. The run subcommand consumes the current subscription."""
 import argparse
-from .base import *
+import re
+from .base import TRACES, load
 from .provider import quota, version
 from .protocols import verify, freeze, run as study
 
@@ -11,7 +12,7 @@ def main():
     for action in ("freeze","check","run","status","archive","replay","inspect","quota","audit"):
         arg=sub.add_parser(action)
         if action!="quota":
-            arg.add_argument("--protocol",default="v1")
+            arg.add_argument("--protocol",choices=("v1","v2","limit"),default="v1")
         if action in ("run","status","archive"):
             arg.add_argument("--id",required=True)
         if action=="run":
@@ -22,6 +23,10 @@ def main():
         if action=="replay":
             arg.add_argument("--raw",metavar="RUN_ID")
     a=parser.parse_args()
+    for key in ("id","raw"):
+        value=getattr(a,key,None)
+        if value is not None and not re.fullmatch("[a-z0-9-]{1,36}",value):
+            parser.error("run identifiers must use 1–36 lowercase letters, digits or hyphens")
     if a.command=="quota":
         print(version(),quota())
     elif a.command=="audit":
@@ -35,7 +40,14 @@ def main():
         study(a.protocol,a.id)
     elif a.command=="status":
         root=TRACES/a.protocol/a.id
+        if not (root/"meter.json").is_file():
+            if (root/"eligibility.json").is_file():
+                print("Eligibility",load(root/"eligibility.json"))
+                return
+            parser.error("no recorded reservations for that run")
         meter=load(root/"meter.json")
+        state=next((k for k in ("ended","halted") if (root/(k+".json")).exists()),"active" if (root/"active").exists() else "open")
+        print(a.protocol,a.id,state)
         print("Attempts",len(meter["reservations"]),"last quota",meter["windows"][-1])
         for pattern in ("*/card.json","*/failure.json","*/turn-*/result.json","*/judge/attempt-*/usage.json"):
             print(pattern,len(list(root.glob(pattern))))

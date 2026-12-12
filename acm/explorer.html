@@ -34,7 +34,7 @@ header .info{color:#d0e4dc;font-size:12px;letter-spacing:.6px}
 .group.tasks button{padding:7px 17px;font-size:14px}
 .group.tasks button.active{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #20361a18}
 small,.muted{color:var(--faint);font-size:12px}
-.compare{display:grid;grid-template-columns:1.25fr 1.14fr .65fr 2fr .83fr;gap:18px;align-items:center;padding:10px 24px;width:100%;text-align:left;border-radius:0}
+.compare{display:grid;grid-template-columns:1.08fr 1.55fr .53fr 2fr .76fr;gap:18px;align-items:center;padding:10px 24px;width:100%;text-align:left;border-radius:0}
 button.compare{border-bottom:1px solid #e9ece6;line-height:1.3;position:relative}
 button.compare.active{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
 .labels{color:var(--faint);font-size:12px;padding-top:12px;padding-bottom:5px}
@@ -43,7 +43,7 @@ button.compare.active{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
 .qual{white-space:nowrap}
 .spark{display:flex;align-items:center;gap:12px}
 .spark b{font:600 14px/1.5 var(--mono)}
-.spark .ticks{display:flex;gap:9px;align-items:center;font:12px/1 var(--mono);color:var(--faint)}
+.spark .ticks{font:12px/1.4 var(--mono);color:var(--faint)}
 .track{display:flex;align-items:center;gap:13px}
 .track i{height:8px;position:relative;overflow:hidden;background:#e3e8e1;flex:1;border-radius:2px}
 .track b{height:100%;display:block;background:#81958e}
@@ -97,6 +97,24 @@ footer{padding:22px 0 38px;display:flex;gap:10px;flex-wrap:wrap;align-items:cent
 @media(max-width:900px){.wrap{padding:0 20px}.overview{grid-template-columns:1fr 239px}.overview>div{padding:15px}.overview aside{padding:14px 16px}.compare{gap:10px;padding:10px 15px}.spark .ticks{display:none}.compare{grid-template-columns:1.4fr .8fr .6fr 2.1fr .86fr}.group.tasks button{padding:6px 12px}.chart button{font-size:11px}.chart{gap:3px}.track{gap:5px}.panel{padding:15px}.big{font-size:23px}}
 @media(max-width:720px){.intro{flex-direction:column;align-items:start;padding:24px 0 17px}.wrap{padding:0 14px}header .wrap{height:52px}.brand{font-size:19px}.brand svg{width:23px}header .info{letter-spacing:0;font-size:11px}.tasks{width:100%}.tasks button{flex:1}.group.tasks button{padding:7px 4px;font-size:13px}.headbar{gap:7px;padding:10px 12px}.headbar .group button{padding:4px 11px;font-size:12px}.compare{grid-template-columns:1.2fr .67fr .51fr .94fr;font-size:12px;gap:4px;padding:9px 11px}.compare>:last-child,.track i,.mobile-hide{display:none}.chip{width:18px;font:600 12px/20px var(--mono);margin-right:5px}.labels{font-size:11px}.track{justify-content:end}.track .num{font:12px/1.2 var(--mono);min-width:0}.spark b{font-size:13px}.compare.labels span:nth-child(4){text-align:right}.note{padding:10px 12px;font-size:11px}.section-title{align-items:start;flex-direction:column;margin-top:21px}.section-title .group button{padding:4px 11px}h2{font-size:19px}.overview{grid-template-columns:1fr}.overview aside{border-left:0;border-top:1px solid var(--rule);gap:6px}.overview>div{padding:13px 10px}.chart{height:133px}.chart button{font-size:10px;padding:3px 0}.overview aside .stats{justify-content:space-between}.stats strong{margin-top:4px}.big{font-size:20px}.tabs{gap:0;padding:0 5px}.tabs button{padding:10px;font-size:13px}.panel{padding:12px}.panel strong{font-size:14px}td,th{padding:7px 6px;font-size:12px}pre{padding:12px;font-size:12px}.reason{font-size:14px}.panel input{width:100%}}
 button.compare .mono:last-child,.labels span:last-child{text-align:right}
+.flow{border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:670px}
+.flow .label{position:sticky;left:0;background:var(--paper);width:180px;z-index:1;text-align:left;overflow-wrap:anywhere}
+.flow th,.flow td{padding:0;line-height:1.35;text-align:center;border:0}
+.flow td.label{padding:5px 3px;font-size:12px}
+.flow button{display:block;width:100%;border-radius:3px;height:28px;font:12px var(--mono)}
+.flow button:hover{outline:2px solid var(--ink)}
+.flow .focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cell-raw{background:#d6ebe0;color:#174f42}
+.cell-read{background:#dce9f3;color:#21445d}
+.cell-summary{background:#f8dcb8;color:#7d360d}
+.cell-off{background:#eeefe9;color:#677370}
+.cell-hit{background:#f7daae;color:#783c09;font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint)}
+.legend span{padding:2px 6px;border-radius:3px}
+.flowbox{max-height:525px}
+.flow thead th{position:sticky;top:0;z-index:2}
+.flow thead th.label{z-index:3}
+.tracehead{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
 #panel tr.evidence{background:#e2efe8}
 #panel[data-tab="fields"] td:first-child,#panel[data-tab="fields"] td:nth-child(3){white-space:nowrap}
 #panel[data-tab="pages"] td:first-child,#panel[data-tab="moves"] td:nth-child(2){min-width:98px}
@@ -139,8 +157,8 @@ const arms={A:"固定完整",B:"静态精简",C:"固定检索",D:"模型自主",
 const modes={raw:"常驻",read:"临时原文",summary:"摘要",off:"未投递"};
 const ops={drop:"移出",pin:"固定",unpin:"解除固定",search:"检索",read:"临时读取",restore:"恢复原件",first:"前移",summarize:"压缩"};
 const results={rejected:"请求被拒",no_next_turn:"末轮未再投递",capacity_interruption:"超限暂停",hit:"命中",miss:"未命中",new_version:"已有新版",already_hidden:"原已移出",unconfirmed:"未证实",restored:"恢复原件",first_load:"首次调入",already_visible:"当前已可见",removed:"下轮已移出",summarized:"下轮仅摘要",moved:"已前移",ordered:"顺序已设",state_set:"状态已设"};
-const labels={pages:"投递清单",moves:"上下文操作",input:"请求原文",reply:"模型回答",delivery:"交付物",grade:"盲评与评分",fields:"签号追踪"};
-let archive,rows,task="ledger",arm="D",scope="primary",variant=1,turn=0,tab="pages",chosen;
+const labels={flow:"资料轨迹",pages:"投递清单",moves:"上下文操作",input:"请求原文",reply:"模型回答",delivery:"交付物",grade:"盲评与评分",fields:"签号追踪"};
+let archive,rows,task="ledger",arm="D",scope="primary",variant=1,turn=0,tab="flow",chosen;
 const active=(id,caption,on)=>'<button type="button" data-id="'+esc(id)+'" aria-pressed="'+on+'" class="'+(on?"active":"")+'">'+esc(caption)+'</button>';
 function group(id,options,current,change) {
   el(id).innerHTML=Object.entries(options).map(([k,v])=>active(k,v,String(current)===k)).join("");
@@ -206,10 +224,34 @@ function timeline(){
     try {history.replaceState(null,"","#"+s.id+"/"+(turn+1)+"/"+tab)} catch{}
   }
 }
+function flow(){
+  const ts=chosen.turns, names=[...new Set(ts.flatMap(t=>Object.keys(t.catalogue)))];
+  const keys=names.sort((a,b)=>Number(a.startsWith("log"))-Number(b.startsWith("log")));
+  const heading='<div class="tracehead"><strong>一项资料在每轮里的状态</strong><span class="muted">数字是原件版本，空白表示尚未发布。点选单元格核对该次请求。</span></div>';
+  const legend='<div class="legend"><span class="cell-raw">全文</span><span class="cell-read">临时读取</span><span class="cell-summary">摘要</span><span class="cell-off">未投递</span><span class="cell-hit">检索命中</span><small>! 固定项　* 另有搜索片段</small></div>';
+  let html='<div class="over flowbox"><table class="flow"><thead><tr><th class="label">资料 / 请求</th>'+
+    ts.map((t,i)=>'<th><button data-go="'+i+'" class="'+(i===turn?'focus':'')+'">'+String(i+1).padStart(2,"0")+'</button></th>').join("")+'</tr></thead><tbody>';
+  for (const k of keys){
+    html+='<tr><td class="label mono">'+esc(k)+'</td>';
+    ts.forEach((t,i)=>{
+      let value=t.catalogue[k];
+      if(!Array.isArray(value)){html+="<td></td>";return}
+      let [rev,mode,hit,pinned]=value;
+      const description=hit&&mode==="off"?"仅检索片段":modes[mode]+(hit?"，另含检索片段":"");
+      const note=k+"@"+rev+" · 请求 "+(i+1)+" · "+description+(pinned?"，固定":"");
+      let text=mode==="off"?(hit?"命中":"·"):"v"+rev+(pinned?"!":"")+(hit?"*":"");
+      html+='<td><button class="cell-'+(hit&&mode==="off"?"hit":mode)+(i===turn?" focus":"")+'" title="'+esc(note)+'" aria-label="'+esc(note)+'" data-key="'+esc(k+"@"+rev)+'" data-go="'+i+'">'+text+'</button></td>';
+    });
+    html+="</tr>";
+  }
+  return heading+legend+html+"</tbody></table></div>";
+}
 function panel(){
   const t=chosen.turns[turn],s=chosen.summary;
   let content="";
-  if(tab==="pages"){
+  if(tab==="flow"){
+    content=flow();
+  } else if(tab==="pages"){
     const rows=t.view.pages,was=new Map((chosen.turns[turn-1]?.view.pages||[]).map(x=>[x.ref,x]));
     const live=new Map(rows.map(x=>[x.ref,x])),changes=[];
     for (let p of rows) {
@@ -241,14 +283,39 @@ function panel(){
     else content=pre(d);
   } else if(tab==="fields"){
     content='<div class="row"><strong>签号是否在请求中出现</strong><small>按签号逐字匹配，首见与恢复分开记录</small></div>'+
-      table(["单号","批次","字段","可见轮次","主动找回","填写结果"],chosen.fields.map(f=>[f.id,f.wave,f.field==="seal"?"源签":"袋签",f.seen.join(", ")||"—",f.returns.map(x=>x.turn+" "+ops[x.op]).join(", ")||"—",f.correct?"正确":"不符"]));
+      table(["单号","批次","字段","可见轮次","主动找回","提交轮次","填写结果"],chosen.fields.map(f=>[f.id,f.wave,f.field==="seal"?"源签":"袋签",f.seen.join(", ")||"—",f.returns.map(x=>x.turn+" "+ops[x.op]).join(", ")||"—",f.turn,f.correct?"正确":"不符"]));
   }
   el("panel").dataset.tab=tab;
   el("panel").innerHTML=content;
+  if(tab==="flow")el("panel").querySelector(".flow").onclick=e=>{
+    const b=e.target.closest("button");if(!b)return;
+    turn=+b.dataset.go;
+    if(!b.dataset.key){timeline();return}
+    tab="input";timeline();
+    const node=el("panel").querySelector("pre"),txt=node.textContent,k=b.dataset.key;
+    const q=txt.indexOf("["+k+" "),search=txt.indexOf("\n搜索命中\n");
+    const pos=search>=0?txt.indexOf(k+" ",search):-1;
+    const offset=q>=0?q:pos>=0?pos:txt.indexOf(k+" ");
+    if(offset>=0){
+      node.innerHTML=esc(txt.slice(0,offset))+"<mark>"+esc(txt.slice(offset,offset+k.length+(q>=0?1:0)))+"</mark>"+esc(txt.slice(offset+k.length+(q>=0?1:0)));
+      node.querySelector("mark").scrollIntoView({block:"center",inline:"nearest"});
+    }
+  };
   if(tab==="fields")el("panel").querySelectorAll("tbody tr").forEach((r,i)=>{
     if(chosen.fields[i].returns.some(x=>x.turn===turn+1))r.classList.add("evidence")
   });
   if(tab==="pages")el("filter").oninput=e=>{const q=e.target.value.toLowerCase();for(let row of el("pageRows").querySelectorAll("tbody tr"))row.hidden=!row.textContent.toLowerCase().includes(q)};
+}
+function openRecord(){
+  const [id,n,t]=location.hash.slice(1).split("/");
+  const target=rows.find(r=>r.summary.id===id);
+  if(target){
+    task=target.summary.task;arm=target.summary.arm;variant=target.summary.variant;
+    if(target.summary.phase==="retest")scope="all";
+    turn=(Number.isInteger(+n)?+n:1)-1;
+    if(Object.hasOwn(labels,t))tab=t;
+  }
+  render();
 }
 async function start(){
   const encoded=el("data").textContent.trim();
@@ -263,15 +330,8 @@ async function start(){
   }
   el("stamp").textContent=(archive.preview?"运行中 · ":archive.name.toUpperCase()+" · ")+rows.length+" 份交付 · 离线";
   el("seal").textContent="登记 SHA-256   "+archive.seal;
-  const [id,n,t]=location.hash.slice(1).split("/");
-  const target=rows.find(r=>r.summary.id===id);
-  if(target){
-    task=target.summary.task;arm=target.summary.arm;variant=target.summary.variant;
-    if(target.summary.phase==="retest")scope="all";
-    turn=(Number.isInteger(+n)?+n:1)-1;
-    if(Object.hasOwn(labels,t))tab=t;
-  }
-  render();
+  window.addEventListener("hashchange",openRecord);
+  openRecord();
 }
 start().catch(err=>{el("name").textContent="无法打开本地档案";el("err").className="fail";el("err").textContent="请使用支持 gzip 解压的浏览器打开完整文件。"+err.message;});
 </script>

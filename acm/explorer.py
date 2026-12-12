@@ -14,6 +14,24 @@ from .evidence import per_trial,field_observations
 from .protocols import plan,verify,replay
 
 
+def membership(prompt,view,previous):
+    """Project the catalogue in the actual packet, including never-loaded pages and search hits."""
+    marker=f"请求总限{view['limit']}字节，!为固定。目录按原件UTF-8字节计，@1至所列版号均可查。\n"
+    check(prompt.count(marker)==1,"missing catalogue header")
+    lines=prompt.split(marker,1)[1].splitlines()[:view["items"]]
+    check(len(lines)==view["items"],"bad inventory size")
+    visible={p["ref"]:p["mode"] for p in view["pages"]}
+    hits={ref for r in previous for ref in r.get("matches",[])}
+    fields={}
+    for line in lines:
+        ref,kind,length,mode,*_=line.split()
+        key,revision=ref.rsplit("@",1)
+        type_=mode.rstrip("!")
+        check(type_==visible.get(ref,"off"),"catalogue conflicts with delivery")
+        fields[key]=[revision,type_,ref in hits,mode.endswith("!")]
+    return fields
+
+
 def records(name,preview=False):
     if preview:
         check(name=="v1","preview available for v1")
@@ -37,7 +55,9 @@ def records(name,preview=False):
         turns=[]
         for row,prompt in zip(card["steps"],prompts,strict=True):
             call=row["call"]
+            catalogue=membership(prompt,row["view"],turns[-1]["memory"] if turns else [])
             turns.append(dict(view=row["view"],usage=call["usage"],seconds=call["seconds"],
+                   catalogue=catalogue,
                    prompt=prompt,output=json.loads(call["answer_text"]),feedback=row["feedback"],
                    effects=row["applied"],memory=row["memory"]))
         data.append(dict(summary=points,turns=turns,fields=fields,operations=transitions(card),

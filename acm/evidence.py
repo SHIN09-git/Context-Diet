@@ -1,14 +1,12 @@
 """Observable quantities only. A missing field never turns into a zero price."""
 from __future__ import annotations
 
-from collections import Counter, defaultdict
-from datetime import datetime
+from collections import Counter
 import json
 from statistics import median
-from .base import check, digest, encode, fingerprint, size
+from .base import digest, encode, size
 from .provider import charge
-from .stats import decide, group, summarize, total
-from .memory import MOVES
+from .stats import decide
 from .actions import diagnostics
 
 
@@ -89,10 +87,6 @@ def recovery_events(card):
     events=[]
     for row in card["steps"]:
         turn=row["view"]["turn"]
-        for op in row["memory"]:
-            ref=op.get("ref")
-            if op["ok"] and op["op"] in ("drop","summarize"):
-                last[ref]=turn
         for e in row["applied"]:
             ref=e["ref"]
             if e["op"] in ("restore","pin","read") and ref:
@@ -101,6 +95,10 @@ def recovery_events(card):
                               recovered=e["recovered"],seen_before=ref in prior,sequence=counts[ref],
                               previously_reduced_at=last.get(ref)))
         prior.update(p["ref"] for p in row["view"]["pages"] if p["mode"]!="summary")
+        # The current reply can only change the *next* view.
+        for op in row["memory"]:
+            if op["ok"] and op["op"] in ("drop","summarize"):
+                last[op["ref"]]=turn
     return events
 
 
@@ -153,11 +151,14 @@ def field_observations(card,rt,prompts):
                                 continue
                             # Require a literal match in the injected search result itself.
                             segment=prompts[t-1].split("\n搜索命中\n",1)[-1].split("\n\n[",1)[0]
-                            if value not in segment:
+                            snippets=rt.shelf._search(receipt["text"],ref)
+                            if not any(value in hit and hit in segment for hit in snippets):
                                 continue
                         elif not (outcome["recovered"] and outcome["ref"]==ref):
                             continue
-                        returns.append(dict(turn=t,op=outcome["op"]))
+                        found=dict(turn=t,op=outcome["op"])
+                        if found not in returns:
+                            returns.append(found)
                 records.append(dict(id=k,field=field,wave=wave,ref=ref,turn=turn,correct=row[field]==value,
                                     present=value in last_request,seen=in_prompt,returns=returns,
                                     original_sha256=digest(value)))

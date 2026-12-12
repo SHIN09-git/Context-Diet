@@ -15,6 +15,7 @@ from .evidence import cost, per_trial, decisions, analyze_rows, field_observatio
 from .provider import MODEL, interpret
 from .protocols import plan,verify,replay
 from .actions import transitions,session_rows,table
+from .study import request_record
 
 
 def read_blob(path):
@@ -79,12 +80,16 @@ def read_run(name,run_id):
         observed[path]=record
     actual_paths={p.parent.relative_to(root).as_posix() for p in root.glob("*/*/attempt-*/input.json")}
     check(not actual_paths-set(observed),"unmetered input folder")
+    primary=load(root/"primary.json") if (root/"primary.json").is_file() else None
     return dict(protocol=name,seal=lock["sha256"],meter=meter,end=load(root/end),status=end.split(".")[0],
+                primary_decisions=primary,
                 timing=timing,cards=cards,missing=failures,observed=observed,extras=extras)
 
 
 def audit_registry(bundle,lock,spec):
     """Check a report without a checkout of either task or executing a single submission."""
+    check(bundle["protocol"]==lock["protocol"]==spec["id"] and bundle["status"] in ("ended","halted"),
+          "unknown study or status")
     check(bundle["seal"]==lock["sha256"]==bundle["meter"]["registration"],"mismatched registration")
     observed=bundle["observed"]
     reservations=bundle["meter"]["reservations"]
@@ -92,11 +97,18 @@ def audit_registry(bundle,lock,spec):
     extras=sum(r["extra"] for r in reservations)
     check(len(reservations)-extras<=spec["max_normal_sessions"] and extras<=spec["max_extra_sessions"],"budget")
     slots={s["id"]:s for s in lock["slots"]}
-    check(all(r["request"].split("/")[0] in slots and r["request"].endswith("2" if r["extra"] else "1")
-              for r in reservations),"invalid path or retry")
+    previous=set()
+    for r in reservations:
+        path=r["request"]
+        check(type(r["extra"]) is bool and re.fullmatch(r"[0-9a-f]{16}/(turn-\d\d|judge)/attempt-[12]",path)
+              and path.split("/")[0] in slots and path.endswith("2" if r["extra"] else "1"),"invalid path or retry")
+        if r["extra"]:
+            prior=path[:-1]+"1"
+            check(prior in previous and "technical" in observed[prior],"retry without technical incident")
+        previous.add(path)
     windows=bundle["meter"]["windows"]
-    check(windows and windows[0]["at"]==0 and all(x["windows"] and
-        all(w["used_percent"]<MODEL["max_quota_percent"] for w in x["windows"]) for x in windows),"quota check")
+    check((not reservations or windows and windows[0]["at"]==0) and all(x["windows"] and
+        all(0<=w["used_percent"]<MODEL["max_quota_percent"] for w in x["windows"]) for x in windows),"quota check")
     indices=[x["at"] for x in windows]+[len(reservations)]
     check(all(0<=b-a<=spec["quota_check_every"] for a,b in zip(indices,indices[1:])),"quota cadence")
     threads=[r["thread"] for r in observed.values() if r.get("thread")]
@@ -111,8 +123,13 @@ def audit_registry(bundle,lock,spec):
         check(limits==c["limits"] and 1<=len(c["steps"])<=limits["turns"],"changed limits")
         check(fingerprint({k:v for k,v in c.items() if k!="hash"})==c["hash"],"card tampering")
         parent=fingerprint([c["subject"],limits])
-        for row in c["steps"]:
+        used=0
+        for index,row in enumerate(c["steps"],1):
             check(row["previous"]==parent and row["call"]["prompt_sha256"]==row["view"]["sha256"],"chain broken")
+            view=row["view"]
+            check(view["turn"]==index and 0<view["bytes"]<=view["limit"]==min(limits["bytes"],limits["total_bytes"]-used),
+                  "per-turn request budget")
+            used+=view["bytes"]
             parent=fingerprint(row)
         check(c["head"]==parent,"chain head")
         check(sum(row["view"]["bytes"] for row in c["steps"])<=limits["total_bytes"],"request budget")
@@ -120,18 +137,36 @@ def audit_registry(bundle,lock,spec):
             prefix=sid+"/"+tag+"/attempt-"
             path=prefix+("2" if prefix+"2" in observed else "1")
             proof=observed[path]
+            u=call["usage"]
+            check(call["native_tool_calls"]==0 and call["api_cost"] is None
+                  and call["answer_bytes"]==len(call["answer_text"].encode())<=MODEL["max_completion_bytes"]
+                  and 0<=call["seconds"]<=MODEL["max_seconds"]+5,"native tool or invalid recorded response")
+            check(all(type(u[k]) is int and u[k]>=0 for k in ("input_tokens","output_tokens"))
+                  and 0<u["input_tokens"]+u["output_tokens"]<=MODEL["window"] and all(
+                  u[key] is None or 0<=u[key]<=u[base] for key,base in (
+                  ("cached_input_tokens","input_tokens"),("reasoning_output_tokens","output_tokens"))),"invalid usage")
             check(proof["thread"]==call["thread_sha256"] and proof["reply"]==digest(call["answer_text"])
                   and proof["usage"]==call["usage"] and proof["prompt"]==call["prompt_sha256"] and
                   proof["seconds"]==call["seconds"],"response mismatch")
             accounted.add(path)
-    check(not ids.intersection(bundle["missing"]),"conflicting outcome")
+    check(not ids.intersection(bundle["missing"]) and set(bundle["missing"])<=set(slots) and
+          set(bundle["timing"])==ids,"conflicting outcome")
     for item in bundle["extras"]:
         path=item["request"]
         check(path not in accounted and digest(item["call"]["answer_text"])==observed[path]["reply"],"invalid extra")
         accounted.add(path)
     check(accounted=={path for path,r in observed.items() if "thread" in r},"unaccounted measured session")
-    if bundle["status"]=="ended":
+    if bundle["status"]=="ended" or bundle["primary_decisions"] is not None:
         expected=decisions(bundle["cards"],spec)
+        recorded=bundle["primary_decisions"]
+        if spec["id"]=="v1":
+            check(recorded=={k:v["primary"] for k,v in expected.items()},"primary decision mismatch")
+        elif spec["id"]=="v2":
+            initial=decisions([c for c in bundle["cards"] if c["subject"]["phase"]=="primary"],spec)
+            check(recorded==initial,"primary decision mismatch")
+        else:
+            check(recorded is None,"unexpected ranking for the capacity check")
+    if bundle["status"]=="ended":
         extra=[sid for sid,s in slots.items() if s["phase"]=="retest" and
                expected.get(s["task"],{}).get("primary",{}).get("retest")]
         check(bundle["end"]["retests"]==extra and bundle["end"]["valid"]==len(ids),"unregistered retest")
@@ -162,6 +197,15 @@ def rebuild(bundle,root=None):
     for c in bundle["cards"]:
         sid=c["subject"]["id"]
         rt,prompts=replay(c,slots[sid],spec["tasks"][c["subject"]["task"]],root=root,name=name)
+        packets=[(f"turn-{i:02}",prompt,rt.schema) for i,prompt in enumerate(prompts,1)]
+        packets.append(("judge",*judge_request(rt.job)))
+        for tag,prompt,schema in packets:
+            prefix=f"{sid}/{tag}/attempt-"
+            packet_hash=fingerprint(request_record(prompt,schema))
+            for attempt in ("1","2"):
+                observed=bundle["observed"].get(prefix+attempt,{})
+                if "packet" in observed:
+                    check(observed["packet"]==packet_hash,"system, flags, schema or prompt changed")
         if root is not None:
             check(load(root/sid/"sources.json")==rt.shelf.raw(),"source mismatch")
             for i,step in enumerate(c["steps"],1):
