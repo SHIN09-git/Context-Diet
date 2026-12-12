@@ -1,0 +1,7383 @@
+{
+  "probe_scope": {
+    "public": {
+      "checked": 4,
+      "mismatches": []
+    },
+    "hidden_subsets": {
+      "1203": {
+        "checked": 50,
+        "mismatches": []
+      },
+      "1204": {
+        "checked": 50,
+        "mismatches": []
+      },
+      "1205": {
+        "checked": 50,
+        "mismatches": []
+      },
+      "1206": {
+        "checked": 50,
+        "mismatches": []
+      }
+    },
+    "user_examples": {
+      "checked": 341,
+      "mismatches": [
+        {
+          "case": "4db3a87a3cd84b34/1/1",
+          "original": {
+            "rows": [
+              [
+                "a\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a",
+              "\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "4db3a87a3cd84b34/2/0",
+          "original": {
+            "rows": [
+              [
+                "a\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "4db3a87a3cd84b34/6/2",
+          "original": {
+            "rows": [
+              [
+                "\u0000",
+                "😀",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\"b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "\u0000",
+                "😀",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\u0000;\"😀",
+              "\";",
+              "\r",
+              "\n\r",
+              "\"a\"",
+              "\"",
+              "b\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "\u0000",
+                "😀",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "4db3a87a3cd84b34/7/1",
+          "original": {
+            "rows": [
+              [
+                "\"",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "\"",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"",
+              "\"",
+              "\"",
+              "\"",
+              ";",
+              "\r",
+              "\n",
+              "\n",
+              "\"open\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "\"",
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ee5f46fac367505b/4/2",
+          "original": {
+            "rows": [
+              {
+                "x": "1",
+                "y": "unclosed\r"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "y"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "x": "1",
+                "y": "unclosed\r\n"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "y"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "x\ty\n",
+              "1\t\"un",
+              "closed\r",
+              "\n"
+            ],
+            "sep": "\t",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "x": "1",
+                "y": "unclosed\r\n"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "y"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ee5f46fac367505b/6/1",
+          "original": {
+            "rows": [
+              {
+                "x": "c",
+                "constructor": ""
+              },
+              {
+                "x": "e",
+                "constructor": "f"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "x": "c",
+                "constructor": ""
+              },
+              {
+                "__proto__": "d",
+                "x": "e",
+                "constructor": "f"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__|x|x|constructor\r",
+              "\na|b|c\r",
+              "d||",
+              "e|f"
+            ],
+            "sep": "|",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "x": "c",
+                "constructor": ""
+              },
+              {
+                "__proto__": "d",
+                "x": "e",
+                "constructor": "f"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "49f524e1fd445c20/2/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b",
+              "\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "49f524e1fd445c20/4/2",
+          "original": {
+            "rows": [
+              {
+                "constructor": "1",
+                "toString": "2"
+              },
+              {
+                "constructor": "4",
+                "toString": "5"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ],
+              [
+                1,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "constructor": "1",
+                "toString": "2",
+                "__proto__": "3"
+              },
+              {
+                "constructor": "4",
+                "toString": "5",
+                "__proto__": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ],
+              [
+                1,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "constructor\ttoString\t__proto__\n",
+              "1\t2\t3\r",
+              "\n4\t5"
+            ],
+            "sep": "\t",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "constructor": "1",
+                "toString": "2",
+                "__proto__": "3"
+              },
+              {
+                "constructor": "4",
+                "toString": "5",
+                "__proto__": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ],
+              [
+                1,
+                [
+                  "constructor",
+                  "toString",
+                  "__proto__"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "49f524e1fd445c20/6/1",
+          "original": {
+            "rows": [
+              {
+                "a": "2",
+                "constructor": "4"
+              },
+              {
+                "a": "6",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "2",
+                "__proto__": "3",
+                "constructor": "4"
+              },
+              {
+                "a": "6",
+                "__proto__": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a|a|__proto__|constructor\r",
+              "\n1|2|3|4\r",
+              "5|6"
+            ],
+            "sep": "|",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "2",
+                "__proto__": "3",
+                "constructor": "4"
+              },
+              {
+                "a": "6",
+                "__proto__": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "49f524e1fd445c20/7/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "x-y",
+                "b": "z"
+              },
+              {
+                "a": "p",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-b\r",
+              "\n\"x-",
+              "y\"-z\r",
+              "p-"
+            ],
+            "sep": "-",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "x-y",
+                "b": "z"
+              },
+              {
+                "a": "p",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/1/1",
+          "original": {
+            "rows": [
+              [
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"open\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/2/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "3fb205be5385efd7/3/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/4/2",
+          "original": {
+            "rows": [
+              {
+                "x": "3",
+                "constructor": ""
+              },
+              {
+                "x": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "x": "3",
+                "__proto__": "2",
+                "constructor": ""
+              },
+              {
+                "x": "",
+                "__proto__": "5",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "x|__proto__|x|constructor\r",
+              "\n1|2|3",
+              "\n4|5"
+            ],
+            "sep": "|",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "x": "3",
+                "__proto__": "2",
+                "constructor": ""
+              },
+              {
+                "x": "",
+                "__proto__": "5",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "x",
+                  "__proto__",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/6/2",
+          "original": {
+            "rows": [
+              {
+                "x": "2"
+              },
+              {
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "foo",
+                "x": "2"
+              },
+              {
+                "__proto__": "bar",
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__,x,x\r",
+              "\nfoo,1,2\n",
+              "bar,3"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "foo",
+                "x": "2"
+              },
+              {
+                "__proto__": "bar",
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/7/1",
+          "original": {
+            "rows": [
+              [
+                "ok"
+              ],
+              [
+                "a\"b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "ok"
+              ],
+              [
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "ok\n\"a",
+              "\"",
+              "\"b",
+              "\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "ok"
+              ],
+              [
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/7/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "a\"b",
+                "x",
+                "q"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "a\"b",
+                "xzq"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\n",
+              "a\"b\t",
+              "\"x\"z",
+              "q"
+            ],
+            "sep": "\t",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "a\"b",
+                "x",
+                "q"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "3fb205be5385efd7/8/0",
+          "original": {
+            "rows": [
+              [
+                "x",
+                "q",
+                "abc"
+              ],
+              [
+                "a",
+                "b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "xzq",
+                "abc"
+              ],
+              [
+                "a b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"x\"",
+              "zq,abc\n",
+              "\"a\" ",
+              "b"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "x",
+                "q",
+                "abc"
+              ],
+              [
+                "a",
+                "b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "3fb205be5385efd7/8/1",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/9/0",
+          "original": {
+            "rows": [
+              [
+                "x",
+                "q",
+                "abc"
+              ],
+              [
+                "a",
+                "b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "xzq",
+                "abc"
+              ],
+              [
+                "a b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"x\"",
+              "",
+              "zq,abc\r",
+              "\n\"a",
+              "\" b"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "xzq",
+                "abc"
+              ],
+              [
+                "a b"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/9/1",
+          "original": {
+            "rows": [
+              {
+                "a": "x",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "xz",
+                "b": "a\"b"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a;b\r",
+              "\n\"x\"",
+              "z;\"a\"",
+              "\"b\"\r",
+              ""
+            ],
+            "sep": ";",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "xz",
+                "b": "a\"b"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "3fb205be5385efd7/9/2",
+          "original": {
+            "rows": [
+              [
+                "",
+                "y,\t",
+                "",
+                "c\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "x\"y,",
+                "a\"bc"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"\"",
+              "x\"",
+              "y,\t",
+              "\"a\"",
+              "\"b\"",
+              "c\n"
+            ],
+            "sep": "\t",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "x\"y,",
+                "a\"bc"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d1058b30a2e4cb9a/2/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\"c\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\"c\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a|\"b",
+              "\"",
+              "\"",
+              "c",
+              "\r",
+              "\n",
+              ""
+            ],
+            "sep": "|",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\"c\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d1058b30a2e4cb9a/4/0",
+          "original": {
+            "rows": [
+              {
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "__proto__": "z",
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__,constructor,a,a\r",
+              "",
+              "\nx,y,1,2\r",
+              "z\n"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "__proto__": "z",
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d1058b30a2e4cb9a/7/2",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "x",
+                "",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "xy",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a\"b;\"x\"",
+              "y;z\r",
+              "\n;"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "x",
+                "",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "d1058b30a2e4cb9a/8/0",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "x",
+                "",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "xy",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "\"b\",",
+              "\"x\"",
+              "",
+              "y,z\r",
+              "\n,\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "xy",
+                "z"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d1058b30a2e4cb9a/8/1",
+          "original": {
+            "rows": [
+              {
+                "a": "x",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "xy",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,b\r",
+              "\n\"x\"",
+              "y,\"z\"\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "xy",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "fd6fa4e077d624a1/1/1",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "\n\n",
+              "\"",
+              "\"",
+              "\t",
+              "\"open\r",
+              "\n"
+            ],
+            "sep": "\t",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "fd6fa4e077d624a1/2/0",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "\n\n,",
+              "\"open\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "fd6fa4e077d624a1/4/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "\"",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "\"",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "\n\n",
+              "\"\"",
+              "\"",
+              "\"",
+              ";",
+              "\"open\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "\"",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "fd6fa4e077d624a1/5/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\r\nb",
+                ""
+              ],
+              [
+                "x",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\r\nb",
+                ""
+              ],
+              [
+                "x",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "",
+              "\n\r",
+              "\n\"a\r",
+              "\nb",
+              "\";",
+              "\r",
+              "\nx;\"open\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a\r\nb",
+                ""
+              ],
+              [
+                "x",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "388ae50e5815bd22/2/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b-c",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-\"b",
+              "-c\"-",
+              "\r",
+              "",
+              "\n",
+              "-"
+            ],
+            "sep": "-",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "388ae50e5815bd22/3/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "3",
+                "b": "2",
+                "c": ""
+              },
+              {
+                "a": "6",
+                "b": "5",
+                "c": "7"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-b-a-c\r",
+              "",
+              "\n1-2-3\r",
+              "4-5-6-7-8"
+            ],
+            "sep": "-",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "3",
+                "b": "2",
+                "c": ""
+              },
+              {
+                "a": "6",
+                "b": "5",
+                "c": "7"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "388ae50e5815bd22/4/2",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "a-b",
+                ""
+              ],
+              [
+                "x",
+                "末尾"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "",
+              "\n\r",
+              "\n-\"a-",
+              "b\"-\r",
+              "x-\"末尾"
+            ],
+            "sep": "-",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "a-b",
+                ""
+              ],
+              [
+                "x",
+                "末尾"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ac29d8d1844a591c/1/1",
+          "original": {
+            "rows": [
+              [
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"abc\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ac29d8d1844a591c/2/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"abc\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "ac29d8d1844a591c/3/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"abc\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ac29d8d1844a591c/7/1",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x!y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a\"",
+              "b,c\r",
+              "\n\"x\"",
+              "!y,z"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "ac29d8d1844a591c/8/0",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x!y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "\"b\",c\r",
+              "\n\"x\"",
+              "!y,z"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "ac29d8d1844a591c/9/0",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x!y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "\"b\",c\r",
+              "",
+              "\n\"x\"",
+              "!y,z"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "x!y",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "ac29d8d1844a591c/9/1",
+          "original": {
+            "rows": [
+              {
+                "a": "x",
+                "b": "y"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "x!y",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a\tb\r",
+              "\n\"x\"",
+              "!y\t",
+              "z\r",
+              "\n"
+            ],
+            "sep": "\t",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "x!y",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d660744f9fb7e3ef/2/2",
+          "original": {
+            "rows": [
+              [
+                "",
+                "a\"b",
+                ""
+              ],
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "",
+                "a\"b",
+                ""
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"",
+              "\"",
+              ";",
+              "\"a",
+              "\"",
+              "\"",
+              "b",
+              "\"",
+              ";",
+              "\r",
+              "\n",
+              "\"unfinished",
+              "\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "",
+                "a\"b",
+                ""
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d660744f9fb7e3ef/8/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b-c",
+                ""
+              ],
+              [
+                "",
+                "d",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-\"b",
+              "-c\"-\r",
+              "\n-d-"
+            ],
+            "sep": "-",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b-c",
+                ""
+              ],
+              [
+                "",
+                "d",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "449985ef50d2f112/1/1",
+          "original": {
+            "rows": [
+              [
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"abc\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "449985ef50d2f112/2/0",
+          "original": {
+            "rows": [
+              [
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"abc\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "449985ef50d2f112/4/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b-c"
+              ],
+              [
+                "d",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-\"b",
+              "-c\"\r",
+              "\nd-"
+            ],
+            "sep": "-",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b-c"
+              ],
+              [
+                "d",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "449985ef50d2f112/6/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a",
+                ""
+              ],
+              [
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a",
+                ""
+              ],
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "\n\r",
+              "a,\n",
+              "\"open",
+              "\r\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "a",
+                ""
+              ],
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "6c72c069cf31e20a/4/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "x-y",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-b\r",
+              "\n\"x-",
+              "y\"-z\r"
+            ],
+            "sep": "-",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "x-y",
+                "b": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "6c72c069cf31e20a/4/1",
+          "original": {
+            "rows": [
+              {
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "__proto__": "z",
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__]constructor]a]a\n",
+              "x]y]1]2\n",
+              "z"
+            ],
+            "sep": "]",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "a": "2"
+              },
+              {
+                "__proto__": "z",
+                "constructor": "",
+                "a": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "a",
+                  "a"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "6c72c069cf31e20a/6/2",
+          "original": {
+            "rows": [
+              {
+                "a": "2",
+                "constructor": "4"
+              },
+              {
+                "a": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "2",
+                "__proto__": "3",
+                "constructor": "4"
+              },
+              {
+                "a": "",
+                "__proto__": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,a,__proto__,constructor\r",
+              "\n1,2,3,4\r",
+              "5"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "2",
+                "__proto__": "3",
+                "constructor": "4"
+              },
+              {
+                "a": "",
+                "__proto__": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "a",
+                  "__proto__",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "2ebba1a2164129da/1/1",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a\t\"un",
+              "closed\r",
+              "\n"
+            ],
+            "sep": "\t",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "2ebba1a2164129da/2/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"unclosed\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "unclosed\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "2ebba1a2164129da/3/1",
+          "original": {
+            "rows": [
+              {
+                "a": "v\r\nw",
+                "b\"": "2",
+                "c": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b\"",
+                  "c"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a,b\"": "v\r\nw",
+                "c": "2"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a,b\"",
+                  "c"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a",
+              "\",",
+              "b\"\tc\r",
+              "\n\"v\r",
+              "\nw\"\t",
+              "2\r"
+            ],
+            "sep": "\t",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "v\r\nw",
+                "b\"": "2",
+                "c": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b\"",
+                  "c"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "2ebba1a2164129da/7/2",
+          "original": {
+            "rows": [
+              [
+                "ok",
+                "1"
+              ],
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "ok",
+                "1"
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "ok;1\r",
+              "\n\"unfinished",
+              "\r",
+              "\n"
+            ],
+            "sep": ";",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "ok",
+                "1"
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "9eb1c8dd436cdceb/4/0",
+          "original": {
+            "rows": [
+              {
+                "constructor": "b",
+                "x": "2"
+              },
+              {
+                "constructor": "d",
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "constructor": "b",
+                "x": "2"
+              },
+              {
+                "__proto__": "c",
+                "constructor": "d",
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__|constructor|x|x\r",
+              "",
+              "\na|b|1|2\r",
+              "c|d|3"
+            ],
+            "sep": "|",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "constructor": "b",
+                "x": "2"
+              },
+              {
+                "__proto__": "c",
+                "constructor": "d",
+                "x": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "constructor",
+                  "x",
+                  "x"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/1/1",
+          "original": {
+            "rows": [
+              [
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"open\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/2/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b",
+              "\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "1fa009a5e43988e1/3/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,\"b\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/4/1",
+          "original": {
+            "rows": [
+              {
+                "k": "c",
+                "constructor": "d"
+              },
+              {
+                "k": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "k": "c",
+                "constructor": "d"
+              },
+              {
+                "__proto__": "x",
+                "k": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__,k,",
+              "k,constructor\r",
+              "\na,b,c,d\n",
+              "x,y"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "a",
+                "k": "c",
+                "constructor": "d"
+              },
+              {
+                "__proto__": "x",
+                "k": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "k",
+                  "k",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/4/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "",
+                "a\"b\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "",
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "",
+              "\n",
+              "\t",
+              "\"a\"",
+              "\"",
+              "b\r",
+              "\n"
+            ],
+            "sep": "\t",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                "",
+                "a\"b\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/6/2",
+          "original": {
+            "rows": [
+              {
+                "x": "2",
+                "constructor": ""
+              },
+              {
+                "x": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "abc",
+                "x": "2",
+                "constructor": ""
+              },
+              {
+                "__proto__": "def",
+                "x": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__\tx\tx\tconstructor\r",
+              "\nabc\t1\t",
+              "2\r",
+              "def\t3"
+            ],
+            "sep": "\t",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "abc",
+                "x": "2",
+                "constructor": ""
+              },
+              {
+                "__proto__": "def",
+                "x": "",
+                "constructor": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ],
+              [
+                1,
+                [
+                  "__proto__",
+                  "x",
+                  "x",
+                  "constructor"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/7/1",
+          "original": {
+            "rows": [
+              [
+                "x",
+                "y"
+              ],
+              [
+                "ab\"cd",
+                "open\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "x",
+                "y"
+              ],
+              [
+                "ab\"cd",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "x|y\nab",
+              "\"cd|\"open\r",
+              "\n"
+            ],
+            "sep": "|",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "x",
+                "y"
+              ],
+              [
+                "ab\"cd",
+                "open\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/7/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "axb",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "x",
+              "b,c\n",
+              "\"\"",
+              "\"",
+              "\""
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "1fa009a5e43988e1/8/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "axb",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "xb,c\n\"\"\"\""
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "1fa009a5e43988e1/8/1",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "x\"y\"",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a x\"y\"",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\" ",
+              "x\"y\",z"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "x\"y\"",
+                "z"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "1fa009a5e43988e1/8/2",
+          "original": {
+            "rows": [
+              [
+                "a",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "ax"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "x"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "1fa009a5e43988e1/9/0",
+          "original": {
+            "rows": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "axb",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a\"",
+              "",
+              "xb,c\r",
+              "\n\"\"",
+              "\"\""
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "axb",
+                "c"
+              ],
+              [
+                "\""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/9/1",
+          "original": {
+            "rows": [
+              {
+                "a": "x",
+                "b": "ail"
+              },
+              {
+                "a": "open",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "a": "xtail",
+                "b": "2"
+              },
+              {
+                "a": "open",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a,b\r",
+              "\n\"x\"",
+              "tail,2\n",
+              "\"open"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "a": "xtail",
+                "b": "2"
+              },
+              {
+                "a": "open",
+                "b": ""
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              [
+                1,
+                [
+                  "a",
+                  "b"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "1fa009a5e43988e1/9/2",
+          "original": {
+            "rows": [
+              [
+                "",
+                "",
+                "a\"b"
+              ],
+              [
+                "z\nq"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "x",
+                "a\"b"
+              ],
+              [
+                "z\nq"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"\"",
+              "x,\"a",
+              "\"\"b\"\r",
+              "",
+              "\n\"z\n",
+              "q\""
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "x",
+                "a\"b"
+              ],
+              [
+                "z\nq"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d7ab25a346393ca0/2/0",
+          "original": {
+            "error": {
+              "kind": "SyntaxError",
+              "message": "invalid class range",
+              "offset": null,
+              "line": null
+            }
+          },
+          "python": {
+            "rows": [
+              [
+                "a",
+                "b-c"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "a-",
+              "\"b-",
+              "c\"\r",
+              "",
+              "\n-"
+            ],
+            "sep": "-",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": true
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a",
+                "b-c"
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "d7ab25a346393ca0/3/2",
+          "original": {
+            "rows": [
+              {
+                "constructor": "y",
+                "toString": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "toString"
+                ]
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "toString": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "toString"
+                ]
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "__proto__,constructor,toString\nx,y,z\n"
+            ],
+            "sep": ",",
+            "objects": true,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              {
+                "__proto__": "x",
+                "constructor": "y",
+                "toString": "z"
+              }
+            ],
+            "called": [
+              [
+                0,
+                [
+                  "__proto__",
+                  "constructor",
+                  "toString"
+                ]
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "f50a3ae0c6d81a04/1/1",
+          "original": {
+            "rows": [
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": true,
+          "returned_detail": true,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"unfinished",
+              "\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": true,
+          "agrees_with_python": false
+        },
+        {
+          "case": "f50a3ae0c6d81a04/2/0",
+          "original": {
+            "rows": [
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"unfinished\r",
+              "",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "f50a3ae0c6d81a04/5/2",
+          "original": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "abc\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\r",
+              "",
+              "\n\r",
+              "\n,",
+              "\"abc\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                ""
+              ],
+              [
+                ""
+              ],
+              [
+                "",
+                "abc\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        },
+        {
+          "case": "f50a3ae0c6d81a04/7/1",
+          "original": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "unfinished\r"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "python": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "reported_failure": false,
+          "returned_detail": false,
+          "subsequent_call": true,
+          "input": {
+            "chunks": [
+              "\"a",
+              "\"",
+              "\"b\"",
+              ",c\r",
+              "\n",
+              "\"unfinished\r",
+              "\n"
+            ],
+            "sep": ",",
+            "objects": false,
+            "map": "pass",
+            "options": {},
+            "format": false
+          },
+          "candidate": {
+            "rows": [
+              [
+                "a\"b",
+                "c"
+              ],
+              [
+                "unfinished\r\n"
+              ]
+            ],
+            "called": [
+              [
+                0,
+                null
+              ],
+              [
+                1,
+                null
+              ]
+            ]
+          },
+          "agrees_with_upstream": false,
+          "agrees_with_python": true
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "subject": {
+        "task": "code",
+        "arm": "C",
+        "variant": 1,
+        "phase": "primary",
+        "id": "4db3a87a3cd84b34"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "D",
+        "variant": 1,
+        "phase": "primary",
+        "id": "ee5f46fac367505b"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "A",
+        "variant": 1,
+        "phase": "primary",
+        "id": "49f524e1fd445c20"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "B",
+        "variant": 1,
+        "phase": "primary",
+        "id": "3fb205be5385efd7"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 0,
+          "failed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "D",
+        "variant": 2,
+        "phase": "primary",
+        "id": "d1058b30a2e4cb9a"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 0,
+          "failed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "C",
+        "variant": 2,
+        "phase": "primary",
+        "id": "fd6fa4e077d624a1"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "A",
+        "variant": 2,
+        "phase": "primary",
+        "id": "388ae50e5815bd22"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "B",
+        "variant": 2,
+        "phase": "primary",
+        "id": "ac29d8d1844a591c"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 0,
+          "failed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "D",
+        "variant": 3,
+        "phase": "primary",
+        "id": "d660744f9fb7e3ef"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "B",
+        "variant": 3,
+        "phase": "primary",
+        "id": "449985ef50d2f112"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "A",
+        "variant": 3,
+        "phase": "primary",
+        "id": "6c72c069cf31e20a"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "C",
+        "variant": 3,
+        "phase": "primary",
+        "id": "2ebba1a2164129da"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "A",
+        "variant": 4,
+        "phase": "retest",
+        "id": "9eb1c8dd436cdceb"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "B",
+        "variant": 4,
+        "phase": "retest",
+        "id": "1fa009a5e43988e1"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 0,
+          "failed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "D",
+        "variant": 4,
+        "phase": "retest",
+        "id": "d7ab25a346393ca0"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    },
+    {
+      "subject": {
+        "task": "code",
+        "arm": "C",
+        "variant": 4,
+        "phase": "retest",
+        "id": "f50a3ae0c6d81a04"
+      },
+      "probes": {
+        "incomplete": {
+          "n": 36,
+          "passed": 27,
+          "failed": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ]
+        },
+        "plain": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "suffix": {
+          "n": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "typed": {
+          "n": 32,
+          "passed": 32,
+          "failed": []
+        },
+        "positions": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        },
+        "strict": {
+          "n": 64,
+          "passed": 64,
+          "failed": []
+        }
+      }
+    }
+  ]
+}
