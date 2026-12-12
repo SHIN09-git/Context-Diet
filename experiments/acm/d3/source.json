@@ -1,0 +1,9 @@
+{
+  "project": "d3/d3-dsv",
+  "commit": "485751b00344f95f0fd9aee75e262ee09eef7f88",
+  "tree": "24c1e2fd71bc89e2ebf942f5d3d148d5c86ece7f",
+  "version": "3.0.2",
+  "checked_on": "2026-12-12",
+  "license": "ISC",
+  "scope": "Verbatim tracked files under src and test, command-line examples in bin, README and LICENSE."
+}

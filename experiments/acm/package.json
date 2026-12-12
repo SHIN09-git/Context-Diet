@@ -1,0 +1,10 @@
+{
+  "name": "context-diet-lab",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "quickjs-emscripten": "0.32.0"
+  }
+}

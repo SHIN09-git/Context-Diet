@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "cli": "codex-cli 0.177.1",
+  "window": 131072,
+  "max_seconds": 210,
+  "max_completion_bytes": 24000,
+  "max_schema_bytes": 6000,
+  "max_request_bytes": 88000,
+  "max_quota_percent": 75
+}

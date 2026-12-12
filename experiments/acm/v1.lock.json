@@ -1,0 +1,411 @@
+{
+  "protocol": "v1",
+  "source": {
+    "repository": "SHIN09-git/novel",
+    "commit": "88516009efc4787d9c1792bbeef7644d71fa6104",
+    "tree": "d3ead5b6ba4801114abc1b4f02aec9dbe0ef38ff",
+    "ref": "main",
+    "checked_on": "2026-12-12",
+    "version": "0.1.6-preview.25"
+  },
+  "inputs": {
+    "acm/base.py": "9744b337317d62eb514ebe06210b57edc4d7d44c6fc47b74e65c688e1faeb5c2",
+    "acm/code.py": "d8e57b6d7f4900f38467d1b33a0c6b4101e0b35ee4eecc12ca082587309bc0f7",
+    "acm/engine.py": "c931a31269d1cee751c8726101b9dba3546a4ac47a4063efb4f5174d2eb85769",
+    "acm/ledger.py": "06cf9a0ac7055fa8cb56928413ba8fa7174924428821cd9e95f3e6fe3d7cf3b0",
+    "acm/memory.py": "3caa1e2bc8d8530c3b6f604f80a1b959fa673c07c11f29a427bac0caafbc2f0f",
+    "acm/novel.py": "81051aceabcb53e1ca5ec8cc8d15dc6a8000528cf1708e834ccb9076be2a5cce",
+    "acm/provider.py": "f43401de3597957e452866d3bc4168931cb9f22747117cc2f59fc56b809eda09",
+    "acm/registry.py": "c25e3630da113c2f3d63a7dff854e45aa2ea21ac5235708fccfce2b674940ad6",
+    "acm/stats.py": "738101ab72ece7457c14e3906eba42d665f66532fc6bb3fa07b1e973f8a9baeb",
+    "acm/study.py": "b3e2070728875ead8b61d2ca6b827b7e4f57999384db70587ab06312ef7d9f96",
+    "diet/codex.py": "de7a85ca262565f8114174c645349e051a9c15ab478dec01973ee93eb3bc383a",
+    "diet/common.py": "a9f6a5ecf639f026f1a10d01dc93fb3d29462747b338f9cdac73a1dcbc7c0448",
+    "experiments/acm/code.json": "09dcbede333bf1902d22b040e636447b00470ec420b2f2a5111c7b4a339d2b67",
+    "experiments/acm/d3/bin/dsv2dsv.js": "8d4e3ebcf552b08954a8f09379ee4c58ad47749dbf179c06cd77665606c46968",
+    "experiments/acm/d3/bin/dsv2json.js": "ce9fe37e82c38627dc667243dc770df5a7cadd54e993a63a964086b8afecc7a9",
+    "experiments/acm/d3/bin/json2dsv.js": "5599e919f69d906ef14bd483d7a0feb011e8a6049968a32e589a34d0b1d81bad",
+    "experiments/acm/d3/LICENSE": "86dfa68e0bbd9a3c151e4c97be48fe58bb56023eff2e796552668fd838a4b69a",
+    "experiments/acm/d3/README.md": "d7853175b4b1730df95c7a6ad96086edc63e89c784d7d260afc606812d8c84a2",
+    "experiments/acm/d3/source.json": "d8a15de1622ef58f0cad4fb178cfbe793d0d7483b87cce5cd2fab04032328967",
+    "experiments/acm/d3/src/autoType.js": "0cb7c298e5bdc5bad7d5d2350a508a4d7df9fac523b5b220b00e012e87981d89",
+    "experiments/acm/d3/src/csv.js": "b5dcb2a30eb68c069b7e058771a445add9bd9ab006ab74fa7fa939c1ed7c3fc2",
+    "experiments/acm/d3/src/dsv.js": "955def3fd0dfcb744c7ad3d4f7f071f368aa2021e68ac44eeb73952e25625947",
+    "experiments/acm/d3/src/index.js": "99249dfe709a6e48fc31342435a4faf38b2142a232a06a9a73bd59be0abcf9b7",
+    "experiments/acm/d3/src/tsv.js": "2bc26597482a42094e992fe80afcec1f65820117b9e4327fabb594e0acb2fda0",
+    "experiments/acm/d3/test/autoType-test.js": "eb86ed88ab4b4c280bc8fa22f0ea2d0c7d719efb8e32f92e15c2a9a35f2aa075",
+    "experiments/acm/d3/test/csv-test.js": "5a39a01b6b5b6576f9ce8d760daa73d0dab7013ecc3f18603d5e054e76c2b35c",
+    "experiments/acm/d3/test/data/sample.csv": "116e935d3a03a54fd9c27669b180eb858db9151ab5584471ef14b0c37ec3c21a",
+    "experiments/acm/d3/test/data/sample.psv": "66ade2597b113daabb752bf2482202f81c9c00545e1d3ae0db66be1fa002ca16",
+    "experiments/acm/d3/test/data/sample.tsv": "120cd456801d6b508a0220b150184a189885315e517dc649bda5a0732de0199c",
+    "experiments/acm/d3/test/data/sample2.csv": "3b23dd1f7ef8149726dfd88c55ea89d3970c456f05fb10ec026630d07808e1df",
+    "experiments/acm/d3/test/data/sample2.tsv": "4543f3709c8e6344ffdba668cfc9c99a2f57dec915abd647ce1822d69729b60e",
+    "experiments/acm/d3/test/dsv-test.js": "78b5952518a1d33a968057bde38b095bb0075757f8b3f79a23ed09d0bc749c9c",
+    "experiments/acm/d3/test/table.js": "c919e1fd7edbc24aecb5942a6906a318ba63f0feb8db30612124091feceb38f4",
+    "experiments/acm/d3/test/tsv-test.js": "c8028aeda7058340184c48ba7a560fb91bdbfc2974ed25c41be101b7d347a9c8",
+    "experiments/acm/d3.mjs": "f232e4d45f769560740b7ff2534901bae10b24574a45c684eb47e57382f024a0",
+    "experiments/acm/ledger.json": "32449b160ad3024fcf17d3b499f1c8184e373b8b9d9a37600f8f6a873e891976",
+    "experiments/acm/model.json": "972f6f7b8c50f05400b49cb9b80283895efb68eed65ba4508b08704e01321f29",
+    "experiments/acm/novel.json": "566ad7b4df796bf16f22d086f26ef1a61e8115b1814c61f9c0aaac8a92325d2d",
+    "experiments/acm/novel.mjs": "5508ec6ceaac0b4ee1e7edf35684379b189276323df5d44423c971a34b3520cf",
+    "experiments/acm/package-lock.json": "894f3642e1c4ba041b76973490b2c3901c81c0b6e7623720071c6b5727fd687c",
+    "experiments/acm/package.json": "c38a0a93a5f50e9e8acc9ad7bea18d3ef64c7c8d8e12924e5e8cd1aae671ea88",
+    "experiments/acm/v1.json": "10f9278755aec6c52ff9b67b06484371befa83f9fe9b58da5e66a13d45f619db",
+    "experiments/novel/source.json": "e0130ff4aaec09cc706e10c4ec580a701cc3db14c2026c5fdf7772380e4c991b",
+    "tests/support/reference.py": "78a72f25e0bec58cdc3d351b4966fff9c823c2728d32bf3286dda840a5ad9007",
+    "tests/support/stream.js": "0b20e3cb1dbcf7d34773795594760a1ebd7608a642a2d8cb43508e3dfe8cb400"
+  },
+  "model": {
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.177.1",
+    "window": 131072,
+    "max_seconds": 210,
+    "max_completion_bytes": 24000,
+    "max_schema_bytes": 6000,
+    "max_request_bytes": 88000,
+    "max_quota_percent": 75
+  },
+  "slots": [
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 1,
+      "phase": "primary",
+      "id": "27f8e2c18f72169e"
+    },
+    {
+      "task": "code",
+      "arm": "C",
+      "variant": 1,
+      "phase": "primary",
+      "id": "4db3a87a3cd84b34"
+    },
+    {
+      "task": "novel",
+      "arm": "C",
+      "variant": 1,
+      "phase": "primary",
+      "id": "41b517d2208af7d3"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 1,
+      "phase": "primary",
+      "id": "188ca5ab12d038a6"
+    },
+    {
+      "task": "novel",
+      "arm": "A",
+      "variant": 1,
+      "phase": "primary",
+      "id": "5d9463012a511658"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 1,
+      "phase": "primary",
+      "id": "a317bf0a1932068f"
+    },
+    {
+      "task": "code",
+      "arm": "D",
+      "variant": 1,
+      "phase": "primary",
+      "id": "ee5f46fac367505b"
+    },
+    {
+      "task": "code",
+      "arm": "A",
+      "variant": 1,
+      "phase": "primary",
+      "id": "49f524e1fd445c20"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 1,
+      "phase": "primary",
+      "id": "7f6cebc883e74304"
+    },
+    {
+      "task": "code",
+      "arm": "B",
+      "variant": 1,
+      "phase": "primary",
+      "id": "3fb205be5385efd7"
+    },
+    {
+      "task": "novel",
+      "arm": "D",
+      "variant": 1,
+      "phase": "primary",
+      "id": "dcf7b852b0874efc"
+    },
+    {
+      "task": "novel",
+      "arm": "B",
+      "variant": 1,
+      "phase": "primary",
+      "id": "69f5b63c5be5b89d"
+    },
+    {
+      "task": "novel",
+      "arm": "D",
+      "variant": 2,
+      "phase": "primary",
+      "id": "d6a89f72f773fd39"
+    },
+    {
+      "task": "novel",
+      "arm": "A",
+      "variant": 2,
+      "phase": "primary",
+      "id": "da32852cfd226ae9"
+    },
+    {
+      "task": "code",
+      "arm": "D",
+      "variant": 2,
+      "phase": "primary",
+      "id": "d1058b30a2e4cb9a"
+    },
+    {
+      "task": "novel",
+      "arm": "B",
+      "variant": 2,
+      "phase": "primary",
+      "id": "783155bb07163982"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 2,
+      "phase": "primary",
+      "id": "2c16b596733e2242"
+    },
+    {
+      "task": "code",
+      "arm": "C",
+      "variant": 2,
+      "phase": "primary",
+      "id": "fd6fa4e077d624a1"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 2,
+      "phase": "primary",
+      "id": "082edeb38dc27170"
+    },
+    {
+      "task": "code",
+      "arm": "A",
+      "variant": 2,
+      "phase": "primary",
+      "id": "388ae50e5815bd22"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 2,
+      "phase": "primary",
+      "id": "b69eb1d01f2f8a69"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 2,
+      "phase": "primary",
+      "id": "2c9cc3a45b39129f"
+    },
+    {
+      "task": "novel",
+      "arm": "C",
+      "variant": 2,
+      "phase": "primary",
+      "id": "974a63431cbedc42"
+    },
+    {
+      "task": "code",
+      "arm": "B",
+      "variant": 2,
+      "phase": "primary",
+      "id": "ac29d8d1844a591c"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 3,
+      "phase": "primary",
+      "id": "95f9455e0681d824"
+    },
+    {
+      "task": "code",
+      "arm": "D",
+      "variant": 3,
+      "phase": "primary",
+      "id": "d660744f9fb7e3ef"
+    },
+    {
+      "task": "novel",
+      "arm": "C",
+      "variant": 3,
+      "phase": "primary",
+      "id": "01d23e8b2366733d"
+    },
+    {
+      "task": "code",
+      "arm": "B",
+      "variant": 3,
+      "phase": "primary",
+      "id": "449985ef50d2f112"
+    },
+    {
+      "task": "novel",
+      "arm": "A",
+      "variant": 3,
+      "phase": "primary",
+      "id": "784a4bde6a07f328"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 3,
+      "phase": "primary",
+      "id": "9a9f7f6ed67c4261"
+    },
+    {
+      "task": "novel",
+      "arm": "D",
+      "variant": 3,
+      "phase": "primary",
+      "id": "dcff9ae3b9d01b0b"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 3,
+      "phase": "primary",
+      "id": "b3732ac9dd393279"
+    },
+    {
+      "task": "code",
+      "arm": "A",
+      "variant": 3,
+      "phase": "primary",
+      "id": "6c72c069cf31e20a"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 3,
+      "phase": "primary",
+      "id": "7e0c115c9304c8e5"
+    },
+    {
+      "task": "novel",
+      "arm": "B",
+      "variant": 3,
+      "phase": "primary",
+      "id": "987cf403a99a1549"
+    },
+    {
+      "task": "code",
+      "arm": "C",
+      "variant": 3,
+      "phase": "primary",
+      "id": "2ebba1a2164129da"
+    },
+    {
+      "task": "novel",
+      "arm": "C",
+      "variant": 4,
+      "phase": "retest",
+      "id": "a7b46eff61dc29b8"
+    },
+    {
+      "task": "code",
+      "arm": "A",
+      "variant": 4,
+      "phase": "retest",
+      "id": "9eb1c8dd436cdceb"
+    },
+    {
+      "task": "novel",
+      "arm": "B",
+      "variant": 4,
+      "phase": "retest",
+      "id": "ddc33f85731e74e2"
+    },
+    {
+      "task": "code",
+      "arm": "B",
+      "variant": 4,
+      "phase": "retest",
+      "id": "1fa009a5e43988e1"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 4,
+      "phase": "retest",
+      "id": "deffb094992d914b"
+    },
+    {
+      "task": "code",
+      "arm": "D",
+      "variant": 4,
+      "phase": "retest",
+      "id": "d7ab25a346393ca0"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 4,
+      "phase": "retest",
+      "id": "b66bee26a50e863a"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 4,
+      "phase": "retest",
+      "id": "b3cf2906fb86e286"
+    },
+    {
+      "task": "novel",
+      "arm": "A",
+      "variant": 4,
+      "phase": "retest",
+      "id": "d85cd0615338e221"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 4,
+      "phase": "retest",
+      "id": "5283aca1be678a92"
+    },
+    {
+      "task": "novel",
+      "arm": "D",
+      "variant": 4,
+      "phase": "retest",
+      "id": "7747e3b365e6670c"
+    },
+    {
+      "task": "code",
+      "arm": "C",
+      "variant": 4,
+      "phase": "retest",
+      "id": "f50a3ae0c6d81a04"
+    }
+  ],
+  "created": "2026-12-12T00:02:29+00:00",
+  "python": "3.12.10",
+  "node": "v24.14.0",
+  "sha256": "5064a26a249d0099aa95f03c8e2914c1dac5edab5a1680287523951d87f15db1"
+}
