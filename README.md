@@ -1,6 +1,14 @@
-# Context Diet
+# Context Diet · 模型能否管好下一轮上下文？
+
+**模型能自己选资料，也能在后续步骤找回原文。这样做是否更省，取决于任务和对照策略。** 本仓库公开运行时、预登记、输入与产物、评分卡和失败记录。实验覆盖跨文件编程、多章小说修订和跨期账册核对。
+
+[读研究结论](reports/acm/README.md) · [查看小说工作台实验](reports/novel/README.md) · [下载完整项目与离线报告](https://github.com/SHIN09-git/Context-Diet/archive/refs/heads/main.zip) · [复现实验](experiments/acm/README.md)
 
 Context Diet 让模型自己决定下一轮保留、移出、摘要和找回哪些资料。宿主保管原件、硬规则、业务权限和预算。每次调用使用独立会话，下一次请求会实际反映模型选择。项目同时保留了第一阶段的只读仓库审计、指导文本消融和可执行约束补丁。
+
+## 小说工作台与研究的关系
+
+我们用 [Novel Director 小说工作台](https://github.com/SHIN09-git/novel/tree/88516009efc4787d9c1792bbeef7644d71fa6104) 的服务处理虚构作品，在隔离环境里做创作、审稿和修订。小说任务中，自主组与静态精简组的质量中位数同为 93 分。下面的目录起步实验只测试了账册，不能把它的节省比例套用到写小说上。
 
 ## 自主上下文治理
 
