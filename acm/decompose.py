@@ -4,8 +4,8 @@ from __future__ import annotations
 import argparse
 from statistics import median
 
-from .archive import evidence,write_once,json_bytes
-from .base import REPORTS,check,load
+from .archive import evidence,write_once,json_bytes,report_directory
+from .base import check,load
 from .provider import charge
 from .stats import decide,total
 from .tables import matrix,name,number,pc
@@ -100,9 +100,9 @@ def text_report(rows):
     return "\n\n".join(sections)+"\n"
 
 
-def run(protocol):
-    output=REPORTS/protocol
-    rows=explain(evidence(protocol)["cards"],load(output/"results.json"))
+def run(protocol,run_id="main"):
+    output=report_directory(protocol,run_id)
+    rows=explain(evidence(protocol,run_id)["cards"],load(output/"results.json"))
     write_once(output/"differences.json",json_bytes(rows))
     write_once(output/"differences.md",text_report(rows).encode())
 
@@ -110,4 +110,6 @@ def run(protocol):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--protocol",default="v1")
-    run(parser.parse_args().protocol)
+    parser.add_argument("--id",default="main")
+    args=parser.parse_args()
+    run(args.protocol,args.id)

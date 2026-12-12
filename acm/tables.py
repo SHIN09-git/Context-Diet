@@ -1,18 +1,11 @@
 """Generate readable tables from sealed outputs, with all trials visible."""
 from __future__ import annotations
 
-from collections import Counter
-from itertools import groupby
 import argparse
-import json
-import re
-from statistics import median
 
-from .base import REPORTS, check, load, digest, encode
-from .archive import evidence, write_once
-from .evidence import analyze_rows
+from .base import check, load
+from .archive import report_directory, write_once
 from .portable import audit
-from .stats import decide, group, total
 
 ARM_NAMES={"A":"完整","B":"静态","C":"检索","D":"自主","E":"目录"}
 TASK_NAMES={"code":"工程","novel":"小说","ledger":"账册"}
@@ -191,15 +184,20 @@ def render(name_id,results,rows):
     return "\n\n".join(p)+"\n"
 
 
-def build(protocol):
-    results=audit(protocol)
-    dest=REPORTS/protocol
+def build(protocol,run_id="main"):
+    results=audit(protocol,run_id)
+    dest=report_directory(protocol,run_id)
     order={"code":0,"novel":1,"ledger":2}
     rows=sorted(load(dest/"trials.json"),key=lambda r:(order[r["task"]],r["arm"],r["variant"]))
-    write_once(dest/"tables.md",render(protocol,results,rows).encode())
+    text=render(protocol,results,rows)
+    if run_id!="main":
+        text=text.replace("../../../experiments/acm/","../../../../../experiments/acm/")
+    write_once(dest/"tables.md",text.encode())
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--protocol",default="v1")
-    build(p.parse_args().protocol)
+    p.add_argument("--id",default="main")
+    args=p.parse_args()
+    build(args.protocol,args.id)

@@ -247,12 +247,18 @@ def json_bytes(obj):
     return (json.dumps(obj,ensure_ascii=False,indent=2)+"\n").encode()
 
 
+def report_directory(name,run_id="main"):
+    """Publish only the registered main sample. Keep independent resamples under their own run."""
+    check(name in ("v1","v2","limit") and re.fullmatch("[a-z0-9-]{1,36}",run_id),"invalid report id")
+    return REPORTS/name if run_id=="main" else TRACES/name/run_id/"report"
+
+
 def export(name,run_id):
     root=TRACES/name/run_id
     bundle=read_run(name,run_id)
     safe(bundle)
     rows,stats=rebuild(bundle,root)
-    out=REPORTS/name
+    out=report_directory(name,run_id)
     content={"evidence.json.gz":compress(bundle),"trials.json":json_bytes(rows),
              "sessions.csv":table([row for card in bundle["cards"] for row in session_rows(card)]),
              "operations.csv":table([row for card in bundle["cards"] for row in transitions(card)]),
@@ -263,9 +269,9 @@ def export(name,run_id):
     print("Exported",len(rows),"sealed cards,",stats["measured"]["count"],"measured CLI sessions")
 
 
-def evidence(name):
+def evidence(name,run_id="main"):
     lock=verify(name,snapshot=False)
-    out=REPORTS/name
+    out=report_directory(name,run_id)
     expected=load(out/"checksums.json")
     check(set(expected)=={"evidence.json.gz","trials.json","results.json","scores.csv",
                           "operations.csv","sessions.csv"},"bad contents")
@@ -279,9 +285,9 @@ def evidence(name):
     return bundle
 
 
-def verify_report(name,raw=None):
-    out=REPORTS/name
-    bundle=evidence(name)
+def verify_report(name,raw=None,run_id="main"):
+    out=report_directory(name,run_id)
+    bundle=evidence(name,run_id)
     if raw is not None:
         check(read_run(name,raw)==bundle,"raw evidence disagreement")
     rows,stats=rebuild(bundle,TRACES/name/raw if raw is not None else None)
@@ -291,8 +297,8 @@ def verify_report(name,raw=None):
           stats["measured"]["count"],"unique metered sessions,",stats["unmeasured"],"unmeasured")
 
 
-def inspect(name,sid,turn):
-    bundle=evidence(name)
+def inspect(name,sid,turn,run_id="main"):
+    bundle=evidence(name,run_id)
     matches=[c for c in bundle["cards"] if c["subject"]["id"]==sid]
     check(len(matches)==1,"choose a subject in scores.csv")
     c=matches[0]

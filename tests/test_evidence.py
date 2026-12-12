@@ -3,8 +3,8 @@ from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
 
-from acm.archive import audit_registry, rebuild
-from acm.base import Invalid, digest, fingerprint
+from acm.archive import audit_registry, rebuild, report_directory
+from acm.base import Invalid, REPORTS, TRACES, digest, fingerprint
 from acm.decompose import split
 from acm.engine import Runtime, judge_request
 from acm.evidence import field_observations, recovery_events
@@ -12,6 +12,7 @@ from acm.explorer import membership
 from acm.ledger import correct
 from acm.protocols import conditions, plan, replay, verify
 from acm.study import request_record
+from acm.synthesis import calibration,matched,totals
 from tests.test_acm import OP, offline_call, render
 from tests.test_rounds import ordinary
 from acm.memory import Shelf
@@ -41,6 +42,39 @@ def partial_bundle():
 
 
 class Auditing(TestCase):
+    def test_new_resamples_do_not_publish_over_original_files(self):
+        for name in ("v1","v2","limit"):
+            self.assertEqual(report_directory(name),REPORTS/name)
+            self.assertEqual(report_directory(name,"rerun"),TRACES/name/"rerun"/"report")
+            for run in ("../main","..",r"x\y","",":"):
+                with self.assertRaises(Invalid):
+                    report_directory(name,run)
+
+    def test_archived_calibration_is_separate(self):
+        calls=calibration()
+        self.assertEqual(len({x["thread_sha256"] for x in calls}),4)
+        self.assertTrue(all(x["api_cost"] is None for x in calls))
+
+    def test_matched_uses_original_comparator_and_counts_failures(self):
+        lock,bundle=partial_bundle()
+        with patch("acm.archive.verify",return_value=lock):
+            seed=rebuild(bundle)[0][0]
+        rows=[]
+        for i in range(1,5):
+            for a in "ABCDE":
+                r=deepcopy(seed)
+                r.update(variant=i,arm=a,phase="primary" if i<4 else "retest",qualified=i!=2,completed=i!=2)
+                r["worker"]["tokens"]=100 if a=="B" else 120
+                rows.append(r)
+        d=dict(decisions={"ledger":dict(primary=dict(best="B"),combined=dict(best="A"))})
+        data=matched(rows,d)
+        self.assertEqual(data["primary"]["control"]["worker_per_qualified"],150)
+        self.assertEqual(data["combined"]["selected"],{"ledger":"B"})
+        self.assertEqual(data["combined"]["arms"]["E"]["worker_ratio"],1.2)
+        self.assertIsNone(totals([r for r in rows if r["variant"]==2])["total_per_qualified"])
+        with self.assertRaises(Invalid):
+            matched(rows[:-1],d)
+
     def test_registry_rejects_corrupt_or_unregistered_sessions(self):
         lock,original=partial_bundle()
         def check(bundle):

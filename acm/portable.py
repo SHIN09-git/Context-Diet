@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import json
 
-from .base import REPORTS, check, load
-from .archive import aggregate,evidence,score_table
+from .base import check, load
+from .archive import aggregate,evidence,score_table,report_directory
 from .engine import RUBRICS
 from .code import WEIGHTS
 from .evidence import per_trial
@@ -48,9 +48,9 @@ def audit_grade(card):
     check(completed==grade["completed"] and grade["qualified"]==(completed and not veto and quality>=80),"qualification")
 
 
-def audit(name):
-    bundle=evidence(name)
-    out=REPORTS/name
+def audit(name,run_id="main"):
+    bundle=evidence(name,run_id)
+    out=report_directory(name,run_id)
     rows=load(out/"trials.json")
     for card,row in zip(bundle["cards"],rows,strict=True):
         audit_grade(card)

@@ -6,8 +6,8 @@ import base64
 import json
 from pathlib import Path
 
-from .archive import compress,evidence,write_once
-from .base import REPORTS, TRACES, LOCAL, check, load
+from .archive import compress,evidence,write_once,report_directory
+from .base import TRACES, LOCAL, check, load
 from .actions import transitions
 from .engine import judge_request
 from .evidence import per_trial,field_observations
@@ -32,14 +32,14 @@ def membership(prompt,view,previous):
     return fields
 
 
-def records(name,preview=False):
+def records(name,preview=False,run_id="main"):
     if preview:
-        check(name=="v1","preview available for v1")
+        check(name=="v1" and run_id=="main","preview available for v1 main")
         root=TRACES/name/"main"
         cards=[load(p) for p in sorted(root.glob("*/card.json"))]
         timing={c["subject"]["id"]:load(root/c["subject"]["id"]/"timing.json") for c in cards}
     else:
-        bundle=evidence(name)
+        bundle=evidence(name,run_id)
         cards=bundle["cards"]
         timing=bundle["timing"]
     lock=verify(name)
@@ -72,15 +72,16 @@ def document(data):
     return html.replace("<!--EVIDENCE-->",base64.b64encode(compress(data)).decode()).encode()
 
 
-def build(name,preview=False):
-    data=records(name,preview)
+def build(name,preview=False,run_id="main"):
+    data=records(name,preview,run_id)
+    check(data["rows"],"no scored samples to display")
     output=document(data)
     if preview:
         out=LOCAL/"output/playwright"
         out.mkdir(exist_ok=True,parents=True)
         (out/"index.html").write_bytes(output)
     else:
-        out=REPORTS/name
+        out=report_directory(name,run_id)
         write_once(out/"index.html",output)
     print(out/"index.html",len(data["rows"]),"verified subjects",len(output),"bytes")
 
@@ -88,6 +89,7 @@ def build(name,preview=False):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--protocol",default="v1")
+    parser.add_argument("--id",default="main")
     parser.add_argument("--preview",action="store_true")
     a=parser.parse_args()
-    build(a.protocol,a.preview)
+    build(a.protocol,a.preview,a.id)

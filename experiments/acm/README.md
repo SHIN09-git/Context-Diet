@@ -1,13 +1,30 @@
 # 运行与复核自主上下文实验
 
-在项目根目录运行命令。第一阶段保留在 `experiments/novel` 和 `reports/novel`，两套预登记、提交物和评分均独立。
+在项目根目录运行命令。项目有两个命令入口。`diet` 保留第一阶段静态消融。`acm` 对应[自主治理研究](../../reports/acm/README.md)。每个协议的评分与锁文件单独保存。
+
+## 三分钟复核
+
+准备 Python 3.11 或更新版本。以下命令只读随项目提供的档案，无需模型、登录、网络、工作台或 npm。
+
+```powershell
+python -m acm demo
+python -m acm.synthesis
+```
+
+第一条命令重新执行一份真实账册的上下文动作和业务判定，逐次显示目标原件与源签是否可见。第二条命令核对所有已启动研究、跨研究会话去重、合格成本、校准记录、容量检查的准入决定和[汇总账](../../reports/acm/summary.json)。网页档案可以下载后在支持 `DecompressionStream` 的浏览器里直接打开。所有数据内嵌，页面不会发送网络请求。
+
+|协议|以登记文本和锁文件为准|复核命令中的选择项|
+|---|---|---|
+|[v1](v1.json) · [锁](v1.lock.json)|工程、小说、跨期账册，A 至 D 四组|省略或 `--protocol v1`|
+|[v2](v2.json) · [锁](v2.lock.json)|合袋账册，新增目录起步 E 和按号选册的强对照 C|`--protocol v2`|
+|[limit](limit.json) · [锁](limit.lock.json)|条件验证，E 的输入硬上限降至 24,000 字节|`--protocol limit`。先查[准入结果](../../reports/acm/limit/eligibility.json)，只有已实际运行才有可回放档案|
 
 ## 选择验证深度
 
 |操作|能验证的内容|本地依赖|
 |---|---|---|
 |`python -m acm audit`|核对预登记、档案校验和、唯一会话、轨迹哈希链、计量记录、评分算术、分组和复验选择|Python 3.11+，无网络|
-|`python -m acm replay`|按已记录回答重建每一轮输入，执行沙箱测试、工作台校验和自动评分，重建评委收到的输入|隔离快照、Node.js、锁定 npm 依赖|
+|`python -m acm replay`|按已记录回答重建每一轮输入，检查完整请求包，执行沙箱测试、工作台校验和自动评分，重建评委收到的输入|隔离快照、Node.js、锁定 npm 依赖|
 |`python -m acm replay --raw main`|增加本机原始请求、CLI 事件、提交文件、源版本和每轮回执的交叉核对|还需原执行机的 `.runs`|
 |`python -m acm run --id new-sample --subscription`|重新抽样，产生新的回答和评委结果|消耗已登录订阅，见下文|
 
@@ -21,25 +38,58 @@
 python -m diet prepare
 npm ci --prefix experiments/acm --ignore-scripts --no-fund --no-audit
 python -m acm check
+python -m acm check --protocol v2
+python -m acm check --protocol limit
 python -m unittest discover -s tests -v
 python -m acm replay
+python -m acm replay --protocol v2
 ```
+
+`check` 会核对预登记源文件及工作台 Git 树，`audit` 则可以直接读取发布包中的哈希和数据。`replay` 执行档案里的候选代码，需信任仓库的适配器和锁定依赖。只在隔离环境中处理第三方改过的档案。这里不依赖本机原始会话目录。
 
 软件工程样本来自 [d3-dsv](https://github.com/d3/d3-dsv/tree/485751b00344f95f0fd9aee75e262ee09eef7f88)，已包含本题实际使用的原文和 [ISC 许可](d3/LICENSE)。工作台使用固定版本中的纯服务函数，模型只处理虚构书稿。无需工作台账号、作者书库、桌面自动化或正式仓库路径。不要把现有工作树放到 `.lab/snapshot`。
 
 ## 逐项查看证据
 
-在 [scores.csv](../../reports/acm/v1/scores.csv) 找到 `id`，例如第一组账册中的一份提交。数字参数表示第几次作答请求，`store` 展示各版原件，`card` 包含逐步输入清单、回答、变更回执、评分和用量。
+在 [v1 评分卡](../../reports/acm/v1/scores.csv) 或 [v2 评分卡](../../reports/acm/v2/scores.csv) 找到 `id`。下面以 v1 自主组第一次账册提交为例。数字参数表示第几次作答请求，`store` 展示各版原件，`card` 包含逐步输入清单、回答、变更回执、评分和用量。核对另一项研究时，在 `inspect` 后加 `--protocol v2` 并换用对应 ID。
 
 ```powershell
-python -m acm inspect 27f8e2c18f72169e 1
-python -m acm inspect 27f8e2c18f72169e delivery
-python -m acm inspect 27f8e2c18f72169e judge
-python -m acm inspect 27f8e2c18f72169e card
-python -m acm inspect 27f8e2c18f72169e store
+python -m acm inspect 188ca5ab12d038a6 4
+python -m acm inspect 188ca5ab12d038a6 delivery
+python -m acm inspect 188ca5ab12d038a6 judge
+python -m acm inspect 188ca5ab12d038a6 card
+python -m acm inspect 188ca5ab12d038a6 store
 ```
 
 每份 `card.steps[i].view` 都带原文版本、字节数、文本 SHA-256 和实际请求的 SHA-256。`memory` 是本次操作请求及回执，`applied` 对照上一次操作与本次实际投递。最后一轮没有下一次投递，不能把其请求直接算作成功。日志含模型的业务输出和简短交接，不采集不可见的推理内容。
+
+### 数据文件
+
+|文件|内容与边界|
+|---|---|
+|`evidence.json.gz`|每份交付、每次结构化回答和评委原文、用量、轨迹、登记摘要、会话标识的哈希和计量预留。完整请求正文通过冻结代码和原件重建。登录文件与原始账号事件不发布|
+|`checksums.json`|核心证据包、两份 JSON 和三份 CSV 的字节校验和。外部签名仍须另行提供|
+|`scores.csv`、`trials.json`|逐样本质量、失败、迟用错项、计量、耗时、动作、恢复证据和签号轨迹|
+|`sessions.csv`、`operations.csv`|各评分卡逐次作答、评委及操作。技术补救和无评分卡的请求另查 `evidence.json.gz` 中的 `observed` 与 `extras`|
+|`results.json`、`tables.md`|分组、复验触发原因、合并敏感性结果。条件容量检查只作配对展示|
+|`differences.json`、`differences.md`|按同一变体的请求序号分解作答差额。逐一去掉配对块的结果属于登记后的敏感性分析|
+|`index.html`|逐轮请求、资料轨迹、业务回执、实际交付和盲评的离线查看页。可用 `#样本ID/轮次/flow` 定位|
+
+### 重建派生文件
+
+在已准备依赖的独立副本中运行。生成器对已有路径只接受字节一致的内容。不同 Python 或压缩库版本可能产生字节不同、解压后相同的 gzip。比较不同环境时以 `audit` 和 `replay` 为准。以下命令不会启动模型。
+
+```powershell
+python -m acm.tables
+python -m acm.decompose
+python -m acm.explorer
+python -m acm.compatibility
+python -m acm.tables --protocol v2
+python -m acm.decompose --protocol v2
+python -m acm.explorer --protocol v2
+```
+
+`compatibility` 使用[单独冻结的诊断集](d3-diagnostic.lock.json)，不给任何正式样本重新计分。`explorer` 和 `replay` 都需要先核对快照。校准记录保留了较早的模型窗口、操作说明和实际请求，独立于主实验。
 
 ## 在独立目录重新抽样
 
@@ -51,9 +101,22 @@ python -m acm run --id new-sample --subscription
 python -m acm status --id new-sample
 ```
 
-`status` 也可以在另一个终端查看。新样本写入 `.runs/acm/v1/new-sample`。系统在预留会话前核对次数，并按 [协议](v1.json) 查询用量。外部并发、已在运行的请求和额度回报延迟可能使实际用量超过最后一次读数。达到停止条件后不要重复启动以越过它。若进程异常退出，保留 `active`、已预留记录和原始数据以供核对，避免重复消耗。已封存的研究报告不接受覆盖。新的研究应另设登记和报告路径。
+`status` 也可以在另一个终端查看。新样本写入 `.runs/acm/v1/new-sample`。系统在预留会话前核对次数，并按 [协议](v1.json) 查询用量。外部并发、已在运行的请求和额度回报延迟可能使实际用量超过最后一次读数。达到停止条件后不要重复启动以越过它。若进程异常退出，保留 `active`、已预留记录和原始数据以供核对，避免重复消耗。
+
+等到实验结束后，以下命令将独立结果写入 `.runs/acm/v1/new-sample/report`，不覆盖随项目发布的研究。`main` 是历史报告的保留名称。复做 v2 时给以下命令和上面的 `run`、`status` 都加上 `--protocol v2`。预登记机制、评分或题目发生变化时，应另建研究。
+
+```powershell
+python -m acm archive --id new-sample
+python -m acm audit --id new-sample
+python -m acm replay --id new-sample --raw new-sample
+python -m acm.tables --id new-sample
+python -m acm.decompose --id new-sample
+python -m acm.explorer --id new-sample
+```
 
 ## 将操作接口接到别的业务
+
+新任务先看 [Host 接入样例](HOST.md)，它提供逐次请求、用量校验和恢复日志。以下是底层接口。
 
 [上下文存储](../../acm/memory.py) 只需 Python。主机用 `Shelf("D")` 建立会话，按业务更新调用 `put`，每次从 `render` 得到完整新请求。调用方必须使用独立、无历史消息的推理会话。主机验证结构后把模型返回的 `memory` 交给 `change`。模型发来的业务指令由业务适配器单独检查并执行，不允许把非结构化指令直接当作系统命令。业务工具结果以新版本回写，下一轮重新生成请求。
 
