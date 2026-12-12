@@ -86,12 +86,13 @@ python -m acm.tables
 python -m acm.decompose
 python -m acm.explorer
 python -m acm.compatibility
+python -m acm.feedback
 python -m acm.tables --protocol v2
 python -m acm.decompose --protocol v2
 python -m acm.explorer --protocol v2
 ```
 
-`compatibility` 使用[单独冻结的诊断集](d3-diagnostic.lock.json)，不给任何正式样本重新计分。`explorer` 和 `replay` 都需要先核对快照。校准记录保留了较早的模型窗口、操作说明和实际请求，独立于主实验。
+`compatibility` 使用[单独冻结的诊断集](d3-diagnostic.lock.json)，不给任何正式样本重新计分。`feedback` 核对工程题最后一批需求发布后的各版代码，并用新的原版对照入口复查所有有分歧的样例。`explorer` 和 `replay` 都需要先核对快照。校准记录保留了较早的模型窗口、操作说明和实际请求，独立于主实验。
 
 ## 在独立目录重新抽样
 
