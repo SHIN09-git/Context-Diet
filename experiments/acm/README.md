@@ -71,7 +71,7 @@ python -m acm inspect 188ca5ab12d038a6 store
 |---|---|
 |`evidence.json.gz`|每份交付、每次结构化回答和评委原文、用量、轨迹、登记摘要、会话标识的哈希和计量预留。完整请求正文通过冻结代码和原件重建。登录文件与原始账号事件不发布|
 |`checksums.json`|核心证据包、两份 JSON 和三份 CSV 的字节校验和。外部签名仍须另行提供|
-|`scores.csv`、`trials.json`|逐样本质量、失败、迟用错项、计量、耗时、动作、恢复证据和签号轨迹|
+|`scores.csv`、`trials.json`|逐样本质量、失败、后期错误、计量、耗时、动作、恢复证据和签号轨迹|
 |`sessions.csv`、`operations.csv`|各评分卡逐次作答、评委及操作。技术补救和无评分卡的请求另查 `evidence.json.gz` 中的 `observed` 与 `extras`|
 |`results.json`、`tables.md`|分组、复验触发原因、合并敏感性结果。条件容量检查只作配对展示|
 |`differences.json`、`differences.md`|按同一变体的请求序号分解作答差额。逐一去掉配对块的结果属于登记后的敏感性分析|
