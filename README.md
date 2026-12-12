@@ -4,9 +4,11 @@ Context Diet 让模型自己决定下一轮保留、移出、摘要和找回哪�
 
 ## 自主上下文治理
 
-**[研究总报告](reports/acm/README.md)** · [离线看三类任务](reports/acm/v1/index.html) · [目录起步实验](reports/acm/v2/index.html) · [汇总数据](reports/acm/summary.json)
+**[研究总报告](reports/acm/README.md)** · [离线看三类任务](reports/acm/v1/index.html) · [目录起步实验](reports/acm/v2/index.html) · [容量检查](reports/acm/limit/index.html) · [汇总数据](reports/acm/summary.json)
 
 三任务初测中，自主组和每项最强非自主对照的质量中位数都相同。自主组比固定完整组少用 40.79% 的作答 Token，比逐任务选出的对照合计多用 1.65%。[初测分析](reports/acm/v1/readout.md)展示哪些资料被移出、何时又被找回，以及额外请求如何影响总消耗。
+
+在第二项研究中，[由模型从目录选册](reports/acm/v2/readout.md)比按单号自动选册少用 16.02% 作答 Token，加入复验后少用 15.51%，各组都得满分。把外部请求限制为 24,000 字节后，三个样本只有两个合格。[失败分析](reports/acm/limit/readout.md)追踪五次超限及新接口如何按原段调阅。本轮没有达到相对最强对照节省至少 20% 的目标。
 
 在根目录用 Python 3.11+ 运行下面两条命令，无需安装依赖或登录。第一条重放一次真实的检索和交付。第二条核对所有正式实验的评分、请求包、用量和预算。查看页下载后可离线打开。
 
