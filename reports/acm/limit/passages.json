@@ -1,0 +1,281 @@
+{
+  "mode": "offline_one_step_only",
+  "unscoped": 5,
+  "examples": [
+    {
+      "id": "02c49845c45098f4",
+      "variant": 1,
+      "arrival": 2,
+      "original_bytes": 6350,
+      "alternative_bytes": 7170,
+      "overflow": 0,
+      "limit": 24000,
+      "checks": [
+        {
+          "key": "book/E@1",
+          "query": "E005",
+          "byte_range": [
+            1227,
+            1531
+          ],
+          "sha256": "efd5045773557e77a2e9632b62c91ec93082f1121afd7c541db4d7be4be9a7f7",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/A@1",
+          "query": "A011",
+          "byte_range": [
+            3072,
+            3386
+          ],
+          "sha256": "ad22f9c99bfc854d704ca8b3d9dcb03ac99fac00f9e2e87b72b27b2f46915ad8",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/A@1",
+          "query": "A005",
+          "byte_range": [
+            1235,
+            1536
+          ],
+          "sha256": "927b1159fd62b4815655ed1aaccc0f8ab7c754d80e6778c199a23afec8998612",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/B@1",
+          "query": "B001",
+          "byte_range": [
+            0,
+            312
+          ],
+          "sha256": "c8a68ac93de0a1803bdae3a652dafab300fa645da6c511ee2c88473a56ed8f53",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/C@1",
+          "query": "C009",
+          "byte_range": [
+            2458,
+            2762
+          ],
+          "sha256": "89de855a663cc3d52272b0dfa0dd6d7de4995a0189cc80387f0ea19bf08664c8",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        }
+      ]
+    },
+    {
+      "id": "02c49845c45098f4",
+      "variant": 1,
+      "arrival": 9,
+      "original_bytes": 8628,
+      "alternative_bytes": 9461,
+      "overflow": 0,
+      "limit": 24000,
+      "checks": [
+        {
+          "key": "book/E@1",
+          "query": "E007",
+          "byte_range": [
+            1839,
+            2150
+          ],
+          "sha256": "60ee8cc019d7e2ba80d325a2766eb13b57d4b2503c043af8d9edb349c21cdb5d",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/G@1",
+          "query": "G010",
+          "byte_range": [
+            2769,
+            3081
+          ],
+          "sha256": "77509e4befe79ee017bf75a08bc8075fff3173da9741490d4e37b0bc94a7b8e1",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/F@1",
+          "query": "F003",
+          "byte_range": [
+            629,
+            931
+          ],
+          "sha256": "d627915542df0610fa80aa730c7bd4adf85460295412e3d58c03abe4bd810207",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/B@1",
+          "query": "B001",
+          "byte_range": [
+            0,
+            312
+          ],
+          "sha256": "c8a68ac93de0a1803bdae3a652dafab300fa645da6c511ee2c88473a56ed8f53",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/D@1",
+          "query": "D005",
+          "byte_range": [
+            1235,
+            1548
+          ],
+          "sha256": "80e4aaa683c225c23de9499beceebc2d3d527a50d657ea93426f41a4d60fdbf4",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        }
+      ]
+    },
+    {
+      "id": "e13748c2bd014b2a",
+      "variant": 2,
+      "arrival": 7,
+      "original_bytes": 22554,
+      "alternative_bytes": 22708,
+      "overflow": 0,
+      "limit": 24000,
+      "checks": [
+        {
+          "key": "book/A@1",
+          "query": "A004",
+          "byte_range": [
+            914,
+            1227
+          ],
+          "sha256": "32ce7029e8dba398ce30f4c9b3cf6c7793c404f3e6963594911cd94efbe32fca",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        }
+      ]
+    },
+    {
+      "id": "0f30da0db254b2b3",
+      "variant": 3,
+      "arrival": 2,
+      "original_bytes": 6420,
+      "alternative_bytes": 7189,
+      "overflow": 0,
+      "limit": 24000,
+      "checks": [
+        {
+          "key": "book/C@1",
+          "query": "C010",
+          "byte_range": [
+            2764,
+            3067
+          ],
+          "sha256": "9ce8b31004df2014f40d08caaeab674eaaf68cc5fbdb7e55b307c2eb4c2724b9",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/F@1",
+          "query": "F007",
+          "byte_range": [
+            1852,
+            2155
+          ],
+          "sha256": "66ed82d70a16982ca66def8158ccf4ce31392b992dcbfbe48d124506dc4e4ccb",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/G@1",
+          "query": "G007",
+          "byte_range": [
+            1833,
+            2137
+          ],
+          "sha256": "21ec5d0d802511f619d7fbff0c14b95b91004210a264b090493d60509df3d217",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/F@1",
+          "query": "F011",
+          "byte_range": [
+            3081,
+            3382
+          ],
+          "sha256": "542aa49ffae926598a62fafefdc8b594e0ca989aa6d54302edcf31a531107f05",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/H@1",
+          "query": "H010",
+          "byte_range": [
+            2738,
+            3038
+          ],
+          "sha256": "f184ac0787f8850dc6bb3cf6371f644eea8e49d253fcc5690d8dc1fd867f749d",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        }
+      ]
+    },
+    {
+      "id": "0f30da0db254b2b3",
+      "variant": 3,
+      "arrival": 7,
+      "original_bytes": 12211,
+      "alternative_bytes": 12836,
+      "overflow": 0,
+      "limit": 24000,
+      "checks": [
+        {
+          "key": "book/G@1",
+          "query": "G004",
+          "byte_range": [
+            908,
+            1211
+          ],
+          "sha256": "811844dbfa96449bbf88263cf5f4347c73bf9a91d13094e5bc826af1e292b1e3",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/H@1",
+          "query": "H012",
+          "byte_range": [
+            3342,
+            3646
+          ],
+          "sha256": "82042ebb5bf3b7dd7ece40587d8c743fff30cdd8bf949f271b59167156d2c171",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/B@1",
+          "query": "B007",
+          "byte_range": [
+            1832,
+            2146
+          ],
+          "sha256": "150d54fe709f9860207472420f79c1b52e61ebb40cd44ba94b5d15efcc9c491e",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        },
+        {
+          "key": "book/C@1",
+          "query": "C010",
+          "byte_range": [
+            2764,
+            3067
+          ],
+          "sha256": "9ce8b31004df2014f40d08caaeab674eaaf68cc5fbdb7e55b307c2eb4c2724b9",
+          "original_includes_block": false,
+          "alternative_delivered": true
+        }
+      ]
+    }
+  ]
+}

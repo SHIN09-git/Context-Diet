@@ -12,10 +12,10 @@ import json
 from .base import Job, check, encode, fingerprint, shape, array, size, digest
 from .code import Code, case
 from .compatibility import compatible_probes
-from .dispatch import Directory
 from .engine import Runtime
 from .ledger import Ledger
-from .memory import ACTION, READS, Shelf
+from .memory import ACTION, READS
+from .passages import DirectoryReader, Reader
 from .novel import Novel
 from .provider import MODEL
 from .study import assert_call
@@ -78,6 +78,9 @@ def task_schema(job: Job, arm="D"):
     actions["maxItems"]=32
     action=actions["items"]["properties"]
     action["key"]["maxLength"]=70
+    action["text"]["description"]=(
+        "read 可在 key 末尾加 #p，text 填唯一定位原文（至多120字节），"
+        "只调回所在整段一轮。空行分段。例：notes@1#p。")
     if arm not in ("D","E"):
         action["op"]["enum"]=list(READS)
     top["memo"]["description"]="UTF-8 ≤ 600 bytes"
@@ -156,7 +159,7 @@ class Host(Runtime):
         check(type(lexical_bytes) is int and lexical_bytes>0,"invalid retrieval allowance")
         self.subject=dict(task=job.name,arm=arm,variant=job.variant)
         self.job=job
-        self.shelf=Directory() if arm=="E" else Shelf(arm)
+        self.shelf=DirectoryReader() if arm=="E" else Reader(arm)
         self.limits=dict(turns=turns,bytes=byte_limit,retrieval=lexical_bytes,total_bytes=turns*byte_limit)
         self.schema=task_schema(job,arm)
         check(size(encode(self.schema))<=MODEL["max_schema_bytes"],"contract exceeds limit")

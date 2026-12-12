@@ -45,6 +45,7 @@ python -m acm check --protocol limit
 python -m unittest discover -s tests -v
 python -m acm replay
 python -m acm replay --protocol v2
+python -m acm replay --protocol limit
 ```
 
 `check` 会核对预登记源文件及工作台 Git 树，`audit` 则可以直接读取发布包中的哈希和数据。`replay` 执行档案里的候选代码，需信任仓库的适配器和锁定依赖。只在隔离环境中处理第三方改过的档案。这里不依赖本机原始会话目录。
@@ -92,9 +93,13 @@ python -m acm.feedback
 python -m acm.tables --protocol v2
 python -m acm.decompose --protocol v2
 python -m acm.explorer --protocol v2
+python -m acm.explorer --protocol limit
+python -m acm.capacity
 ```
 
 `compatibility` 使用[单独冻结的诊断集](d3-diagnostic.lock.json)，不给任何正式样本重新计分。`feedback` 核对工程题最后一批需求发布后的各版代码，并用新的原版对照入口复查所有有分歧的样例。`explorer` 和 `replay` 都需要先核对快照。校准记录保留了较早的模型窗口、操作说明和实际请求，独立于主实验。
+
+`python -m acm.capacity` 只依赖 Python 和本轮已归档的容量样本。它核对每一次指定分册的搜索在改为[整段调阅](HOST.md#取回一段原文)后，原文是否能在同一上限内投递。该诊断只比较下一次请求的字节数，未生成新的模型回答或成绩。参见[容量分析](../../reports/acm/limit/readout.md)。
 
 ## 在独立目录重新抽样
 
