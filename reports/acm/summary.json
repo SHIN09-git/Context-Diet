@@ -1,0 +1,2018 @@
+{
+  "registered": {
+    "regular": 652,
+    "technical": 0,
+    "unmeasured": 0,
+    "measured": {
+      "input_tokens": 8524739,
+      "output_tokens": 292438,
+      "cached_input_tokens": 1194368,
+      "reasoning_output_tokens": 19445,
+      "tokens": 8817177,
+      "seconds": 14879.48,
+      "count": 652,
+      "peak_input": 26805,
+      "peak_turn": 27184,
+      "money": null
+    }
+  },
+  "calibration": {
+    "input_tokens": 25768,
+    "output_tokens": 355,
+    "cached_input_tokens": 0,
+    "reasoning_output_tokens": 0,
+    "tokens": 26123,
+    "seconds": 58.08,
+    "count": 4,
+    "peak_input": 9089,
+    "peak_turn": 9243,
+    "money": null
+  },
+  "all_measured": {
+    "input_tokens": 8550507,
+    "output_tokens": 292793,
+    "cached_input_tokens": 1194368,
+    "reasoning_output_tokens": 19445,
+    "tokens": 8843300,
+    "seconds": 14937.56,
+    "count": 656,
+    "peak_input": 26805,
+    "peak_turn": 27184,
+    "money": null
+  },
+  "studies": {
+    "v1": {
+      "status": "ended",
+      "results": {
+        "cards": 48,
+        "completed": 48,
+        "qualified": 48,
+        "critical": 0,
+        "late_errors": 1,
+        "worker": 5296477,
+        "judge": 458922,
+        "total": 5755399,
+        "worker_per_qualified": 110343.27083333333,
+        "total_per_qualified": 119904.14583333333,
+        "actor_calls": 404,
+        "actor_seconds": 10438.964,
+        "operations": {
+          "already_visible": 159,
+          "restored": 48,
+          "removed": 208,
+          "hit": 136,
+          "rejected": 76,
+          "first_load": 14
+        },
+        "exact_recoveries": 48,
+        "recovery_requests": 48,
+        "repeat_searches": 34,
+        "overflows": 0,
+        "fields": {
+          "submitted": 640,
+          "correct": 640,
+          "returned": 91,
+          "correct_after_return": 91,
+          "on_submission": 77,
+          "correct_on_submission": 77
+        }
+      },
+      "displayed_packets": 452,
+      "handoffs": [
+        {
+          "id": "27f8e2c18f72169e",
+          "arm": "B",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "188ca5ab12d038a6",
+          "arm": "D",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "a317bf0a1932068f",
+          "arm": "C",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "7f6cebc883e74304",
+          "arm": "A",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "2c16b596733e2242",
+          "arm": "D",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "082edeb38dc27170",
+          "arm": "A",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "b69eb1d01f2f8a69",
+          "arm": "B",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "2c9cc3a45b39129f",
+          "arm": "C",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "95f9455e0681d824",
+          "arm": "D",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "9a9f7f6ed67c4261",
+          "arm": "A",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "b3732ac9dd393279",
+          "arm": "C",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 9,
+          "only_in_previous_memo": 0,
+          "events": [
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "B007",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "B007",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "B022",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "B022",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "B012",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "B012",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "E021",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "F007",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "F007",
+              "field": "stub",
+              "only_in_memo": false
+            }
+          ]
+        },
+        {
+          "id": "7e0c115c9304c8e5",
+          "arm": "B",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "deffb094992d914b",
+          "arm": "A",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "b66bee26a50e863a",
+          "arm": "B",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "b3cf2906fb86e286",
+          "arm": "D",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "5283aca1be678a92",
+          "arm": "C",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        }
+      ],
+      "measured_extras": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "tokens": 0,
+        "seconds": 0,
+        "count": 0,
+        "peak_input": null,
+        "peak_turn": null,
+        "money": null
+      },
+      "elapsed_seconds": 4213.0,
+      "missing": {},
+      "unmeasured": 0
+    },
+    "v2": {
+      "status": "ended",
+      "results": {
+        "cards": 20,
+        "completed": 20,
+        "qualified": 20,
+        "critical": 0,
+        "late_errors": 0,
+        "worker": 2527688,
+        "judge": 204358,
+        "total": 2732046,
+        "worker_per_qualified": 126384.4,
+        "total_per_qualified": 136602.3,
+        "actor_calls": 148,
+        "actor_seconds": 2639.167,
+        "operations": {
+          "rejected": 74,
+          "removed": 124,
+          "hit": 30,
+          "restored": 73,
+          "already_visible": 5,
+          "first_load": 32
+        },
+        "exact_recoveries": 73,
+        "recovery_requests": 73,
+        "repeat_searches": 1,
+        "overflows": 0,
+        "fields": {
+          "submitted": 800,
+          "correct": 800,
+          "returned": 136,
+          "correct_after_return": 136,
+          "on_submission": 117,
+          "correct_on_submission": 117
+        }
+      },
+      "displayed_packets": 168,
+      "handoffs": [
+        {
+          "id": "d6570fc0e7b16aa5",
+          "arm": "C",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "1ea3f776e66a7baf",
+          "arm": "A",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "fbdec59def9beaeb",
+          "arm": "B",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "9a272c6c6cb909a7",
+          "arm": "D",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "839402f08cd776a0",
+          "arm": "E",
+          "variant": 1,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "96745621d9230a22",
+          "arm": "A",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "39924979440c5f39",
+          "arm": "C",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "cf694e1ab27c1be1",
+          "arm": "D",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "50cc2d2932631bb3",
+          "arm": "E",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 10,
+          "only_in_previous_memo": 6,
+          "events": [
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C006",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C006",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "E009",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "E009",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A004",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A004",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A010",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A010",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "A004",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "A004",
+              "field": "stub",
+              "only_in_memo": false
+            }
+          ]
+        },
+        {
+          "id": "829943755b254e43",
+          "arm": "B",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "dbef5b80872155ae",
+          "arm": "C",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "67b410dbbff8431c",
+          "arm": "A",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "a9a38d861b15369b",
+          "arm": "E",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 8,
+          "only_in_previous_memo": 5,
+          "events": [
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "H001",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "H001",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "F001",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "F001",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "G007",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "G007",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "F001",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 6,
+              "wave": 3,
+              "item": "F001",
+              "field": "stub",
+              "only_in_memo": false
+            }
+          ]
+        },
+        {
+          "id": "58f74d5ae1332f48",
+          "arm": "D",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "3f36797bbc54c533",
+          "arm": "B",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "5198fb4f0dceba58",
+          "arm": "A",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "a3515b4ebbde77d5",
+          "arm": "B",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "959137cd446af10d",
+          "arm": "C",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "3183b94aa048cd4d",
+          "arm": "D",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 0,
+          "only_in_previous_memo": 0,
+          "events": []
+        },
+        {
+          "id": "561193bc313ae912",
+          "arm": "E",
+          "variant": 4,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 10,
+          "only_in_previous_memo": 6,
+          "events": [
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "F009",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "F009",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "H004",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "H004",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "D008",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "D008",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "H002",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "H002",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "C011",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 4,
+              "item": "C011",
+              "field": "stub",
+              "only_in_memo": true
+            }
+          ]
+        }
+      ],
+      "measured_extras": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "tokens": 0,
+        "seconds": 0,
+        "count": 0,
+        "peak_input": null,
+        "peak_turn": null,
+        "money": null
+      },
+      "elapsed_seconds": 1253.0,
+      "missing": {},
+      "unmeasured": 0
+    },
+    "limit": {
+      "status": "ended",
+      "results": {
+        "cards": 3,
+        "completed": 2,
+        "qualified": 2,
+        "critical": 0,
+        "late_errors": 25,
+        "worker": 299405,
+        "judge": 30327,
+        "total": 329732,
+        "worker_per_qualified": 149702.5,
+        "total_per_qualified": 164866.0,
+        "actor_calls": 29,
+        "actor_seconds": 545.6,
+        "operations": {
+          "hit": 25,
+          "first_load": 24,
+          "removed": 18,
+          "restored": 24,
+          "capacity_interruption": 40,
+          "rejected": 1,
+          "already_visible": 8
+        },
+        "exact_recoveries": 24,
+        "recovery_requests": 44,
+        "repeat_searches": 2,
+        "overflows": 5,
+        "fields": {
+          "submitted": 110,
+          "correct": 110,
+          "returned": 29,
+          "correct_after_return": 29,
+          "on_submission": 16,
+          "correct_on_submission": 16
+        }
+      },
+      "displayed_packets": 32,
+      "handoffs": [
+        {
+          "id": "02c49845c45098f4",
+          "arm": "E",
+          "variant": 1,
+          "correct": 30,
+          "correct_without_literal": 0,
+          "in_previous_memo": 4,
+          "only_in_previous_memo": 2,
+          "events": [
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C011",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C011",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A005",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A005",
+              "field": "stub",
+              "only_in_memo": false
+            }
+          ]
+        },
+        {
+          "id": "0f30da0db254b2b3",
+          "arm": "E",
+          "variant": 3,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 12,
+          "only_in_previous_memo": 7,
+          "events": [
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "H001",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "H001",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "F001",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "F001",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "G007",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "G007",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 3,
+              "item": "F001",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 3,
+              "item": "F001",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 10,
+              "wave": 4,
+              "item": "B007",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 10,
+              "wave": 4,
+              "item": "B004",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 10,
+              "wave": 4,
+              "item": "B004",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 10,
+              "wave": 4,
+              "item": "H001",
+              "field": "seal",
+              "only_in_memo": true
+            }
+          ]
+        },
+        {
+          "id": "e13748c2bd014b2a",
+          "arm": "E",
+          "variant": 2,
+          "correct": 40,
+          "correct_without_literal": 0,
+          "in_previous_memo": 26,
+          "only_in_previous_memo": 17,
+          "events": [
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C006",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "C006",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "E009",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "E009",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A004",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A004",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A010",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 4,
+              "wave": 2,
+              "item": "A010",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "B012",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "B012",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "F003",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "F003",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "B005",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "B005",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "C010",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 8,
+              "wave": 3,
+              "item": "C010",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "B005",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "B005",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "H011",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "H011",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "C006",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "C006",
+              "field": "stub",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "E007",
+              "field": "seal",
+              "only_in_memo": true
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "E007",
+              "field": "stub",
+              "only_in_memo": true
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "B002",
+              "field": "seal",
+              "only_in_memo": false
+            },
+            {
+              "turn": 9,
+              "wave": 4,
+              "item": "B002",
+              "field": "stub",
+              "only_in_memo": false
+            }
+          ]
+        }
+      ],
+      "measured_extras": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "tokens": 0,
+        "seconds": 0,
+        "count": 0,
+        "peak_input": null,
+        "peak_turn": null,
+        "money": null
+      },
+      "elapsed_seconds": 220.0,
+      "missing": {},
+      "unmeasured": 0
+    }
+  },
+  "comparisons": {
+    "v1": {
+      "primary": {
+        "selected": {
+          "code": "C",
+          "novel": "B",
+          "ledger": "C"
+        },
+        "control": {
+          "cards": 9,
+          "completed": 9,
+          "qualified": 9,
+          "critical": 0,
+          "late_errors": 0,
+          "worker": 833364,
+          "judge": 85312,
+          "total": 918676,
+          "worker_per_qualified": 92596.0,
+          "total_per_qualified": 102075.11111111111,
+          "actor_calls": 76,
+          "actor_seconds": 1968.076,
+          "operations": {
+            "rejected": 18,
+            "hit": 56,
+            "first_load": 9,
+            "already_visible": 34,
+            "restored": 12
+          },
+          "exact_recoveries": 12,
+          "recovery_requests": 12,
+          "repeat_searches": 16,
+          "overflows": 0,
+          "fields": {
+            "submitted": 120,
+            "correct": 120,
+            "returned": 9,
+            "correct_after_return": 9,
+            "on_submission": 8,
+            "correct_on_submission": 8
+          }
+        },
+        "arms": {
+          "A": {
+            "cards": 9,
+            "completed": 9,
+            "qualified": 9,
+            "critical": 0,
+            "late_errors": 1,
+            "worker": 1430719,
+            "judge": 85731,
+            "total": 1516450,
+            "worker_per_qualified": 158968.77777777778,
+            "total_per_qualified": 168494.44444444444,
+            "actor_calls": 74,
+            "actor_seconds": 1943.87,
+            "operations": {
+              "rejected": 30
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.7167996217739188,
+            "total_ratio": 1.6506907767265064
+          },
+          "B": {
+            "cards": 9,
+            "completed": 9,
+            "qualified": 9,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 843449,
+            "judge": 85718,
+            "total": 929167,
+            "worker_per_qualified": 93716.55555555556,
+            "total_per_qualified": 103240.77777777778,
+            "actor_calls": 77,
+            "actor_seconds": 1960.137,
+            "operations": {
+              "first_load": 2
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.0121015546627885,
+            "total_ratio": 1.0114196953006283
+          },
+          "C": {
+            "cards": 9,
+            "completed": 9,
+            "qualified": 9,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 856929,
+            "judge": 85646,
+            "total": 942575,
+            "worker_per_qualified": 95214.33333333333,
+            "total_per_qualified": 104730.55555555556,
+            "actor_calls": 75,
+            "actor_seconds": 1873.407,
+            "operations": {
+              "already_visible": 123,
+              "restored": 17,
+              "rejected": 22,
+              "hit": 56,
+              "first_load": 9
+            },
+            "exact_recoveries": 17,
+            "recovery_requests": 17,
+            "repeat_searches": 16,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 9,
+              "correct_after_return": 9,
+              "on_submission": 8,
+              "correct_on_submission": 8
+            },
+            "worker_ratio": 1.0282769594078938,
+            "total_ratio": 1.0260146123334015
+          },
+          "D": {
+            "cards": 9,
+            "completed": 9,
+            "qualified": 9,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 847129,
+            "judge": 87044,
+            "total": 934173,
+            "worker_per_qualified": 94125.44444444444,
+            "total_per_qualified": 103797.0,
+            "actor_calls": 77,
+            "actor_seconds": 1996.597,
+            "operations": {
+              "removed": 152,
+              "hit": 45,
+              "restored": 5
+            },
+            "exact_recoveries": 5,
+            "recovery_requests": 5,
+            "repeat_searches": 9,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 45,
+              "correct_after_return": 45,
+              "on_submission": 39,
+              "correct_on_submission": 39
+            },
+            "worker_ratio": 1.0165173921599686,
+            "total_ratio": 1.0168688416808538
+          }
+        }
+      },
+      "combined": {
+        "selected": {
+          "code": "C",
+          "novel": "B",
+          "ledger": "C"
+        },
+        "control": {
+          "cards": 12,
+          "completed": 12,
+          "qualified": 12,
+          "critical": 0,
+          "late_errors": 0,
+          "worker": 1108795,
+          "judge": 113855,
+          "total": 1222650,
+          "worker_per_qualified": 92399.58333333333,
+          "total_per_qualified": 101887.5,
+          "actor_calls": 101,
+          "actor_seconds": 2626.012,
+          "operations": {
+            "rejected": 18,
+            "hit": 76,
+            "first_load": 12,
+            "already_visible": 43,
+            "restored": 16
+          },
+          "exact_recoveries": 16,
+          "recovery_requests": 16,
+          "repeat_searches": 22,
+          "overflows": 0,
+          "fields": {
+            "submitted": 160,
+            "correct": 160,
+            "returned": 16,
+            "correct_after_return": 16,
+            "on_submission": 12,
+            "correct_on_submission": 12
+          }
+        },
+        "arms": {
+          "A": {
+            "cards": 12,
+            "completed": 12,
+            "qualified": 12,
+            "critical": 0,
+            "late_errors": 1,
+            "worker": 1898055,
+            "judge": 114442,
+            "total": 2012497,
+            "worker_per_qualified": 158171.25,
+            "total_per_qualified": 167708.08333333334,
+            "actor_calls": 98,
+            "actor_seconds": 2584.214,
+            "operations": {
+              "rejected": 39,
+              "already_visible": 27
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.7118177841711046,
+            "total_ratio": 1.6460123502228765
+          },
+          "B": {
+            "cards": 12,
+            "completed": 12,
+            "qualified": 12,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 1127684,
+            "judge": 114291,
+            "total": 1241975,
+            "worker_per_qualified": 93973.66666666667,
+            "total_per_qualified": 103497.91666666667,
+            "actor_calls": 103,
+            "actor_seconds": 2618.464,
+            "operations": {
+              "first_load": 2,
+              "rejected": 12
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.0170356107305678,
+            "total_ratio": 1.0158058315953054
+          },
+          "C": {
+            "cards": 12,
+            "completed": 12,
+            "qualified": 12,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 1140915,
+            "judge": 114160,
+            "total": 1255075,
+            "worker_per_qualified": 95076.25,
+            "total_per_qualified": 104589.58333333333,
+            "actor_calls": 100,
+            "actor_seconds": 2528.907,
+            "operations": {
+              "already_visible": 132,
+              "restored": 25,
+              "rejected": 25,
+              "hit": 76,
+              "first_load": 12
+            },
+            "exact_recoveries": 25,
+            "recovery_requests": 25,
+            "repeat_searches": 22,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 16,
+              "correct_after_return": 16,
+              "on_submission": 12,
+              "correct_on_submission": 12
+            },
+            "worker_ratio": 1.0289683845976938,
+            "total_ratio": 1.0265202633623687
+          },
+          "D": {
+            "cards": 12,
+            "completed": 12,
+            "qualified": 12,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 1129823,
+            "judge": 116029,
+            "total": 1245852,
+            "worker_per_qualified": 94151.91666666667,
+            "total_per_qualified": 103821.0,
+            "actor_calls": 103,
+            "actor_seconds": 2707.379,
+            "operations": {
+              "removed": 208,
+              "hit": 60,
+              "restored": 23
+            },
+            "exact_recoveries": 23,
+            "recovery_requests": 23,
+            "repeat_searches": 12,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 75,
+              "correct_after_return": 75,
+              "on_submission": 65,
+              "correct_on_submission": 65
+            },
+            "worker_ratio": 1.0189647319838202,
+            "total_ratio": 1.0189768126610232
+          }
+        }
+      }
+    },
+    "v2": {
+      "primary": {
+        "selected": {
+          "ledger": "C"
+        },
+        "control": {
+          "cards": 3,
+          "completed": 3,
+          "qualified": 3,
+          "critical": 0,
+          "late_errors": 0,
+          "worker": 330363,
+          "judge": 30608,
+          "total": 360971,
+          "worker_per_qualified": 110121.0,
+          "total_per_qualified": 120323.66666666667,
+          "actor_calls": 21,
+          "actor_seconds": 373.875,
+          "operations": {
+            "rejected": 13,
+            "restored": 2,
+            "first_load": 1
+          },
+          "exact_recoveries": 2,
+          "recovery_requests": 2,
+          "repeat_searches": 0,
+          "overflows": 0,
+          "fields": {
+            "submitted": 120,
+            "correct": 120,
+            "returned": 1,
+            "correct_after_return": 1,
+            "on_submission": 1,
+            "correct_on_submission": 1
+          }
+        },
+        "arms": {
+          "A": {
+            "cards": 3,
+            "completed": 3,
+            "qualified": 3,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 528147,
+            "judge": 30643,
+            "total": 558790,
+            "worker_per_qualified": 176049.0,
+            "total_per_qualified": 186263.33333333334,
+            "actor_calls": 21,
+            "actor_seconds": 380.36,
+            "operations": {
+              "rejected": 24
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.5986868989566023,
+            "total_ratio": 1.5480190929465247
+          },
+          "B": {
+            "cards": 3,
+            "completed": 3,
+            "qualified": 3,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 454846,
+            "judge": 30673,
+            "total": 485519,
+            "worker_per_qualified": 151615.33333333334,
+            "total_per_qualified": 161839.66666666666,
+            "actor_calls": 21,
+            "actor_seconds": 364.404,
+            "operations": {
+              "rejected": 16
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.3768067247240157,
+            "total_ratio": 1.34503602782495
+          },
+          "C": {
+            "cards": 3,
+            "completed": 3,
+            "qualified": 3,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 330363,
+            "judge": 30608,
+            "total": 360971,
+            "worker_per_qualified": 110121.0,
+            "total_per_qualified": 120323.66666666667,
+            "actor_calls": 21,
+            "actor_seconds": 373.875,
+            "operations": {
+              "rejected": 13,
+              "restored": 2,
+              "first_load": 1
+            },
+            "exact_recoveries": 2,
+            "recovery_requests": 2,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 1,
+              "correct_after_return": 1,
+              "on_submission": 1,
+              "correct_on_submission": 1
+            },
+            "worker_ratio": 1.0,
+            "total_ratio": 1.0
+          },
+          "D": {
+            "cards": 3,
+            "completed": 3,
+            "qualified": 3,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 320055,
+            "judge": 30631,
+            "total": 350686,
+            "worker_per_qualified": 106685.0,
+            "total_per_qualified": 116895.33333333333,
+            "actor_calls": 24,
+            "actor_seconds": 438.515,
+            "operations": {
+              "removed": 60,
+              "hit": 5,
+              "restored": 37,
+              "already_visible": 2
+            },
+            "exact_recoveries": 37,
+            "recovery_requests": 37,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 68,
+              "correct_after_return": 68,
+              "on_submission": 60,
+              "correct_on_submission": 60
+            },
+            "worker_ratio": 0.9687979586091663,
+            "total_ratio": 0.9715074064121495
+          },
+          "E": {
+            "cards": 3,
+            "completed": 3,
+            "qualified": 3,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 277446,
+            "judge": 30617,
+            "total": 308063,
+            "worker_per_qualified": 92482.0,
+            "total_per_qualified": 102687.66666666667,
+            "actor_calls": 24,
+            "actor_seconds": 435.751,
+            "operations": {
+              "hit": 15,
+              "first_load": 24,
+              "removed": 38,
+              "restored": 20,
+              "already_visible": 2
+            },
+            "exact_recoveries": 20,
+            "recovery_requests": 20,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 120,
+              "correct": 120,
+              "returned": 34,
+              "correct_after_return": 34,
+              "on_submission": 33,
+              "correct_on_submission": 33
+            },
+            "worker_ratio": 0.839821650729652,
+            "total_ratio": 0.8534286687850271
+          }
+        }
+      },
+      "combined": {
+        "selected": {
+          "ledger": "C"
+        },
+        "control": {
+          "cards": 4,
+          "completed": 4,
+          "qualified": 4,
+          "critical": 0,
+          "late_errors": 0,
+          "worker": 429911,
+          "judge": 40840,
+          "total": 470751,
+          "worker_per_qualified": 107477.75,
+          "total_per_qualified": 117687.75,
+          "actor_calls": 28,
+          "actor_seconds": 490.17,
+          "operations": {
+            "rejected": 13,
+            "restored": 2,
+            "first_load": 1
+          },
+          "exact_recoveries": 2,
+          "recovery_requests": 2,
+          "repeat_searches": 0,
+          "overflows": 0,
+          "fields": {
+            "submitted": 160,
+            "correct": 160,
+            "returned": 1,
+            "correct_after_return": 1,
+            "on_submission": 1,
+            "correct_on_submission": 1
+          }
+        },
+        "arms": {
+          "A": {
+            "cards": 4,
+            "completed": 4,
+            "qualified": 4,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 704609,
+            "judge": 40875,
+            "total": 745484,
+            "worker_per_qualified": 176152.25,
+            "total_per_qualified": 186371.0,
+            "actor_calls": 28,
+            "actor_seconds": 504.281,
+            "operations": {
+              "rejected": 37
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.6389648089953501,
+            "total_ratio": 1.5836057703541788
+          },
+          "B": {
+            "cards": 4,
+            "completed": 4,
+            "qualified": 4,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 606476,
+            "judge": 40941,
+            "total": 647417,
+            "worker_per_qualified": 151619.0,
+            "total_per_qualified": 161854.25,
+            "actor_calls": 28,
+            "actor_seconds": 487.028,
+            "operations": {
+              "rejected": 24
+            },
+            "exact_recoveries": 0,
+            "recovery_requests": 0,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 0,
+              "correct_after_return": 0,
+              "on_submission": 0,
+              "correct_on_submission": 0
+            },
+            "worker_ratio": 1.4107012846845044,
+            "total_ratio": 1.3752854481456227
+          },
+          "C": {
+            "cards": 4,
+            "completed": 4,
+            "qualified": 4,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 429911,
+            "judge": 40840,
+            "total": 470751,
+            "worker_per_qualified": 107477.75,
+            "total_per_qualified": 117687.75,
+            "actor_calls": 28,
+            "actor_seconds": 490.17,
+            "operations": {
+              "rejected": 13,
+              "restored": 2,
+              "first_load": 1
+            },
+            "exact_recoveries": 2,
+            "recovery_requests": 2,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 1,
+              "correct_after_return": 1,
+              "on_submission": 1,
+              "correct_on_submission": 1
+            },
+            "worker_ratio": 1.0,
+            "total_ratio": 1.0
+          },
+          "D": {
+            "cards": 4,
+            "completed": 4,
+            "qualified": 4,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 423455,
+            "judge": 40861,
+            "total": 464316,
+            "worker_per_qualified": 105863.75,
+            "total_per_qualified": 116079.0,
+            "actor_calls": 32,
+            "actor_seconds": 578.124,
+            "operations": {
+              "removed": 80,
+              "hit": 5,
+              "restored": 48,
+              "already_visible": 2
+            },
+            "exact_recoveries": 48,
+            "recovery_requests": 48,
+            "repeat_searches": 0,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 90,
+              "correct_after_return": 90,
+              "on_submission": 80,
+              "correct_on_submission": 80
+            },
+            "worker_ratio": 0.984982938329096,
+            "total_ratio": 0.9863303529891598
+          },
+          "E": {
+            "cards": 4,
+            "completed": 4,
+            "qualified": 4,
+            "critical": 0,
+            "late_errors": 0,
+            "worker": 363237,
+            "judge": 40841,
+            "total": 404078,
+            "worker_per_qualified": 90809.25,
+            "total_per_qualified": 101019.5,
+            "actor_calls": 32,
+            "actor_seconds": 579.564,
+            "operations": {
+              "hit": 25,
+              "first_load": 31,
+              "removed": 44,
+              "restored": 23,
+              "already_visible": 3
+            },
+            "exact_recoveries": 23,
+            "recovery_requests": 23,
+            "repeat_searches": 1,
+            "overflows": 0,
+            "fields": {
+              "submitted": 160,
+              "correct": 160,
+              "returned": 45,
+              "correct_after_return": 45,
+              "on_submission": 36,
+              "correct_on_submission": 36
+            },
+            "worker_ratio": 0.8449120864551035,
+            "total_ratio": 0.85836886166997
+          }
+        }
+      }
+    }
+  },
+  "eligibility": {
+    "eligible": true,
+    "reasons": [],
+    "measured_quota": [
+      {
+        "minutes": 10080,
+        "used_percent": 68
+      }
+    ],
+    "prior_regular": 620,
+    "prior_technical": 0,
+    "v2_directory_pauses": 0,
+    "utc": "2026-12-12T01:34:50+00:00",
+    "seal": "d9933a1dae4a4ecc7e63b556fab6231d05eaf0d71e8abc4561b13c21e7baa95e"
+  },
+  "capacity": [
+    {
+      "variant": 1,
+      "standard": {
+        "id": "839402f08cd776a0",
+        "peak_bytes": 29377,
+        "pauses": 0,
+        "completed": true,
+        "qualified": true,
+        "critical": 0,
+        "late_errors": 0,
+        "quality": 100.0,
+        "worker": 96638,
+        "total": 106819
+      },
+      "tight": {
+        "id": "02c49845c45098f4",
+        "peak_bytes": 22224,
+        "pauses": 2,
+        "completed": false,
+        "qualified": false,
+        "critical": 0,
+        "late_errors": 25,
+        "quality": 74.0,
+        "worker": 98681,
+        "total": 108587
+      },
+      "delta_quality": -26.0
+    },
+    {
+      "variant": 2,
+      "standard": {
+        "id": "50cc2d2932631bb3",
+        "peak_bytes": 25610,
+        "pauses": 0,
+        "completed": true,
+        "qualified": true,
+        "critical": 0,
+        "late_errors": 0,
+        "quality": 100.0,
+        "worker": 88799,
+        "total": 99015
+      },
+      "tight": {
+        "id": "e13748c2bd014b2a",
+        "peak_bytes": 22554,
+        "pauses": 1,
+        "completed": true,
+        "qualified": true,
+        "critical": 0,
+        "late_errors": 0,
+        "quality": 99.0,
+        "worker": 97777,
+        "total": 107976
+      },
+      "delta_quality": -1.0
+    },
+    {
+      "variant": 3,
+      "standard": {
+        "id": "a9a38d861b15369b",
+        "peak_bytes": 25541,
+        "pauses": 0,
+        "completed": true,
+        "qualified": true,
+        "critical": 0,
+        "late_errors": 0,
+        "quality": 100.0,
+        "worker": 92009,
+        "total": 102229
+      },
+      "tight": {
+        "id": "0f30da0db254b2b3",
+        "peak_bytes": 22393,
+        "pauses": 2,
+        "completed": true,
+        "qualified": true,
+        "critical": 0,
+        "late_errors": 0,
+        "quality": 100.0,
+        "worker": 102947,
+        "total": 113169
+      },
+      "delta_quality": 0.0
+    }
+  ]
+}

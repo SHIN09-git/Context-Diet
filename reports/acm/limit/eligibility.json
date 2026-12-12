@@ -1,0 +1,15 @@
+{
+  "eligible": true,
+  "reasons": [],
+  "measured_quota": [
+    {
+      "minutes": 10080,
+      "used_percent": 68
+    }
+  ],
+  "prior_regular": 620,
+  "prior_technical": 0,
+  "v2_directory_pauses": 0,
+  "utc": "2026-12-12T01:34:50+00:00",
+  "seal": "d9933a1dae4a4ecc7e63b556fab6231d05eaf0d71e8abc4561b13c21e7baa95e"
+}

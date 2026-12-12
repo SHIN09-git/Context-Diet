@@ -1,0 +1,2934 @@
+[
+  {
+    "task": "ledger",
+    "arm": "E",
+    "variant": 1,
+    "phase": "primary",
+    "id": "02c49845c45098f4",
+    "quality": 74.0,
+    "raw": 74.0,
+    "automatic": 60.0,
+    "blind": 14.0,
+    "late_errors": 25,
+    "completed": false,
+    "qualified": false,
+    "critical": 0,
+    "worker": {
+      "input_tokens": 95586,
+      "output_tokens": 3095,
+      "cached_input_tokens": 32256,
+      "reasoning_output_tokens": 297,
+      "tokens": 98681,
+      "seconds": 178.972,
+      "count": 10,
+      "peak_input": 14355,
+      "peak_turn": 14857,
+      "money": null
+    },
+    "judge": {
+      "input_tokens": 9747,
+      "output_tokens": 159,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 10,
+      "tokens": 9906,
+      "seconds": 15.078,
+      "count": 1,
+      "peak_input": 9747,
+      "peak_turn": 9906,
+      "money": null
+    },
+    "whole_tokens": 108587,
+    "timing": {
+      "ended": "2026-12-12T01:38:19+00:00",
+      "seconds": 209.109
+    },
+    "activity": {
+      "actions": {
+        "search": 10,
+        "restore": 1,
+        "read": 21,
+        "drop": 15
+      },
+      "visible": {
+        "search": 10,
+        "restore": 1,
+        "read": 11,
+        "drop": 6
+      },
+      "rejected": {
+        "overflow": 2,
+        "context": 1
+      },
+      "loaded": {
+        "exact_loads": 12,
+        "first_seen": 8,
+        "recovered": 4
+      },
+      "distinct_removed_or_summarized": 6,
+      "governance_turns": 9,
+      "management_only": 6,
+      "management_only_tokens": 49112,
+      "action_bytes": 1889,
+      "memo_bytes": 3044,
+      "mode_bytes": {
+        "raw": 41959,
+        "read": 38201
+      },
+      "unobserved_last_actions": 0,
+      "search_bytes": 1626,
+      "overflows": 2,
+      "peak_bytes": 22224,
+      "prompt_bytes": 113946
+    },
+    "loads": [
+      {
+        "ref": "delta1@1",
+        "turn": 2,
+        "op": "restore",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/A@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/D@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 6,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 6,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 6,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/D@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta4@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 10,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 10,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 10,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 10,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/D@1",
+        "turn": 10,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      }
+    ],
+    "transitions": {
+      "outcomes": {
+        "hit": 10,
+        "first_load": 8,
+        "removed": 6,
+        "restored": 4,
+        "capacity_interruption": 18,
+        "rejected": 1
+      },
+      "exact_restores": 4,
+      "restore_requests": 14,
+      "repeated_searches": 1,
+      "confirmed_displaced_body_bytes": 2737
+    },
+    "card_hash": "e6cb53a57407c89e36a90a6b9df0c78fc082ccae35aa9abb1a7e83721e65bab2",
+    "fields": [
+      {
+        "id": "E005",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/E@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "563765e193902f8dfcdb3a66e00f5fb07e6a393c1dd96cb055b24c77651c1302"
+      },
+      {
+        "id": "E005",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/E@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "a1bfd593ea7a002b577b6426d189928de158e4bb5cc5564ab1cc4a343fbb9000"
+      },
+      {
+        "id": "A011",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/A@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "52522e6a503c7f15726a63cc16bc7d23830fbbd2a143b6cafdf117d794ef56b8"
+      },
+      {
+        "id": "A011",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/A@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "af12596cf7f545ee16b3fecf45af71c0c53a8071a80470997ee9f551f2aa8ff2"
+      },
+      {
+        "id": "A005",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/A@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "decc7589dd289597ce7b9a0a9fcbc6d7864dc36ad896bc6ce90d030e47e408aa"
+      },
+      {
+        "id": "A005",
+        "field": "stub",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "6709153e584f90a3b914c6842140cfd6aee2633a6402ee9c89fac6fdbaaa0954"
+      },
+      {
+        "id": "B001",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/B@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "3290cb13006ea08191adf3be5580da7623edfb8d5cb8219f4451367dedbc9b05"
+      },
+      {
+        "id": "B001",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/B@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "3f1078e63464fc170f0715b21c920c1cc044337b06f59ea75f6aa4f5c3cbdb50"
+      },
+      {
+        "id": "C009",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/C@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "56a7abfb93e90acf434816d283a63da99952a3779c09b7b833ea3536c8b0e4be"
+      },
+      {
+        "id": "C009",
+        "field": "stub",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "f3e16aa0797f648bddbb9b806e6e13a0c07ee604a50ab3f374ff167f8a75ff8c"
+      },
+      {
+        "id": "F003",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/F@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "4650e638e3c936d5b63a81a50a9ddb367ada4cf6e13618df6354a8835ff07f43"
+      },
+      {
+        "id": "F003",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/F@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "21c0348ddec655a52b300d44fab4a292056a50fe1ecac4fa836a955abe83270b"
+      },
+      {
+        "id": "G008",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/G@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "82aab1420271b2051632d5619f96107969f7851f615c4f4eabf0912044477bc0"
+      },
+      {
+        "id": "G008",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/G@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "4276846802c4fdcc824162394ec7bdb83077af8c27f52bdb479b5c067d693c76"
+      },
+      {
+        "id": "D006",
+        "field": "seal",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "8a34f9d7041452cfcb21c58557581caa65f369c420e891dd331d42f011664308"
+      },
+      {
+        "id": "D006",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/D@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "aa53e9d7133b3f24c903c8ac68c0fe274db59fc6dfdffceb4376240545f45c78"
+      },
+      {
+        "id": "C011",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/C@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "2798594001946e2e812af976d4a137affafa1a58e6b96b14b54ec57ebd2afcf3"
+      },
+      {
+        "id": "C011",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/C@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "3dc9c9ac1e75bab2fd79dfb3b011438ebe2972069879c319b31f5a52aebd41f5"
+      },
+      {
+        "id": "A005",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/A@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "decc7589dd289597ce7b9a0a9fcbc6d7864dc36ad896bc6ce90d030e47e408aa"
+      },
+      {
+        "id": "A005",
+        "field": "stub",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "5039c5368fa28b0f7b4f4761fe04d363a6f524925d0006e4183d4762f0c867fa"
+      },
+      {
+        "id": "E004",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/E@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "797d50bd01b9246ecbccba8b40bfd5eaa36a044f9147cdcb4bab0cb580f003aa"
+      },
+      {
+        "id": "E004",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/E@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "871e8ba72f372aa5703d09d77ebf1f66ce1c278658a0f57fefff6794b240f0b7"
+      },
+      {
+        "id": "G002",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/G@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "05e9aee0dfcd076ac0ce5cab1e8a513a9c08a77902ab24d82052a2ef9e97900f"
+      },
+      {
+        "id": "G002",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/G@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "28c5e9341aa1b24d6b02cc45caffd6b09f94a78619ca9d37361617c29ebc0f53"
+      },
+      {
+        "id": "E007",
+        "field": "seal",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          6
+        ],
+        "returns": [],
+        "original_sha256": "2b2b5735adbb35f9c6aca3be36bc1eece97f5e85888f794c25e8020a32c8675f"
+      },
+      {
+        "id": "E007",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/E@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "5a1d42620c577ced634b12f8dfd4624ff1b36e17740e939024a6c08ce034d22d"
+      },
+      {
+        "id": "E005",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/E@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "a13a0a1c7a78e2865d554b330d513c80852911c5ca327e351cda34313c44c7a4"
+      },
+      {
+        "id": "E005",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/E@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          6
+        ],
+        "returns": [
+          {
+            "turn": 6,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "a1bfd593ea7a002b577b6426d189928de158e4bb5cc5564ab1cc4a343fbb9000"
+      },
+      {
+        "id": "C011",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/C@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "returns": [],
+        "original_sha256": "2798594001946e2e812af976d4a137affafa1a58e6b96b14b54ec57ebd2afcf3"
+      },
+      {
+        "id": "C011",
+        "field": "stub",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 6,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          6
+        ],
+        "returns": [],
+        "original_sha256": "fe0da8f1239c72b06c5c365f42c62096a4b449cdc0b53b47ad1bf809e426da90"
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "arm": "E",
+    "variant": 3,
+    "phase": "primary",
+    "id": "0f30da0db254b2b3",
+    "quality": 100.0,
+    "raw": 100.0,
+    "automatic": 80.0,
+    "blind": 20.0,
+    "late_errors": 0,
+    "completed": true,
+    "qualified": true,
+    "critical": 0,
+    "worker": {
+      "input_tokens": 99150,
+      "output_tokens": 3797,
+      "cached_input_tokens": 32256,
+      "reasoning_output_tokens": 438,
+      "tokens": 102947,
+      "seconds": 199.517,
+      "count": 10,
+      "peak_input": 14320,
+      "peak_turn": 14887,
+      "money": null
+    },
+    "judge": {
+      "input_tokens": 10029,
+      "output_tokens": 193,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 22,
+      "tokens": 10222,
+      "seconds": 16.485,
+      "count": 1,
+      "peak_input": 10029,
+      "peak_turn": 10222,
+      "money": null
+    },
+    "whole_tokens": 113169,
+    "timing": {
+      "ended": "2026-12-12T01:38:30+00:00",
+      "seconds": 220.734
+    },
+    "activity": {
+      "actions": {
+        "search": 9,
+        "read": 29,
+        "drop": 10,
+        "restore": 1
+      },
+      "visible": {
+        "search": 9,
+        "read": 20,
+        "drop": 5,
+        "restore": 1
+      },
+      "rejected": {
+        "overflow": 2
+      },
+      "loaded": {
+        "exact_loads": 19,
+        "first_seen": 8,
+        "recovered": 11
+      },
+      "distinct_removed_or_summarized": 5,
+      "governance_turns": 9,
+      "management_only": 6,
+      "management_only_tokens": 48200,
+      "action_bytes": 1963,
+      "memo_bytes": 3575,
+      "mode_bytes": {
+        "raw": 37199,
+        "read": 51061
+      },
+      "unobserved_last_actions": 0,
+      "search_bytes": 1516,
+      "overflows": 2,
+      "peak_bytes": 22393,
+      "prompt_bytes": 122665
+    },
+    "loads": [
+      {
+        "ref": "delta1@1",
+        "turn": 2,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/A@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 5,
+        "op": "restore",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta2@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": false,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 8,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "draft1@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": 4
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 10,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 10,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 10,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta4@1",
+        "turn": 10,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": 7
+      }
+    ],
+    "transitions": {
+      "outcomes": {
+        "hit": 9,
+        "first_load": 8,
+        "already_visible": 2,
+        "removed": 5,
+        "restored": 11,
+        "capacity_interruption": 14
+      },
+      "exact_restores": 11,
+      "restore_requests": 17,
+      "repeated_searches": 1,
+      "confirmed_displaced_body_bytes": 2646
+    },
+    "card_hash": "fd0212d4f7b37a9c52eb03e53ddb7e6a0a264761e06058f77a0d0123203c3f44",
+    "fields": [
+      {
+        "id": "C010",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/C@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "bdf00f65c0df93cc761674bec06b3b6efde53118ab6061374c332e55b44e1d1a"
+      },
+      {
+        "id": "C010",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/C@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "61ca2b57af468b50ccc2aecd9442f75416e17c6e5f315dfe4884bf4f160ddc33"
+      },
+      {
+        "id": "F007",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/F@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "5afe3a5e0052a5bd200427437010f84e394144373f382c782566b3be69a67fe0"
+      },
+      {
+        "id": "F007",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/F@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "7e92f0b3986728773d764410d555da57fcc71ff33bd34ab6fbac10b68739681f"
+      },
+      {
+        "id": "G007",
+        "field": "seal",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "281929c409d9c63d4d37028d88336da0be27809e87ff02d09eea8c8e3a792558"
+      },
+      {
+        "id": "G007",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/G@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "7b54583ab7874c56e3b64cadc206a9378656dab041209a508ccce0b5f1075f9b"
+      },
+      {
+        "id": "F011",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/F@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "a93dd395eae8e0eefaf94d6ea84d1a275ea1cda2c3ddd26e4b5d6d364d8c80ef"
+      },
+      {
+        "id": "F011",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/F@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "5b9a194c5010c858fd1ab8ad07ee4014a081f300d15814b09be4431714fc3b45"
+      },
+      {
+        "id": "H010",
+        "field": "seal",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "901dff5a3340a6a0a73e8f0e17ed2e641181f88d1c076feccee1c0973050988d"
+      },
+      {
+        "id": "H010",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/H@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "c6050b5e479e532ee5c3d0f2316fef41cb015ca6bd1e7c57919180ef9fdb88a5"
+      },
+      {
+        "id": "H001",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/H@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "e64e13d6dc068dbe80d026e90a430ad210066abf675c266f23320adde852e1f5"
+      },
+      {
+        "id": "H001",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/H@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "c716ad1c5ac50ebb7b2f6ab88ba2522be15b3653f02e3385e142ca7134bdc616"
+      },
+      {
+        "id": "A002",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/A@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "fc594c790749d54baa16ba669e83fdf5a8c86ef8e1ac891e09a9a3e3d79f2c0e"
+      },
+      {
+        "id": "A002",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/A@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "8c1331a347f6747a4aa6efec825575d0010dd6de5d245513f9ed784eb7e72fec"
+      },
+      {
+        "id": "E004",
+        "field": "seal",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "19f2836735ee8ec6078b9c87c85e279ea511321447264505faa8ce076e0ad320"
+      },
+      {
+        "id": "E004",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/E@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "ec06dfe6af91276cce0ca969645421861ec659e790802e6842fb221e05ba9b93"
+      },
+      {
+        "id": "F001",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/F@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "db3fe5bcc1dcc395be8b3fbd71a7c2981c489aee0780044bf9dc2361ab4acdf2"
+      },
+      {
+        "id": "F001",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/F@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "fd9d302edd1a00e5e8eb69c9786c4079c93e01b1284dcc587911ca9aec7acbcf"
+      },
+      {
+        "id": "G007",
+        "field": "seal",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "a4f02fbab736e9dd4ab2f3ec01f8825ca76233c35a406162967feb5c582b2da3"
+      },
+      {
+        "id": "G007",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/G@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "7b54583ab7874c56e3b64cadc206a9378656dab041209a508ccce0b5f1075f9b"
+      },
+      {
+        "id": "G004",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/G@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          7,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "search"
+          },
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "9bd22784d1ff73a54296947106c9919fadfaa2afa57eb5bf185c1d2cf25a31e8"
+      },
+      {
+        "id": "G004",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/G@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "ca4b6827684cc661e07c3604ee82061bd4428f41b63b141ee162946208d58bfc"
+      },
+      {
+        "id": "H012",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/H@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "a122221ec86efb93137825d830ca4f99c8e9f6ff313561851f0a34a233d41033"
+      },
+      {
+        "id": "H012",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/H@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "31fc4587bad995b510939f525af9d34dce8337ae66ecf9228c8af958fa2458b3"
+      },
+      {
+        "id": "B007",
+        "field": "seal",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          7,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          },
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "6d886bb628be7ff3b95c2278faa57d81428f719dc09bc94f189b602e3f7f1a6f"
+      },
+      {
+        "id": "B007",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/B@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          9
+        ],
+        "returns": [],
+        "original_sha256": "b4e49cc913861467fad59a207b5140e430515cccaebf19fffd7edd5a5fa45d18"
+      },
+      {
+        "id": "C010",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/C@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "bdf00f65c0df93cc761674bec06b3b6efde53118ab6061374c332e55b44e1d1a"
+      },
+      {
+        "id": "C010",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/C@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "61ca2b57af468b50ccc2aecd9442f75416e17c6e5f315dfe4884bf4f160ddc33"
+      },
+      {
+        "id": "F001",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/F@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "db3fe5bcc1dcc395be8b3fbd71a7c2981c489aee0780044bf9dc2361ab4acdf2"
+      },
+      {
+        "id": "F001",
+        "field": "stub",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "4913812472890645d24d8586fa504b01f10dfff242359ac4bc094b10661ad41a"
+      },
+      {
+        "id": "B007",
+        "field": "seal",
+        "wave": 4,
+        "ref": "delta3@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          7,
+          9,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          },
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "6d886bb628be7ff3b95c2278faa57d81428f719dc09bc94f189b602e3f7f1a6f"
+      },
+      {
+        "id": "B007",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/B@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          9,
+          10
+        ],
+        "returns": [],
+        "original_sha256": "b4e49cc913861467fad59a207b5140e430515cccaebf19fffd7edd5a5fa45d18"
+      },
+      {
+        "id": "B004",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/B@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          9,
+          10
+        ],
+        "returns": [],
+        "original_sha256": "3cdd35c9f6cae90808c5349282bdb708297bd0430d19bd3a9d1b6903f499e74d"
+      },
+      {
+        "id": "B004",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/B@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          9,
+          10
+        ],
+        "returns": [],
+        "original_sha256": "c6adf460adea8a7cbb22292cbed89a6461e6abeca13cf01c85292c461ddf2689"
+      },
+      {
+        "id": "H001",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/H@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          5,
+          9,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 9,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "e64e13d6dc068dbe80d026e90a430ad210066abf675c266f23320adde852e1f5"
+      },
+      {
+        "id": "H001",
+        "field": "stub",
+        "wave": 4,
+        "ref": "delta4@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 10,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "3552d0b9b4148f26c3811be8f944c71b2e3666a5e23d92eba516588828155740"
+      },
+      {
+        "id": "F011",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/F@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 10,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "ddefd812077ed36565cef9687c95ec6c4b5daff51686bed3821bff621e5ba6e8"
+      },
+      {
+        "id": "F011",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/F@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          9,
+          10
+        ],
+        "returns": [],
+        "original_sha256": "5b9a194c5010c858fd1ab8ad07ee4014a081f300d15814b09be4431714fc3b45"
+      },
+      {
+        "id": "E011",
+        "field": "seal",
+        "wave": 4,
+        "ref": "delta4@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 10,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "7c1c2a7c90ce8fe78ec7ea41206ab1cefaf66add231333b565f8b316aa84f548"
+      },
+      {
+        "id": "E011",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/E@1",
+        "turn": 10,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4,
+          10
+        ],
+        "returns": [
+          {
+            "turn": 10,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "a92dc4aef6b8511ecf80dc3b22e7eb9ef2ba6ffe2f9c72f02f2d074ce14a1994"
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "arm": "E",
+    "variant": 2,
+    "phase": "primary",
+    "id": "e13748c2bd014b2a",
+    "quality": 99.0,
+    "raw": 99.0,
+    "automatic": 80.0,
+    "blind": 19.0,
+    "late_errors": 0,
+    "completed": true,
+    "qualified": true,
+    "critical": 0,
+    "worker": {
+      "input_tokens": 94463,
+      "output_tokens": 3314,
+      "cached_input_tokens": 28672,
+      "reasoning_output_tokens": 254,
+      "tokens": 97777,
+      "seconds": 167.111,
+      "count": 9,
+      "peak_input": 14430,
+      "peak_turn": 15008,
+      "money": null
+    },
+    "judge": {
+      "input_tokens": 10035,
+      "output_tokens": 164,
+      "cached_input_tokens": 3456,
+      "reasoning_output_tokens": 10,
+      "tokens": 10199,
+      "seconds": 15.953,
+      "count": 1,
+      "peak_input": 10035,
+      "peak_turn": 10199,
+      "money": null
+    },
+    "whole_tokens": 107976,
+    "timing": {
+      "ended": "2026-12-12T01:38:03+00:00",
+      "seconds": 193.047
+    },
+    "activity": {
+      "actions": {
+        "search": 6,
+        "read": 29,
+        "drop": 9
+      },
+      "visible": {
+        "search": 6,
+        "read": 23,
+        "drop": 7
+      },
+      "rejected": {
+        "overflow": 1
+      },
+      "loaded": {
+        "exact_loads": 17,
+        "first_seen": 8,
+        "recovered": 9
+      },
+      "distinct_removed_or_summarized": 7,
+      "governance_turns": 8,
+      "management_only": 5,
+      "management_only_tokens": 44458,
+      "action_bytes": 1718,
+      "memo_bytes": 2822,
+      "mode_bytes": {
+        "raw": 29270,
+        "read": 60305
+      },
+      "unobserved_last_actions": 0,
+      "search_bytes": 3000,
+      "overflows": 1,
+      "peak_bytes": 22554,
+      "prompt_bytes": 121369
+    },
+    "loads": [
+      {
+        "ref": "book/C@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/A@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 3,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/G@1",
+        "turn": 4,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": false,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/A@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta2@1",
+        "turn": 6,
+        "op": "read",
+        "exact": false,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": 4
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/F@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": false,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta2@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": 4
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 7,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 1,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/A@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/H@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/E@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta2@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": 4
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 8,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 2,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/B@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "book/C@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": true,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta1@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 5,
+        "previously_reduced_at": null
+      },
+      {
+        "ref": "delta2@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 4,
+        "previously_reduced_at": 4
+      },
+      {
+        "ref": "delta3@1",
+        "turn": 9,
+        "op": "read",
+        "exact": true,
+        "recovered": false,
+        "seen_before": true,
+        "sequence": 3,
+        "previously_reduced_at": null
+      }
+    ],
+    "transitions": {
+      "outcomes": {
+        "hit": 6,
+        "first_load": 8,
+        "removed": 7,
+        "capacity_interruption": 8,
+        "restored": 9,
+        "already_visible": 6
+      },
+      "exact_restores": 9,
+      "restore_requests": 13,
+      "repeated_searches": 0,
+      "confirmed_displaced_body_bytes": 3829
+    },
+    "card_hash": "1d8b656d509d3dfe3a5c73b35738870ae8fad8c073730b66cf7d11f2f72f953d",
+    "fields": [
+      {
+        "id": "C010",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/C@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "34ce88499f38ac1b5ba76399c44fcadbed9960922e123a1202bdb8023cf3583b"
+      },
+      {
+        "id": "C010",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/C@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "179fbe98e17ec0db29338a0d6a374a2b29b71dc07639ca19f0472ad249aa62a0"
+      },
+      {
+        "id": "H012",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/H@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3
+        ],
+        "returns": [],
+        "original_sha256": "00a8c550a531e9fef63fab4cea4c6a25ad2d222ccc660d3875923b293214e95c"
+      },
+      {
+        "id": "H012",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/H@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "52890774540ef6bd6ef0c5f6b83c2a24866cf20e4d7b24f0f241c028039e366c"
+      },
+      {
+        "id": "A010",
+        "field": "seal",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "9f21c5d64b5c91abdadfb58fcb6da895d4a8e6ead80810732c8ffb4799aaef76"
+      },
+      {
+        "id": "A010",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/A@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "fd3dc2b559e8081a73379da8a92f3a4f1d3a6267ed5bd273d23e37f29b2abd3b"
+      },
+      {
+        "id": "E007",
+        "field": "seal",
+        "wave": 1,
+        "ref": "book/E@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "d1eb429702c7a88e08153198e5fe0ca9423566aed5148ca8748fd1a05d9229b9"
+      },
+      {
+        "id": "E007",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/E@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "a6e337d95ad9c0d292edde507bbe298a71d3febf5e63faa7f08caeffb51bddf4"
+      },
+      {
+        "id": "E010",
+        "field": "seal",
+        "wave": 1,
+        "ref": "delta1@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "55fed819478b6aec33f128862cc673c820fc5a615b9cc1a9d391e3c8d087942b"
+      },
+      {
+        "id": "E010",
+        "field": "stub",
+        "wave": 1,
+        "ref": "book/E@1",
+        "turn": 3,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3
+        ],
+        "returns": [],
+        "original_sha256": "f7f87dcd5b7796d09c75564ac1c0c00b460999a4321fee2dfca36871ef0655e7"
+      },
+      {
+        "id": "C006",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/C@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "d81ac249161faaff7d8f89ff7c9e5e1faccb6f0928adcc97be15a583bd9e6d2d"
+      },
+      {
+        "id": "C006",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/C@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "381c26e536df108dfaa731136503f977f276c010041b047e5a640f53aaa9245f"
+      },
+      {
+        "id": "E009",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/E@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          2,
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "e7e67e81f4806f11a1416f5f4bf3b3f5f64c2f56516771f6bfba62b7fe56bdce"
+      },
+      {
+        "id": "E009",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/E@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "25fd3bf1095d6e5fe1224e2004668e370b7c9f2339b86997fa7562f65c6547c7"
+      },
+      {
+        "id": "G003",
+        "field": "seal",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "f6725370931cf3b9191031ca3ec51e1744046442a129558914e0f1c96e0330bd"
+      },
+      {
+        "id": "G003",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/G@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          4
+        ],
+        "returns": [],
+        "original_sha256": "c04a1c60affd4e1aa5d025c4824d995b33884063680e133188111c781953b187"
+      },
+      {
+        "id": "A004",
+        "field": "seal",
+        "wave": 2,
+        "ref": "book/A@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "2aad5e8d37979634be9c4e966fb3c97c16c22cf28b7986adb6f6cec3242e348d"
+      },
+      {
+        "id": "A004",
+        "field": "stub",
+        "wave": 2,
+        "ref": "book/A@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "a9061ca702e61b2c8d879e34b6624c7b8af5c5a98564c2d5d0efaba2effcfd91"
+      },
+      {
+        "id": "A010",
+        "field": "seal",
+        "wave": 2,
+        "ref": "delta1@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "9f21c5d64b5c91abdadfb58fcb6da895d4a8e6ead80810732c8ffb4799aaef76"
+      },
+      {
+        "id": "A010",
+        "field": "stub",
+        "wave": 2,
+        "ref": "delta2@1",
+        "turn": 4,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4
+        ],
+        "returns": [],
+        "original_sha256": "6604eb58bd005faa4d5076ada2218d29b19f9eb929138d9e05b1c2be812ed7e2"
+      },
+      {
+        "id": "B012",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/B@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8
+        ],
+        "returns": [],
+        "original_sha256": "f4d0cb246572e2618fbd4c0ad2ba146904836c34b83b35f15187c9a363632321"
+      },
+      {
+        "id": "B012",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/B@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8
+        ],
+        "returns": [],
+        "original_sha256": "106d0b7a41e57b9ce9f5995b181273324c124a5fca8cd7c47b3b6b4929bf102a"
+      },
+      {
+        "id": "F003",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/F@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8
+        ],
+        "returns": [],
+        "original_sha256": "9ac1a322432ee7a5c6f2d5e0daf9fb38517768532e5cd6ac36fb8dae68c92999"
+      },
+      {
+        "id": "F003",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/F@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8
+        ],
+        "returns": [],
+        "original_sha256": "84122af72c26055f3e14720d25f944cb1da2e953855be59b271378a7f9833c69"
+      },
+      {
+        "id": "B005",
+        "field": "seal",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          7,
+          8
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "9745409f5cb6652c010270347ad068c38541109471fec75a0cc5c517c9c810cd"
+      },
+      {
+        "id": "B005",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/B@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8
+        ],
+        "returns": [],
+        "original_sha256": "73f3e5c097a0d542d86f8726dd12c5ae305cddfbc0dd9201f5123cab65025f3d"
+      },
+      {
+        "id": "C010",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/C@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "34ce88499f38ac1b5ba76399c44fcadbed9960922e123a1202bdb8023cf3583b"
+      },
+      {
+        "id": "C010",
+        "field": "stub",
+        "wave": 3,
+        "ref": "book/C@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          7,
+          8
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "0ba8c8c946ea9be787c30c2f942d88d9b11fbb19bc54471955f3a26ecc1302c7"
+      },
+      {
+        "id": "A004",
+        "field": "seal",
+        "wave": 3,
+        "ref": "book/A@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "search"
+          }
+        ],
+        "original_sha256": "2aad5e8d37979634be9c4e966fb3c97c16c22cf28b7986adb6f6cec3242e348d"
+      },
+      {
+        "id": "A004",
+        "field": "stub",
+        "wave": 3,
+        "ref": "delta3@1",
+        "turn": 8,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          7,
+          8
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "3f09c913d5d03a61c53aa801ec911a6d6d252018662851ebab576782515569a2"
+      },
+      {
+        "id": "B005",
+        "field": "seal",
+        "wave": 4,
+        "ref": "delta3@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "9745409f5cb6652c010270347ad068c38541109471fec75a0cc5c517c9c810cd"
+      },
+      {
+        "id": "B005",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/B@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "73f3e5c097a0d542d86f8726dd12c5ae305cddfbc0dd9201f5123cab65025f3d"
+      },
+      {
+        "id": "H011",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/H@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 8,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "37b5f5c348c1f39c5baa37a8c11bb92360ad578859980a59f11ed9007aa37154"
+      },
+      {
+        "id": "H011",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/H@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 8,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "65f7ee4f0f2c6d29eabcc616b3b4ed43ba3d262c8102fce8193fafdf2e93eb8b"
+      },
+      {
+        "id": "C006",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/C@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 7,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "d81ac249161faaff7d8f89ff7c9e5e1faccb6f0928adcc97be15a583bd9e6d2d"
+      },
+      {
+        "id": "C006",
+        "field": "stub",
+        "wave": 4,
+        "ref": "delta4@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "9bf935df8dc0cc1be8eaa50ab4a25f009cf1d5589ba39550dfc047ce2cb4d10a"
+      },
+      {
+        "id": "E007",
+        "field": "seal",
+        "wave": 4,
+        "ref": "book/E@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 8,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "d1eb429702c7a88e08153198e5fe0ca9423566aed5148ca8748fd1a05d9229b9"
+      },
+      {
+        "id": "E007",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/E@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "returns": [
+          {
+            "turn": 8,
+            "op": "read"
+          }
+        ],
+        "original_sha256": "a6e337d95ad9c0d292edde507bbe298a71d3febf5e63faa7f08caeffb51bddf4"
+      },
+      {
+        "id": "B002",
+        "field": "seal",
+        "wave": 4,
+        "ref": "delta4@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "5035e67fe8b85197da9fffcc870b7bd53b1db32a3afd6a5985420ba5f2f83dfc"
+      },
+      {
+        "id": "B002",
+        "field": "stub",
+        "wave": 4,
+        "ref": "book/B@1",
+        "turn": 9,
+        "correct": true,
+        "present": true,
+        "seen": [
+          7,
+          8,
+          9
+        ],
+        "returns": [],
+        "original_sha256": "8dfabfee9994d8be496a34882c77ac4157a4b2a7dfa43155ce0292e307763a12"
+      }
+    ]
+  }
+]

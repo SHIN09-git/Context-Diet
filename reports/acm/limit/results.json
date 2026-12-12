@@ -1,0 +1,166 @@
+{
+  "protocol": "limit",
+  "seal": "d9933a1dae4a4ecc7e63b556fab6231d05eaf0d71e8abc4561b13c21e7baa95e",
+  "registered": 32,
+  "status": "ended",
+  "complete_cards": 3,
+  "missing": {},
+  "elapsed_seconds": 220.0,
+  "measured": {
+    "input_tokens": 319010,
+    "output_tokens": 10722,
+    "cached_input_tokens": 103552,
+    "reasoning_output_tokens": 1031,
+    "tokens": 329732,
+    "seconds": 593.116,
+    "count": 32,
+    "peak_input": 14430,
+    "peak_turn": 15008,
+    "money": null
+  },
+  "unmeasured": 0,
+  "primary": {
+    "ledger": {
+      "E": {
+        "n": 3,
+        "quality": [
+          74.0,
+          100.0,
+          99.0
+        ],
+        "median": 99.0,
+        "completed": 2,
+        "qualified": 2,
+        "critical": 0,
+        "cost_per_qualified": 149702.5,
+        "with_review_per_qualified": 164866.0,
+        "worker": 299405,
+        "entire": 329732,
+        "judge": 30327,
+        "inputs": 289199,
+        "outputs": 10206,
+        "cache": 93184,
+        "reasoning": 989,
+        "peak": 14430,
+        "peak_turn": 15008,
+        "calls": 29,
+        "wall_seconds": 622.89,
+        "process_seconds": 545.6,
+        "late_errors": 25,
+        "rejected": {
+          "overflow": 5,
+          "context": 1
+        },
+        "actions": {
+          "search": 25,
+          "restore": 2,
+          "read": 79,
+          "drop": 34
+        },
+        "visible": {
+          "search": 25,
+          "restore": 2,
+          "read": 54,
+          "drop": 18
+        },
+        "loaded": {
+          "exact_loads": 48,
+          "first_seen": 24,
+          "recovered": 24
+        },
+        "operations": {
+          "hit": 25,
+          "first_load": 24,
+          "removed": 18,
+          "restored": 24,
+          "capacity_interruption": 40,
+          "rejected": 1,
+          "already_visible": 8
+        },
+        "restore_requests": 44,
+        "exact_restores": 24,
+        "lookups": 110,
+        "raw_field_gaps": 0,
+        "correct_fields": 110,
+        "reappeared": 29,
+        "correct_after_return": 29,
+        "memo_bytes": 9441,
+        "operation_bytes": 5570,
+        "management_only_tokens": 141770
+      }
+    }
+  },
+  "retest": {},
+  "combined": {
+    "ledger": {
+      "E": {
+        "n": 3,
+        "quality": [
+          74.0,
+          100.0,
+          99.0
+        ],
+        "median": 99.0,
+        "completed": 2,
+        "qualified": 2,
+        "critical": 0,
+        "cost_per_qualified": 149702.5,
+        "with_review_per_qualified": 164866.0,
+        "worker": 299405,
+        "entire": 329732,
+        "judge": 30327,
+        "inputs": 289199,
+        "outputs": 10206,
+        "cache": 93184,
+        "reasoning": 989,
+        "peak": 14430,
+        "peak_turn": 15008,
+        "calls": 29,
+        "wall_seconds": 622.89,
+        "process_seconds": 545.6,
+        "late_errors": 25,
+        "rejected": {
+          "overflow": 5,
+          "context": 1
+        },
+        "actions": {
+          "search": 25,
+          "restore": 2,
+          "read": 79,
+          "drop": 34
+        },
+        "visible": {
+          "search": 25,
+          "restore": 2,
+          "read": 54,
+          "drop": 18
+        },
+        "loaded": {
+          "exact_loads": 48,
+          "first_seen": 24,
+          "recovered": 24
+        },
+        "operations": {
+          "hit": 25,
+          "first_load": 24,
+          "removed": 18,
+          "restored": 24,
+          "capacity_interruption": 40,
+          "rejected": 1,
+          "already_visible": 8
+        },
+        "restore_requests": 44,
+        "exact_restores": 24,
+        "lookups": 110,
+        "raw_field_gaps": 0,
+        "correct_fields": 110,
+        "reappeared": 29,
+        "correct_after_return": 29,
+        "memo_bytes": 9441,
+        "operation_bytes": 5570,
+        "management_only_tokens": 141770
+      }
+    }
+  },
+  "decisions": {}
+}
