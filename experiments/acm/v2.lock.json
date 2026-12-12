@@ -1,0 +1,168 @@
+{
+  "protocol": "v2",
+  "inherits": "5064a26a249d0099aa95f03c8e2914c1dac5edab5a1680287523951d87f15db1",
+  "slots": [
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 1,
+      "phase": "primary",
+      "id": "d6570fc0e7b16aa5"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 1,
+      "phase": "primary",
+      "id": "1ea3f776e66a7baf"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 1,
+      "phase": "primary",
+      "id": "fbdec59def9beaeb"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 1,
+      "phase": "primary",
+      "id": "9a272c6c6cb909a7"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 1,
+      "phase": "primary",
+      "id": "839402f08cd776a0"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 2,
+      "phase": "primary",
+      "id": "96745621d9230a22"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 2,
+      "phase": "primary",
+      "id": "39924979440c5f39"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 2,
+      "phase": "primary",
+      "id": "cf694e1ab27c1be1"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 2,
+      "phase": "primary",
+      "id": "50cc2d2932631bb3"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 2,
+      "phase": "primary",
+      "id": "829943755b254e43"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 3,
+      "phase": "primary",
+      "id": "dbef5b80872155ae"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 3,
+      "phase": "primary",
+      "id": "67b410dbbff8431c"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 3,
+      "phase": "primary",
+      "id": "a9a38d861b15369b"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 3,
+      "phase": "primary",
+      "id": "58f74d5ae1332f48"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 3,
+      "phase": "primary",
+      "id": "3f36797bbc54c533"
+    },
+    {
+      "task": "ledger",
+      "arm": "A",
+      "variant": 4,
+      "phase": "retest",
+      "id": "5198fb4f0dceba58"
+    },
+    {
+      "task": "ledger",
+      "arm": "B",
+      "variant": 4,
+      "phase": "retest",
+      "id": "a3515b4ebbde77d5"
+    },
+    {
+      "task": "ledger",
+      "arm": "C",
+      "variant": 4,
+      "phase": "retest",
+      "id": "959137cd446af10d"
+    },
+    {
+      "task": "ledger",
+      "arm": "D",
+      "variant": 4,
+      "phase": "retest",
+      "id": "3183b94aa048cd4d"
+    },
+    {
+      "task": "ledger",
+      "arm": "E",
+      "variant": 4,
+      "phase": "retest",
+      "id": "561193bc313ae912"
+    }
+  ],
+  "model": {
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.177.1",
+    "window": 131072,
+    "max_seconds": 210,
+    "max_completion_bytes": 24000,
+    "max_schema_bytes": 6000,
+    "max_request_bytes": 88000,
+    "max_quota_percent": 75
+  },
+  "inputs": {
+    "acm/rounds.py": "5ae821acdc75ae0e044f440b7523d0e03856e598791071534961f96c6134a90b",
+    "acm/dispatch.py": "7c228677898c46582a63184d4f9dac2341a0313552191db65fb3a5502906b6cc",
+    "experiments/acm/dispatch.json": "8b9858bf3c3ffe31e5cb858fb6b513fe3a7c95f346cf79325b12c24c366a135f",
+    "experiments/acm/v2.json": "fb06a832b4200dac13c4dc100e9f04b9344cca196e57e079615b9a0d9f4d8fcd",
+    "tests/support/dispatch_reference.py": "59cbf592fe36a810dae7415a7a5ea72ac873773adcd61d4301e8da0392786857",
+    "experiments/acm/v1.lock.json": "a5b17ad303dedfb92560ffdb36b9681c0fd82a06481e02287f9b18c542004a89"
+  },
+  "created": "2026-12-12T00:24:25+00:00",
+  "python": "3.12.10",
+  "sha256": "cf626ba69b147167ea23780950fcde4928647f71f01e967ce404c2a3e14dcdbd"
+}

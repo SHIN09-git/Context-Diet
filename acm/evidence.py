@@ -129,9 +129,12 @@ def field_observations(card,rt,prompts):
         turn=steps[-1]["view"]["turn"]
         for row in rt.job.submissions[wave]["rows"]:
             k=row["id"]
-            item=data[0][k]
-            bag=item["bag"]
-            values=[("seal",item["seal"],"book/"+k[0]),("stub",data[1][bag]["stub"],"bag/"+str(1+(int(bag[1:])-1)//24))]
+            if hasattr(rt.job,"observed_sources"):
+                values=rt.job.observed_sources(wave,k)
+            else:
+                item=data[0][k]
+                bag=item["bag"]
+                values=[("seal",item["seal"],"book/"+k[0]),("stub",data[1][bag]["stub"],"bag/"+str(1+(int(bag[1:])-1)//24))]
             for field,value,src in values:
                 in_prompt=[t for t,p in enumerate(prompts[:turn],1) if value in p]
                 ref=src+"@1"
@@ -200,6 +203,9 @@ def analyze_rows(rows):
 
 def decisions(cards,spec):
     """Keep the initial decision fixed even when a fourth block changes rank."""
+    if spec["id"]=="v2":
+        from .rounds import contrast
+        return contrast(cards)
     outcomes={}
     for task in spec["tasks"]:
         arms=spec["arms_selected"]

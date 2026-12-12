@@ -135,7 +135,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const median=values=>{const a=values.slice().sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.length>>1])/2};
 const sum=(rows,fn)=>rows.reduce((acc,d)=>acc+fn(d),0);
 const tasks={code:"软件工程",novel:"四章小说",ledger:"账册压力"};
-const arms={A:"固定完整",B:"静态精简",C:"固定检索",D:"模型自主"};
+const arms={A:"固定完整",B:"静态精简",C:"固定检索",D:"模型自主",E:"目录起步"};
 const modes={raw:"常驻",read:"临时原文",summary:"摘要",off:"未投递"};
 const ops={drop:"移出",pin:"固定",unpin:"解除固定",search:"检索",read:"临时读取",restore:"恢复原件",first:"前移",summarize:"压缩"};
 const results={rejected:"请求被拒",no_next_turn:"末轮未再投递",capacity_interruption:"超限暂停",hit:"命中",miss:"未命中",new_version:"已有新版",already_hidden:"原已移出",unconfirmed:"未证实",restored:"恢复原件",first_load:"首次调入",already_visible:"当前已可见",removed:"下轮已移出",summarized:"下轮仅摘要",moved:"已前移",ordered:"顺序已设",state_set:"状态已设"};
@@ -255,6 +255,9 @@ async function start(){
   const bytes=Uint8Array.from(atob(encoded),s=>s.charCodeAt(0));
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   archive=await new Response(stream).json();rows=archive.rows;
+  if(archive.name==="v2"){
+    tasks.ledger="合袋压力";arms.C="按号选册";arms.D="全量起步";arm="E";
+  }
   el("stamp").textContent=(archive.preview?"运行中 · ":archive.name.toUpperCase()+" · ")+rows.length+" 份交付 · 离线";
   el("seal").textContent="登记 SHA-256   "+archive.seal;
   const [id,n,t]=location.hash.slice(1).split("/");

@@ -13,8 +13,7 @@ from .base import DATA, REPORTS, TRACES, Invalid, check, digest, encode, fingerp
 from .engine import judge_request
 from .evidence import cost, per_trial, decisions, analyze_rows, field_observations
 from .provider import MODEL, interpret
-from .registry import plan,verify
-from .study import replay, recorded
+from .rounds import plan,verify,replay
 from .actions import transitions,session_rows,table
 
 
@@ -162,7 +161,7 @@ def rebuild(bundle,root=None):
     rows=[]
     for c in bundle["cards"]:
         sid=c["subject"]["id"]
-        rt,prompts=replay(c,slots[sid],spec["tasks"][c["subject"]["task"]],root=root)
+        rt,prompts=replay(c,slots[sid],spec["tasks"][c["subject"]["task"]],root=root,name=name)
         if root is not None:
             check(load(root/sid/"sources.json")==rt.shelf.raw(),"source mismatch")
             for i,step in enumerate(c["steps"],1):
@@ -253,7 +252,7 @@ def inspect(name,sid,turn):
     matches=[c for c in bundle["cards"] if c["subject"]["id"]==sid]
     check(len(matches)==1,"choose a subject in scores.csv")
     c=matches[0]
-    rt,prompts=replay(c,c["subject"],c["limits"])
+    rt,prompts=replay(c,c["subject"],c["limits"],name=name)
     if turn=="judge":
         print(judge_request(rt.job)[0])
     elif turn=="store":

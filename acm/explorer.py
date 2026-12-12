@@ -11,8 +11,7 @@ from .base import REPORTS, TRACES, LOCAL, check, load
 from .actions import transitions
 from .engine import judge_request
 from .evidence import per_trial,field_observations
-from .registry import plan,verify
-from .study import replay
+from .rounds import plan,verify,replay
 
 
 def records(name,preview=False):
@@ -32,7 +31,7 @@ def records(name,preview=False):
     for card in cards:
         sid=card["subject"]["id"]
         slot=slots[sid]
-        rt,prompts=replay(card,slot,limits[slot["task"]])
+        rt,prompts=replay(card,slot,limits[slot["task"]],name=name)
         points=per_trial(card,timing[sid])
         fields=field_observations(card,rt,prompts)
         turns=[]

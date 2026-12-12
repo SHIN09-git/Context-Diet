@@ -8,7 +8,7 @@ from .archive import aggregate,evidence,score_table
 from .engine import RUBRICS
 from .code import WEIGHTS
 from .evidence import per_trial
-from .registry import plan
+from .rounds import plan
 
 
 def audit_grade(card):
