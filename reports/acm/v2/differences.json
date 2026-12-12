@@ -1,0 +1,398 @@
+[
+  {
+    "task": "ledger",
+    "policy": "D",
+    "comparison": "A",
+    "selected": false,
+    "gap": 0.0,
+    "ratio": 0.6059960579156939,
+    "differences": {
+      "first": 171,
+      "later": -258738,
+      "unpaired": 49057,
+      "output": 1418,
+      "total": -208092,
+      "cache": 0,
+      "judge": -12,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": 55,
+        "later": -87687,
+        "unpaired": 17458,
+        "output": 404,
+        "total": -69770,
+        "cache": 3584,
+        "judge": 7,
+        "call_delta": 1
+      },
+      {
+        "first": 57,
+        "later": -87793,
+        "unpaired": 15828,
+        "output": 432,
+        "total": -71476,
+        "cache": -10752,
+        "judge": -14,
+        "call_delta": 1
+      },
+      {
+        "first": 59,
+        "later": -83258,
+        "unpaired": 15771,
+        "output": 582,
+        "total": -66846,
+        "cache": 7168,
+        "judge": -5,
+        "call_delta": 1
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "D",
+    "comparison": "B",
+    "selected": false,
+    "gap": 0.0,
+    "ratio": 0.7036557428228455,
+    "differences": {
+      "first": 9692,
+      "later": -195228,
+      "unpaired": 49057,
+      "output": 1688,
+      "total": -134791,
+      "cache": -3584,
+      "judge": -42,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": 3230,
+        "later": -66310,
+        "unpaired": 17458,
+        "output": 550,
+        "total": -45072,
+        "cache": 0,
+        "judge": -15,
+        "call_delta": 1
+      },
+      {
+        "first": 3232,
+        "later": -66066,
+        "unpaired": 15828,
+        "output": 630,
+        "total": -46376,
+        "cache": -7168,
+        "judge": -19,
+        "call_delta": 1
+      },
+      {
+        "first": 3230,
+        "later": -62852,
+        "unpaired": 15771,
+        "output": 508,
+        "total": -43343,
+        "cache": 3584,
+        "judge": -8,
+        "call_delta": 1
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "D",
+    "comparison": "C",
+    "selected": true,
+    "gap": 0.0,
+    "ratio": 0.9687979586091663,
+    "differences": {
+      "first": 29117,
+      "later": -90035,
+      "unpaired": 49057,
+      "output": 1553,
+      "total": -10308,
+      "cache": -10752,
+      "judge": 23,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": 9749,
+        "later": -28781,
+        "unpaired": 17458,
+        "output": 644,
+        "total": -930,
+        "cache": -3584,
+        "judge": 1,
+        "call_delta": 1
+      },
+      {
+        "first": 9685,
+        "later": -27473,
+        "unpaired": 15828,
+        "output": 512,
+        "total": -1448,
+        "cache": -10752,
+        "judge": -1,
+        "call_delta": 1
+      },
+      {
+        "first": 9683,
+        "later": -33781,
+        "unpaired": 15771,
+        "output": 397,
+        "total": -7930,
+        "cache": 3584,
+        "judge": 23,
+        "call_delta": 1
+      }
+    ],
+    "omit": [
+      {
+        "omitted": 1,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.9578346297378715,
+        "target": false
+      },
+      {
+        "omitted": 2,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.960403827332085,
+        "target": false
+      },
+      {
+        "omitted": 3,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.9889166981268381,
+        "target": false
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "E",
+    "comparison": "A",
+    "selected": false,
+    "gap": 0.0,
+    "ratio": 0.5253196553232339,
+    "differences": {
+      "first": -49977,
+      "later": -251163,
+      "unpaired": 49100,
+      "output": 1339,
+      "total": -250701,
+      "cache": 0,
+      "judge": -26,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": -16737,
+        "later": -81303,
+        "unpaired": 17477,
+        "output": 408,
+        "total": -80155,
+        "cache": 0,
+        "judge": 2,
+        "call_delta": 1
+      },
+      {
+        "first": -16648,
+        "later": -87273,
+        "unpaired": 15821,
+        "output": 267,
+        "total": -87833,
+        "cache": -3584,
+        "judge": -22,
+        "call_delta": 1
+      },
+      {
+        "first": -16592,
+        "later": -82587,
+        "unpaired": 15802,
+        "output": 664,
+        "total": -82713,
+        "cache": 3584,
+        "judge": -6,
+        "call_delta": 1
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "E",
+    "comparison": "B",
+    "selected": false,
+    "gap": 0.0,
+    "ratio": 0.609977882624009,
+    "differences": {
+      "first": -40456,
+      "later": -187653,
+      "unpaired": 49100,
+      "output": 1609,
+      "total": -177400,
+      "cache": -3584,
+      "judge": -56,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": -13562,
+        "later": -59926,
+        "unpaired": 17477,
+        "output": 554,
+        "total": -55457,
+        "cache": -3584,
+        "judge": -20,
+        "call_delta": 1
+      },
+      {
+        "first": -13473,
+        "later": -65546,
+        "unpaired": 15821,
+        "output": 465,
+        "total": -62733,
+        "cache": 0,
+        "judge": -27,
+        "call_delta": 1
+      },
+      {
+        "first": -13421,
+        "later": -62181,
+        "unpaired": 15802,
+        "output": 590,
+        "total": -59210,
+        "cache": 0,
+        "judge": -9,
+        "call_delta": 1
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "E",
+    "comparison": "C",
+    "selected": true,
+    "gap": 0.0,
+    "ratio": 0.839821650729652,
+    "differences": {
+      "first": -21031,
+      "later": -82460,
+      "unpaired": 49100,
+      "output": 1474,
+      "total": -52917,
+      "cache": -10752,
+      "judge": 9,
+      "call_delta": 3
+    },
+    "per_pair": [
+      {
+        "first": -7043,
+        "later": -22397,
+        "unpaired": 17477,
+        "output": 648,
+        "total": -11315,
+        "cache": -7168,
+        "judge": -4,
+        "call_delta": 1
+      },
+      {
+        "first": -7020,
+        "later": -26953,
+        "unpaired": 15821,
+        "output": 347,
+        "total": -17805,
+        "cache": -3584,
+        "judge": -9,
+        "call_delta": 1
+      },
+      {
+        "first": -6968,
+        "later": -33110,
+        "unpaired": 15802,
+        "output": 479,
+        "total": -23797,
+        "cache": 0,
+        "judge": 22,
+        "call_delta": 1
+      }
+    ],
+    "omit": [
+      {
+        "omitted": 1,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.8129490580459512,
+        "target": false
+      },
+      {
+        "omitted": 2,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.8430811721539693,
+        "target": false
+      },
+      {
+        "omitted": 3,
+        "control": "C",
+        "gap": 0.0,
+        "ratio": 0.8642784900982023,
+        "target": false
+      }
+    ]
+  },
+  {
+    "task": "ledger",
+    "policy": "E",
+    "comparison": "D",
+    "selected": false,
+    "gap": 0.0,
+    "ratio": 0.8668697567605568,
+    "differences": {
+      "first": -50148,
+      "later": 7618,
+      "unpaired": 0,
+      "output": -79,
+      "total": -42609,
+      "cache": 0,
+      "judge": -14,
+      "call_delta": 0
+    },
+    "per_pair": [
+      {
+        "first": -16792,
+        "later": 6403,
+        "unpaired": 0,
+        "output": 4,
+        "total": -10385,
+        "cache": -3584,
+        "judge": -5,
+        "call_delta": 0
+      },
+      {
+        "first": -16705,
+        "later": 513,
+        "unpaired": 0,
+        "output": -165,
+        "total": -16357,
+        "cache": 7168,
+        "judge": -8,
+        "call_delta": 0
+      },
+      {
+        "first": -16651,
+        "later": 702,
+        "unpaired": 0,
+        "output": 82,
+        "total": -15867,
+        "cache": -3584,
+        "judge": -1,
+        "call_delta": 0
+      }
+    ]
+  }
+]

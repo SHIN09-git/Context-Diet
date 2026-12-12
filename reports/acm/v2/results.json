@@ -1,0 +1,1040 @@
+{
+  "protocol": "v2",
+  "seal": "cf626ba69b147167ea23780950fcde4928647f71f01e967ce404c2a3e14dcdbd",
+  "registered": 168,
+  "status": "ended",
+  "complete_cards": 20,
+  "missing": {},
+  "elapsed_seconds": 1253.0,
+  "measured": {
+    "input_tokens": 2681581,
+    "output_tokens": 50465,
+    "cached_input_tokens": 450432,
+    "reasoning_output_tokens": 5076,
+    "tokens": 2732046,
+    "seconds": 2968.135,
+    "count": 168,
+    "peak_input": 26805,
+    "peak_turn": 27184,
+    "money": null
+  },
+  "unmeasured": 0,
+  "primary": {
+    "ledger": {
+      "A": {
+        "n": 3,
+        "quality": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 3,
+        "qualified": 3,
+        "critical": 0,
+        "cost_per_qualified": 176049.0,
+        "with_review_per_qualified": 186263.33333333334,
+        "worker": 528147,
+        "entire": 558790,
+        "judge": 30643,
+        "inputs": 521567,
+        "outputs": 6580,
+        "cache": 57344,
+        "reasoning": 827,
+        "peak": 26805,
+        "peak_turn": 27184,
+        "calls": 21,
+        "wall_seconds": 452.953,
+        "process_seconds": 380.36,
+        "late_errors": 0,
+        "rejected": {
+          "context": 24
+        },
+        "actions": {
+          "drop": 24
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 24
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 120,
+        "raw_field_gaps": 0,
+        "correct_fields": 120,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 4824,
+        "operation_bytes": 938,
+        "management_only_tokens": 0
+      },
+      "B": {
+        "n": 3,
+        "quality": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 3,
+        "qualified": 3,
+        "critical": 0,
+        "cost_per_qualified": 151615.33333333334,
+        "with_review_per_qualified": 161839.66666666666,
+        "worker": 454846,
+        "entire": 485519,
+        "judge": 30673,
+        "inputs": 448536,
+        "outputs": 6310,
+        "cache": 60928,
+        "reasoning": 748,
+        "peak": 22953,
+        "peak_turn": 23330,
+        "calls": 21,
+        "wall_seconds": 420.234,
+        "process_seconds": 364.404,
+        "late_errors": 0,
+        "rejected": {
+          "context": 16
+        },
+        "actions": {
+          "drop": 16
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 16
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 120,
+        "raw_field_gaps": 0,
+        "correct_fields": 120,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 4414,
+        "operation_bytes": 626,
+        "management_only_tokens": 0
+      },
+      "C": {
+        "n": 3,
+        "quality": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 3,
+        "qualified": 3,
+        "critical": 0,
+        "cost_per_qualified": 110121.0,
+        "with_review_per_qualified": 120323.66666666667,
+        "worker": 330363,
+        "entire": 360971,
+        "judge": 30608,
+        "inputs": 323918,
+        "outputs": 6445,
+        "cache": 68096,
+        "reasoning": 796,
+        "peak": 19635,
+        "peak_turn": 20007,
+        "calls": 21,
+        "wall_seconds": 441.922,
+        "process_seconds": 373.875,
+        "late_errors": 0,
+        "rejected": {
+          "context": 13
+        },
+        "actions": {
+          "drop": 13,
+          "read": 3
+        },
+        "visible": {
+          "read": 3
+        },
+        "loaded": {
+          "exact_loads": 3,
+          "recovered": 2,
+          "first_seen": 1
+        },
+        "operations": {
+          "rejected": 13,
+          "restored": 2,
+          "first_load": 1
+        },
+        "restore_requests": 2,
+        "exact_restores": 2,
+        "lookups": 120,
+        "raw_field_gaps": 0,
+        "correct_fields": 120,
+        "reappeared": 1,
+        "correct_after_return": 1,
+        "memo_bytes": 4656,
+        "operation_bytes": 628,
+        "management_only_tokens": 34107
+      },
+      "D": {
+        "n": 3,
+        "quality": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 3,
+        "qualified": 3,
+        "critical": 0,
+        "cost_per_qualified": 106685.0,
+        "with_review_per_qualified": 116895.33333333333,
+        "worker": 320055,
+        "entire": 350686,
+        "judge": 30631,
+        "inputs": 312057,
+        "outputs": 7998,
+        "cache": 57344,
+        "reasoning": 666,
+        "peak": 23196,
+        "peak_turn": 23793,
+        "calls": 24,
+        "wall_seconds": 515.406,
+        "process_seconds": 438.515,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "drop": 60,
+          "search": 5,
+          "read": 39
+        },
+        "visible": {
+          "drop": 60,
+          "search": 5,
+          "read": 39
+        },
+        "loaded": {
+          "exact_loads": 37,
+          "recovered": 37
+        },
+        "operations": {
+          "removed": 60,
+          "hit": 5,
+          "restored": 37,
+          "already_visible": 2
+        },
+        "restore_requests": 37,
+        "exact_restores": 37,
+        "lookups": 120,
+        "raw_field_gaps": 0,
+        "correct_fields": 120,
+        "reappeared": 68,
+        "correct_after_return": 68,
+        "memo_bytes": 6124,
+        "operation_bytes": 4077,
+        "management_only_tokens": 103177
+      },
+      "E": {
+        "n": 3,
+        "quality": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 3,
+        "qualified": 3,
+        "critical": 0,
+        "cost_per_qualified": 92482.0,
+        "with_review_per_qualified": 102687.66666666667,
+        "worker": 277446,
+        "entire": 308063,
+        "judge": 30617,
+        "inputs": 269527,
+        "outputs": 7919,
+        "cache": 57344,
+        "reasoning": 576,
+        "peak": 17477,
+        "peak_turn": 17873,
+        "calls": 24,
+        "wall_seconds": 496.985,
+        "process_seconds": 435.751,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "search": 15,
+          "restore": 23,
+          "drop": 38,
+          "read": 23
+        },
+        "visible": {
+          "search": 15,
+          "restore": 23,
+          "drop": 38,
+          "read": 23
+        },
+        "loaded": {
+          "exact_loads": 44,
+          "first_seen": 24,
+          "recovered": 20
+        },
+        "operations": {
+          "hit": 15,
+          "first_load": 24,
+          "removed": 38,
+          "restored": 20,
+          "already_visible": 2
+        },
+        "restore_requests": 20,
+        "exact_restores": 20,
+        "lookups": 120,
+        "raw_field_gaps": 0,
+        "correct_fields": 120,
+        "reappeared": 34,
+        "correct_after_return": 34,
+        "memo_bytes": 5929,
+        "operation_bytes": 4011,
+        "management_only_tokens": 99445
+      }
+    }
+  },
+  "retest": {
+    "ledger": {
+      "A": {
+        "n": 1,
+        "quality": [
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 1,
+        "qualified": 1,
+        "critical": 0,
+        "cost_per_qualified": 176462.0,
+        "with_review_per_qualified": 186694.0,
+        "worker": 176462,
+        "entire": 186694,
+        "judge": 10232,
+        "inputs": 174184,
+        "outputs": 2278,
+        "cache": 25088,
+        "reasoning": 279,
+        "peak": 26778,
+        "peak_turn": 27166,
+        "calls": 7,
+        "wall_seconds": 146.078,
+        "process_seconds": 123.921,
+        "late_errors": 0,
+        "rejected": {
+          "context": 13
+        },
+        "actions": {
+          "drop": 13
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 13
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 40,
+        "raw_field_gaps": 0,
+        "correct_fields": 40,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 1648,
+        "operation_bytes": 508,
+        "management_only_tokens": 0
+      },
+      "B": {
+        "n": 1,
+        "quality": [
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 1,
+        "qualified": 1,
+        "critical": 0,
+        "cost_per_qualified": 151630.0,
+        "with_review_per_qualified": 161898.0,
+        "worker": 151630,
+        "entire": 161898,
+        "judge": 10268,
+        "inputs": 149532,
+        "outputs": 2098,
+        "cache": 21504,
+        "reasoning": 222,
+        "peak": 22922,
+        "peak_turn": 23305,
+        "calls": 7,
+        "wall_seconds": 149.062,
+        "process_seconds": 122.624,
+        "late_errors": 0,
+        "rejected": {
+          "context": 8
+        },
+        "actions": {
+          "drop": 8
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 8
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 40,
+        "raw_field_gaps": 0,
+        "correct_fields": 40,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 1404,
+        "operation_bytes": 313,
+        "management_only_tokens": 0
+      },
+      "C": {
+        "n": 1,
+        "quality": [
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 1,
+        "qualified": 1,
+        "critical": 0,
+        "cost_per_qualified": 99548.0,
+        "with_review_per_qualified": 109780.0,
+        "worker": 99548,
+        "entire": 109780,
+        "judge": 10232,
+        "inputs": 97516,
+        "outputs": 2032,
+        "cache": 21504,
+        "reasoning": 306,
+        "peak": 17384,
+        "peak_turn": 17501,
+        "calls": 7,
+        "wall_seconds": 138.875,
+        "process_seconds": 116.295,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {},
+        "visible": {},
+        "loaded": {},
+        "operations": {},
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 40,
+        "raw_field_gaps": 0,
+        "correct_fields": 40,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 1271,
+        "operation_bytes": 0,
+        "management_only_tokens": 0
+      },
+      "D": {
+        "n": 1,
+        "quality": [
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 1,
+        "qualified": 1,
+        "critical": 0,
+        "cost_per_qualified": 103400.0,
+        "with_review_per_qualified": 113630.0,
+        "worker": 103400,
+        "entire": 113630,
+        "judge": 10230,
+        "inputs": 100716,
+        "outputs": 2684,
+        "cache": 25088,
+        "reasoning": 222,
+        "peak": 23110,
+        "peak_turn": 23726,
+        "calls": 8,
+        "wall_seconds": 160.844,
+        "process_seconds": 139.609,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "drop": 20,
+          "read": 11
+        },
+        "visible": {
+          "drop": 20,
+          "read": 11
+        },
+        "loaded": {
+          "exact_loads": 11,
+          "recovered": 11
+        },
+        "operations": {
+          "removed": 20,
+          "restored": 11
+        },
+        "restore_requests": 11,
+        "exact_restores": 11,
+        "lookups": 40,
+        "raw_field_gaps": 0,
+        "correct_fields": 40,
+        "reappeared": 22,
+        "correct_after_return": 22,
+        "memo_bytes": 2094,
+        "operation_bytes": 1206,
+        "management_only_tokens": 34677
+      },
+      "E": {
+        "n": 1,
+        "quality": [
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 1,
+        "qualified": 1,
+        "critical": 0,
+        "cost_per_qualified": 85791.0,
+        "with_review_per_qualified": 96015.0,
+        "worker": 85791,
+        "entire": 96015,
+        "judge": 10224,
+        "inputs": 83177,
+        "outputs": 2614,
+        "cache": 25088,
+        "reasoning": 203,
+        "peak": 17449,
+        "peak_turn": 18091,
+        "calls": 8,
+        "wall_seconds": 163.5,
+        "process_seconds": 143.813,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "search": 10,
+          "restore": 1,
+          "read": 10,
+          "drop": 6
+        },
+        "visible": {
+          "search": 10,
+          "restore": 1,
+          "read": 10,
+          "drop": 6
+        },
+        "loaded": {
+          "exact_loads": 10,
+          "first_seen": 7,
+          "recovered": 3
+        },
+        "operations": {
+          "hit": 10,
+          "first_load": 7,
+          "already_visible": 1,
+          "removed": 6,
+          "restored": 3
+        },
+        "restore_requests": 3,
+        "exact_restores": 3,
+        "lookups": 40,
+        "raw_field_gaps": 0,
+        "correct_fields": 40,
+        "reappeared": 11,
+        "correct_after_return": 11,
+        "memo_bytes": 2046,
+        "operation_bytes": 1114,
+        "management_only_tokens": 32416
+      }
+    }
+  },
+  "combined": {
+    "ledger": {
+      "A": {
+        "n": 4,
+        "quality": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 4,
+        "qualified": 4,
+        "critical": 0,
+        "cost_per_qualified": 176152.25,
+        "with_review_per_qualified": 186371.0,
+        "worker": 704609,
+        "entire": 745484,
+        "judge": 40875,
+        "inputs": 695751,
+        "outputs": 8858,
+        "cache": 82432,
+        "reasoning": 1106,
+        "peak": 26805,
+        "peak_turn": 27184,
+        "calls": 28,
+        "wall_seconds": 599.031,
+        "process_seconds": 504.281,
+        "late_errors": 0,
+        "rejected": {
+          "context": 37
+        },
+        "actions": {
+          "drop": 37
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 37
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 160,
+        "raw_field_gaps": 0,
+        "correct_fields": 160,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 6472,
+        "operation_bytes": 1446,
+        "management_only_tokens": 0
+      },
+      "B": {
+        "n": 4,
+        "quality": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 4,
+        "qualified": 4,
+        "critical": 0,
+        "cost_per_qualified": 151619.0,
+        "with_review_per_qualified": 161854.25,
+        "worker": 606476,
+        "entire": 647417,
+        "judge": 40941,
+        "inputs": 598068,
+        "outputs": 8408,
+        "cache": 82432,
+        "reasoning": 970,
+        "peak": 22953,
+        "peak_turn": 23330,
+        "calls": 28,
+        "wall_seconds": 569.296,
+        "process_seconds": 487.028,
+        "late_errors": 0,
+        "rejected": {
+          "context": 24
+        },
+        "actions": {
+          "drop": 24
+        },
+        "visible": {},
+        "loaded": {},
+        "operations": {
+          "rejected": 24
+        },
+        "restore_requests": 0,
+        "exact_restores": 0,
+        "lookups": 160,
+        "raw_field_gaps": 0,
+        "correct_fields": 160,
+        "reappeared": 0,
+        "correct_after_return": 0,
+        "memo_bytes": 5818,
+        "operation_bytes": 939,
+        "management_only_tokens": 0
+      },
+      "C": {
+        "n": 4,
+        "quality": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 4,
+        "qualified": 4,
+        "critical": 0,
+        "cost_per_qualified": 107477.75,
+        "with_review_per_qualified": 117687.75,
+        "worker": 429911,
+        "entire": 470751,
+        "judge": 40840,
+        "inputs": 421434,
+        "outputs": 8477,
+        "cache": 89600,
+        "reasoning": 1102,
+        "peak": 19635,
+        "peak_turn": 20007,
+        "calls": 28,
+        "wall_seconds": 580.797,
+        "process_seconds": 490.17,
+        "late_errors": 0,
+        "rejected": {
+          "context": 13
+        },
+        "actions": {
+          "drop": 13,
+          "read": 3
+        },
+        "visible": {
+          "read": 3
+        },
+        "loaded": {
+          "exact_loads": 3,
+          "recovered": 2,
+          "first_seen": 1
+        },
+        "operations": {
+          "rejected": 13,
+          "restored": 2,
+          "first_load": 1
+        },
+        "restore_requests": 2,
+        "exact_restores": 2,
+        "lookups": 160,
+        "raw_field_gaps": 0,
+        "correct_fields": 160,
+        "reappeared": 1,
+        "correct_after_return": 1,
+        "memo_bytes": 5927,
+        "operation_bytes": 628,
+        "management_only_tokens": 34107
+      },
+      "D": {
+        "n": 4,
+        "quality": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 4,
+        "qualified": 4,
+        "critical": 0,
+        "cost_per_qualified": 105863.75,
+        "with_review_per_qualified": 116079.0,
+        "worker": 423455,
+        "entire": 464316,
+        "judge": 40861,
+        "inputs": 412773,
+        "outputs": 10682,
+        "cache": 82432,
+        "reasoning": 888,
+        "peak": 23196,
+        "peak_turn": 23793,
+        "calls": 32,
+        "wall_seconds": 676.25,
+        "process_seconds": 578.124,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "drop": 80,
+          "search": 5,
+          "read": 50
+        },
+        "visible": {
+          "drop": 80,
+          "search": 5,
+          "read": 50
+        },
+        "loaded": {
+          "exact_loads": 48,
+          "recovered": 48
+        },
+        "operations": {
+          "removed": 80,
+          "hit": 5,
+          "restored": 48,
+          "already_visible": 2
+        },
+        "restore_requests": 48,
+        "exact_restores": 48,
+        "lookups": 160,
+        "raw_field_gaps": 0,
+        "correct_fields": 160,
+        "reappeared": 90,
+        "correct_after_return": 90,
+        "memo_bytes": 8218,
+        "operation_bytes": 5283,
+        "management_only_tokens": 137854
+      },
+      "E": {
+        "n": 4,
+        "quality": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "median": 100.0,
+        "completed": 4,
+        "qualified": 4,
+        "critical": 0,
+        "cost_per_qualified": 90809.25,
+        "with_review_per_qualified": 101019.5,
+        "worker": 363237,
+        "entire": 404078,
+        "judge": 40841,
+        "inputs": 352704,
+        "outputs": 10533,
+        "cache": 82432,
+        "reasoning": 779,
+        "peak": 17477,
+        "peak_turn": 18091,
+        "calls": 32,
+        "wall_seconds": 660.485,
+        "process_seconds": 579.564,
+        "late_errors": 0,
+        "rejected": {},
+        "actions": {
+          "search": 25,
+          "restore": 24,
+          "drop": 44,
+          "read": 33
+        },
+        "visible": {
+          "search": 25,
+          "restore": 24,
+          "drop": 44,
+          "read": 33
+        },
+        "loaded": {
+          "exact_loads": 54,
+          "first_seen": 31,
+          "recovered": 23
+        },
+        "operations": {
+          "hit": 25,
+          "first_load": 31,
+          "removed": 44,
+          "restored": 23,
+          "already_visible": 3
+        },
+        "restore_requests": 23,
+        "exact_restores": 23,
+        "lookups": 160,
+        "raw_field_gaps": 0,
+        "correct_fields": 160,
+        "reappeared": 45,
+        "correct_after_return": 45,
+        "memo_bytes": 7975,
+        "operation_bytes": 5125,
+        "management_only_tokens": 131861
+      }
+    }
+  },
+  "decisions": {
+    "ledger": {
+      "primary": {
+        "groups": {
+          "A": {
+            "n": 3,
+            "qualified": 3,
+            "completed": 3,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 528147,
+            "judge": 30643
+          },
+          "B": {
+            "n": 3,
+            "qualified": 3,
+            "completed": 3,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 454846,
+            "judge": 30673
+          },
+          "C": {
+            "n": 3,
+            "qualified": 3,
+            "completed": 3,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 330363,
+            "judge": 30608
+          },
+          "E": {
+            "n": 3,
+            "qualified": 3,
+            "completed": 3,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 277446,
+            "judge": 30617
+          }
+        },
+        "best": "C",
+        "gap": 0.0,
+        "ratio": 0.839821650729652,
+        "retest": [
+          "quality",
+          "usage"
+        ],
+        "target": false
+      },
+      "combined": {
+        "groups": {
+          "A": {
+            "n": 4,
+            "qualified": 4,
+            "completed": 4,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 704609,
+            "judge": 40875
+          },
+          "B": {
+            "n": 4,
+            "qualified": 4,
+            "completed": 4,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 606476,
+            "judge": 40941
+          },
+          "C": {
+            "n": 4,
+            "qualified": 4,
+            "completed": 4,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 429911,
+            "judge": 40840
+          },
+          "E": {
+            "n": 4,
+            "qualified": 4,
+            "completed": 4,
+            "critical": 0,
+            "median": 100.0,
+            "sd": 0.0,
+            "worker": 363237,
+            "judge": 40841
+          }
+        },
+        "best": "C",
+        "gap": 0.0,
+        "ratio": 0.8449120864551035,
+        "retest": [
+          "quality"
+        ],
+        "target": false
+      },
+      "full_start": {
+        "primary": {
+          "groups": {
+            "A": {
+              "n": 3,
+              "qualified": 3,
+              "completed": 3,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 528147,
+              "judge": 30643
+            },
+            "B": {
+              "n": 3,
+              "qualified": 3,
+              "completed": 3,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 454846,
+              "judge": 30673
+            },
+            "C": {
+              "n": 3,
+              "qualified": 3,
+              "completed": 3,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 330363,
+              "judge": 30608
+            },
+            "D": {
+              "n": 3,
+              "qualified": 3,
+              "completed": 3,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 320055,
+              "judge": 30631
+            }
+          },
+          "best": "C",
+          "gap": 0.0,
+          "ratio": 0.9687979586091663,
+          "retest": [
+            "quality"
+          ],
+          "target": false
+        },
+        "combined": {
+          "groups": {
+            "A": {
+              "n": 4,
+              "qualified": 4,
+              "completed": 4,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 704609,
+              "judge": 40875
+            },
+            "B": {
+              "n": 4,
+              "qualified": 4,
+              "completed": 4,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 606476,
+              "judge": 40941
+            },
+            "C": {
+              "n": 4,
+              "qualified": 4,
+              "completed": 4,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 429911,
+              "judge": 40840
+            },
+            "D": {
+              "n": 4,
+              "qualified": 4,
+              "completed": 4,
+              "critical": 0,
+              "median": 100.0,
+              "sd": 0.0,
+              "worker": 423455,
+              "judge": 40861
+            }
+          },
+          "best": "C",
+          "gap": 0.0,
+          "ratio": 0.984982938329096,
+          "retest": [
+            "quality"
+          ],
+          "target": false
+        }
+      }
+    }
+  }
+}
