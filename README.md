@@ -10,6 +10,13 @@ Context Diet 让模型自己决定下一轮保留、移出、摘要和找回哪�
 
 我们用 [Novel Director 小说工作台](https://github.com/SHIN09-git/novel/tree/88516009efc4787d9c1792bbeef7644d71fa6104) 的服务处理虚构作品，在隔离环境里做创作、审稿和修订。小说任务中，自主组与静态精简组的质量中位数同为 93 分。下面的目录起步实验只测试了账册，不能把它的节省比例套用到写小说上。
 
+|工作台源码|续写方式|下载|
+|---|---|---|
+|[原版 main](https://github.com/SHIN09-git/novel/tree/main)|沿用原有的上下文组装流程|[原版 ZIP](https://github.com/SHIN09-git/novel/archive/refs/heads/main.zip)|
+|[模型按目录选材](https://github.com/SHIN09-git/novel/tree/feature/model-context-selection)|规划模型直接选择下一次起草要携带的历史条目|[选材版 ZIP](https://github.com/SHIN09-git/novel/archive/refs/heads/feature/model-context-selection.zip)|
+
+选材版是研究结束后的工程应用。章节任务、硬设定、角色状态和伏笔规则沿用原有保护。模型选错编号时，程序为起草恢复完整的候选资料。[接入与核对方法](https://github.com/SHIN09-git/novel/blob/feature/model-context-selection/docs/MODEL_CONTEXT_SELECTION.md)说明了五章离线测试的范围。这个分支尚未做真实模型的写作质量和总用量对照实验。
+
 ## 自主上下文治理
 
 **[研究总报告](reports/acm/README.md)** · [离线看三类任务](reports/acm/v1/index.html) · [目录起步实验](reports/acm/v2/index.html) · [容量检查](reports/acm/limit/index.html) · [汇总数据](reports/acm/summary.json)
@@ -18,7 +25,15 @@ Context Diet 让模型自己决定下一轮保留、移出、摘要和找回哪�
 
 在第二项研究中，[由模型从目录选册](reports/acm/v2/readout.md)比按单号自动选册少用 16.02% 作答 Token，加入复验后少用 15.51%，各组都得满分。把外部请求限制为 24,000 字节后，三个样本只有两个合格。[失败分析](reports/acm/limit/readout.md)追踪五次超限及新接口如何按原段调阅。本轮没有达到相对最强对照节省至少 20% 的目标。
 
-在根目录用 Python 3.11+ 运行下面两条命令，无需安装依赖或登录。第一条重放一次真实的检索和交付。第二条核对所有正式实验的评分、请求包、用量和预算。查看页下载后可离线打开。
+三项正式研究共有 71 份评分卡，记录了 652 个独立会话和 8,817,177 个 Token，含作答和盲评。第一阶段和连通性校准单独统计。
+
+|研究|冻结协议|逐次评分|逐次调用|上下文动作|
+|---|---|---|---|---|
+|工程、小说、账册|[四组对照](experiments/acm/v1.json)|[评分](reports/acm/v1/scores.csv)|[会话](reports/acm/v1/sessions.csv)|[动作](reports/acm/v1/operations.csv)|
+|先看目录再选册|[目录起步](experiments/acm/v2.json)|[评分](reports/acm/v2/scores.csv)|[会话](reports/acm/v2/sessions.csv)|[动作](reports/acm/v2/operations.csv)|
+|收紧容量后的失败|[容量检查](experiments/acm/limit.json)|[评分](reports/acm/limit/scores.csv)|[会话](reports/acm/limit/sessions.csv)|[动作](reports/acm/limit/operations.csv)|
+
+在根目录用 Python 3.11+ 运行下面两条命令，无需安装依赖或登录。第一条重放一次真实的检索和交付。第二条核对所有正式实验的评分、请求包、用量和预算。查看页下载解压后可离线打开，例如 `reports/acm/v1/index.html`。
 
 ```powershell
 python -m acm demo
@@ -144,4 +159,4 @@ Git 仓库只读跟踪文件的当前内容。普通目录扫描文件，排除�
 
 `.lab/` 保存快照、依赖、完整扫描、测试和构建副本。`.runs/` 保存按试次分开的实际输入、CLI 事件、暴露记录、答卷、diff、日志、构建产物索引与评分。两者都被 Git 忽略。第一阶段的提示、输出格式和运行配置保存在各次的 `request.json`。自主治理研究用每次尝试的 `input.json` 记录实际请求包。CLI 事件不等于服务端内部记录。公开目录收录可复算的证据、评分和报告，省去账号文件与本地运行环境。
 
-本项目采用 [MIT 许可](LICENSE)。Novel Director 的引用材料和补丁上下文保留上游署名。d3-dsv 的原始材料遵循随附的 [ISC 许可](experiments/acm/d3/LICENSE)。实验使用独立快照和虚构书稿，未连接真实小说项目或向原仓库推送。
+本项目采用 [MIT 许可](LICENSE)。Novel Director 的引用材料和补丁上下文保留上游署名。d3-dsv 的原始材料遵循随附的 [ISC 许可](experiments/acm/d3/LICENSE)。实验使用独立快照和虚构书稿。实验结束后发布的工作台选材分支与复现使用的冻结版本相互独立。
