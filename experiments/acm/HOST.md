@@ -1,0 +1,82 @@
+# 在自己的业务中使用上下文运行时
+
+[Host](../../acm/host.py) 是可嵌入的 Python 接口。你可以用它为一个独立业务对象提供上下文操作、逐次请求、响应检查、日志和本地恢复。它不自动启动模型。项目包含严格固定的科研执行器和这个供新接入使用的入口，两者共享同一套上下文存储与动作执行逻辑。
+
+## 查看模型可用的动作
+
+以下命令只打印结构，离线可用。
+
+```powershell
+python -m acm.host novel
+python -m acm.host code
+python -m acm.host ledger --arm C
+```
+
+自主策略 `D` 的每次回答包含 `memory`、`memo`、`work`。前者可以为空，最后一项完全由业务定义。模型只能提出动作，业务执行权限和原件保管都在调用方。固定策略只把读和搜索放进动作枚举。任务对象、工具权限和硬规则由宿主提供。
+
+一个只展示操作字段的例子如下。移出后，下一次独立请求不含被移出正文。第一个动作的原件仍在目录中，第二个动作把指定分册里的片段送到下一轮。
+
+```json
+[
+  {"op":"drop","key":"press/1","text":""},
+  {"op":"search","key":"book/A","text":"A022"}
+]
+```
+
+## 接到已授权的订阅模型
+
+以下示例**会消耗订阅**。若要复算正式成绩，请改用 [复核步骤](README.md)，不要执行本段。示例只向 CLI 发送隔离的虚构资料。先确认本机登录、CLI 版本、配额、工作台快照和 npm 依赖符合要求。示例设置最多 11 次作答，无自动重试，不包含评委。每一次都从空会话开始。
+
+```python
+from pathlib import Path
+from tempfile import mkdtemp
+
+from acm.base import TRACES, save
+from acm.host import Host
+from acm.novel import Novel
+from acm.provider import invoke, quota, version
+
+version()
+TRACES.mkdir(parents=True, exist_ok=True)
+folder = Path(mkdtemp(dir=TRACES, prefix="personal-"))
+host = Host(Novel(1), arm="D", turns=11, byte_limit=48000)
+while not host.finished:
+    quota()
+    packet = host.request()
+    save(folder / "journal.json", host.journal())
+    _, measured = invoke(packet.prompt, packet.schema, folder / f"call-{packet.turn:02}")
+    receipt = host.accept(measured)
+    save(folder / "journal.json", host.journal())
+    print(packet.turn, receipt["feedback"])
+print(host.job.done, folder)
+```
+
+`host.finished` 也可能表示用尽请求数。只有 `host.job.done` 表示业务对象接受了交付。无论模型返回什么都要执行自己的验收。示例不向正式书库写入内容。
+
+`Host` 信任调用方从提供商获取的计量记录，不能直接信任模型自报用量。使用其他传输层时也要由传输层强制设置会话容量、启动次数、请求时限和身份隔离。不得把专有数据发送给未授权的服务。这里的 CLI 适配器只允许订阅登录，并按预登记本地上限检查输入与输出。服务端内部生成量只能在收到用量事件后核对。
+
+## 恢复已确认的请求
+
+```python
+from acm.base import load
+
+resumed = Host.restore(Novel(1), load(folder / "journal.json"))
+assert resumed.journal() == host.journal()
+```
+
+恢复会重放历史动作，核对每个请求、回执、来源档案和最终状态。仅对无外部副作用的隔离业务对象使用。真实系统应在回放时接入只读快照，并对已办业务使用幂等提交。存在未决请求、传输失败、预算不一致或来源变动时，`restore` 会停止。先核对原始记录，不能盲目补发。
+
+## 新任务的最小接口
+
+1. 定义一个继承 [Job](../../acm/base.py) 的类，给出 `name`、`contract` 和 `schema`。后者只定义业务动作。模型无法设置本地路径、启动命令或增加预算。
+2. 用 `release(shelf, turn)` 发布本轮可见的原件和硬规则。硬约束用 `rule`，事实用 `fact`，通用技能用 `skill`。在实际业务入口重复检查所有可机械判定的权限、作者锁句、时限和状态不变量。
+3. 用 `act(work, shelf, turn)` 验证请求。先在临时对象上检查整批变更，成功后才把新版 `work` 写入存储。对未通过的动作抛出 `Invalid`。不要把隐藏答案塞进错误信息。交付时设置 `done`。
+4. 用 `deliverable()` 返回可归档的业务结果。只有要加入正式研究时才需要 `evaluate()`、`blind()`、评分规则和新预登记。自定义任务例子在 [test_host.py](../../tests/test_host.py)。
+
+主机把 `render` 的结果交给新的无状态调用。把生成的视图追加到保留全部旧消息的线程里，会破坏移出和卸载的语义。审计日志应当对模型不可见。日志哈希可以发现错误或不一致，不能取代外部签名、权限管理或不可变存储。
+
+## 依据实验调整的接口
+
+- 冻结的小说工作流在执行时才提示每批最多 6 条审稿和 10 处替换。新入口把条数、章节编号和长度约束写入 JSON Schema，业务端仍然拒绝非法提交。结构已做本地校验。正式调用记录来自旧结构，新结构的用量与得分尚未实测。
+- 旧工程题用 Python 的 CSV 解析器核对用户自选样例。在未闭合引号、非法尾字符等情况下，原库的处理可能不同。`CompatibleCode` 对自选样例实际执行固定版本的原解析器。两边都在 QuickJS 的 Wasm 沙箱中运行。官方 v1 成绩保留原参照。
+- 摘要只对应一版明确读到过的原文。要再压缩同一项，先调回原件。更新的工作稿不继承旧摘要。这限制了连续转述的错误传播，不能保证首次摘要正确。

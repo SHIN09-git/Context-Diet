@@ -1,0 +1,104 @@
+"""Host contract checks with deterministic in-memory fixtures only."""
+from copy import deepcopy
+import json
+import unittest
+
+from acm.base import Job, Invalid, check, digest, encode, fingerprint, shape
+from acm.code import Code
+from acm.host import CompatibleCode, Host, task_schema
+from acm.novel import Novel
+from acm.ledger import Ledger
+from tests.test_acm import OP,offline_call,NPM
+from tests.support.reference import reference
+
+
+class Catalogue(Job):
+    name="catalogue"
+    schema=shape(found="string")
+    contract="核对展品编号。"
+    def release(self,m,turn):
+        if turn==1:
+            m.put("hard","不允许更改藏品编号","rule",turn)
+            m.put("inventory","瓷盘原编号 M70214 ，左下有一处残缺。","fact",turn)
+            m.put("advice","馆藏说明撰写建议","skill",turn)
+    def act(self,w,m,turn):
+        if w["found"]:
+            check(w["found"]=="M70214","未核对")
+            self.done=True
+        return "已核对" if self.done else "等待核对"
+    def deliverable(self):
+        return dict(complete=self.done)
+
+
+def simulated(host,actions=None,found=""):
+    p=host.request()
+    reply=dict(memory=actions or [],memo="",work=dict(found=found))
+    return p,offline_call(p.prompt,reply)
+
+
+class Transfer(unittest.TestCase):
+    def test_custom_job_and_restore(self):
+        host=Host(Catalogue(7),turns=4)
+        p,c=simulated(host,[OP("summarize","inventory","瓷盘"),OP("drop","hard")])
+        self.assertIn("M70214",p.prompt)
+        row=host.accept(c)
+        self.assertFalse(row["memory"][1]["ok"])
+        row["memory"].clear()
+        journal=json.loads(encode(host.journal()))
+        h2=Host.restore(Catalogue(7),journal)
+        p,c=simulated(h2,[OP("restore","inventory")])
+        self.assertNotIn("M70214",p.prompt)
+        self.assertIn("不允许更改藏品编号",p.prompt)
+        h2.accept(c)
+        p,c=simulated(h2,found="M70214")
+        self.assertIn("M70214",p.prompt)
+        h2.accept(c)
+        self.assertTrue(h2.finished)
+        with self.assertRaises(Invalid):
+            h2.request()
+        self.assertEqual(host.journal(),journal)
+        self.assertTrue(Host.restore(Catalogue(7),h2.journal()).finished)
+
+    def test_fail_closed_for_mismatched_provider_or_archive(self):
+        host=Host(Catalogue(1),turns=3)
+        _,c=simulated(host)
+        with self.assertRaises(Invalid):
+            host.request()
+        with self.assertRaises(Invalid):
+            Host.restore(Catalogue(1),host.journal())
+        c["prompt_sha256"]=digest("wrong prompt")
+        with self.assertRaises(Invalid):
+            host.accept(c)
+        self.assertTrue(host.finished)
+        host=Host(Catalogue(1))
+        _,c=simulated(host)
+        host.accept(c)
+        bad=host.journal()
+        bad["archive"]["inventory@1"]["text"]="altered"
+        bad["sha256"]=fingerprint({k:v for k,v in bad.items() if k!="sha256"})
+        with self.assertRaises(Invalid):
+            Host.restore(Catalogue(1),bad)
+        _,second=simulated(host)
+        second["thread_sha256"]=c["thread_sha256"]
+        with self.assertRaises(Invalid):
+            host.accept(second)
+
+    def test_caps_visible_and_not_backported(self):
+        for j,field,limit in [(Novel(1),"edits",10),(Novel(1),"reviews",6),
+                               (CompatibleCode(1),"probes",3),(Ledger(1),"rows",5)]:
+            obj=task_schema(j)["properties"]
+            self.assertEqual(obj["work"]["properties"][field]["maxItems"],limit)
+            self.assertNotIn("maxItems",j.schema["properties"][field])
+        self.assertNotIn("drop",task_schema(Novel(1),"A")["properties"]["memory"]["items"]["properties"]["op"]["enum"])
+
+    @unittest.skipUnless(NPM,"npm ci required")
+    def test_new_code_adapter_compares_legacy_in_the_sandbox(self):
+        j=CompatibleCode(1)
+        h=Host(j,byte_limit=88000)
+        j.files=reference()
+        p=h.request()
+        response=dict(memory=[],memo="",work=dict(edits=[],finish=False,test=False,probes=[
+            dict(chunks=['"a"','zq,abc'],delimiter=",",objects=False)]))
+        r=h.accept(offline_call(p.prompt,response))
+        self.assertEqual(r["actions"][0]["op"],"upstream_examples")
+        self.assertEqual(r["actions"][0]["results"][0]["original"]["rows"],[["a","q","abc"]])
