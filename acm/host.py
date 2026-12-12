@@ -12,6 +12,7 @@ import json
 from .base import Job, check, encode, fingerprint, shape, array, size, digest
 from .code import Code, case
 from .compatibility import compatible_probes
+from .dispatch import Directory
 from .engine import Runtime
 from .ledger import Ledger
 from .memory import ACTION, READS, Shelf
@@ -22,13 +23,14 @@ from .study import assert_call
 
 def task_schema(job: Job, arm="D"):
     """Express model-visible cardinalities without turning them into more prompt prose."""
+    check(arm in ("A","B","C","D","E"),"unknown policy")
     schema=deepcopy(shape(memory=array(ACTION),memo="string",work=job.schema))
     top=schema["properties"]
     actions=top["memory"]
     actions["maxItems"]=32
     action=actions["items"]["properties"]
     action["key"]["maxLength"]=70
-    if arm!="D":
+    if arm not in ("D","E"):
         action["op"]["enum"]=list(READS)
     top["memo"]["description"]="UTF-8 ≤ 600 bytes"
     work=top["work"]["properties"]
@@ -106,7 +108,7 @@ class Host(Runtime):
         check(type(lexical_bytes) is int and lexical_bytes>0,"invalid retrieval allowance")
         self.subject=dict(task=job.name,arm=arm,variant=job.variant)
         self.job=job
-        self.shelf=Shelf(arm)
+        self.shelf=Directory() if arm=="E" else Shelf(arm)
         self.limits=dict(turns=turns,bytes=byte_limit,retrieval=lexical_bytes,total_bytes=turns*byte_limit)
         self.schema=task_schema(job,arm)
         check(size(encode(self.schema))<=MODEL["max_schema_bytes"],"contract exceeds limit")
@@ -177,7 +179,7 @@ if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description="Print a model-facing work schema without starting a model.")
     cli.add_argument("task",choices=["novel","ledger","code"])
-    cli.add_argument("--arm",choices=list("ABCD"),default="D")
+    cli.add_argument("--arm",choices=list("ABCDE"),default="D")
     args=cli.parse_args()
     job={"novel":Novel,"code":CompatibleCode,"ledger":Ledger}[args.task](1)
     print(json.dumps(task_schema(job,args.arm),ensure_ascii=False,indent=2))

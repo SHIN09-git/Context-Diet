@@ -37,6 +37,24 @@ def simulated(host,actions=None,found=""):
 
 
 class Transfer(unittest.TestCase):
+    def test_directory_start_is_restorable_for_an_unregistered_job(self):
+        host=Host(Catalogue(7),arm="E",turns=3)
+        p,c=simulated(host,[OP("pin","inventory"),OP("read","advice")])
+        self.assertIn("不允许更改藏品编号",p.prompt)
+        self.assertNotIn("M70214",p.prompt)
+        self.assertNotIn("馆藏说明撰写建议",p.prompt)
+        host.accept(c)
+        host=Host.restore(Catalogue(7),host.journal())
+        p,c=simulated(host,[OP("drop","inventory")])
+        self.assertIn("M70214",p.prompt)
+        self.assertIn("馆藏说明撰写建议",p.prompt)
+        self.assertFalse(host.accept(c)["memory"][0]["ok"])
+        p,c=simulated(host,found="M70214")
+        self.assertNotIn("馆藏说明撰写建议",p.prompt)
+        self.assertIn("M70214",p.prompt)
+        host.accept(c)
+        self.assertTrue(Host.restore(Catalogue(7),host.journal()).job.done)
+
     def test_custom_job_and_restore(self):
         host=Host(Catalogue(7),turns=4)
         p,c=simulated(host,[OP("summarize","inventory","瓷盘"),OP("drop","hard")])
