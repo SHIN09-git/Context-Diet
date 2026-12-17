@@ -1,0 +1,25 @@
+{
+  "kind": "scripted",
+  "configuration": {
+    "model": "scripted-fixture",
+    "effort": "none"
+  },
+  "cases": [
+    4401,
+    4402,
+    4403,
+    4404
+  ],
+  "profiles": [
+    "exact",
+    "paged"
+  ],
+  "seed": 20261217,
+  "turns": 9,
+  "prompt_bytes": 8000,
+  "max_seconds": 120,
+  "input_per_call": 12000,
+  "output_per_call": 2000,
+  "total_tokens": 1008000,
+  "task": "revision"
+}
