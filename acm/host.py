@@ -16,6 +16,7 @@ from .engine import Runtime
 from .ledger import Ledger
 from .memory import ACTION, READS
 from .passages import DirectoryReader, Reader
+from .spans import SpanReader, action_schema, retained_effect
 from .novel import Novel
 from .provider import MODEL
 from .study import assert_call
@@ -69,9 +70,11 @@ def _check_bounds(value,node):
             _check_bounds(item,node["items"])
 
 
-def task_schema(job: Job, arm="D"):
+def task_schema(job: Job, arm="D", *, exact_spans=False):
     """Express model-visible cardinalities without turning them into more prompt prose."""
     check(arm in ("A","B","C","D","E"),"unknown policy")
+    check(type(exact_spans) is bool and (not exact_spans or arm in ("D","E")),
+          "exact spans require a self-directed host (D or E)")
     schema=deepcopy(shape(memory=array(ACTION),memo="string",work=job.schema))
     top=schema["properties"]
     actions=top["memory"]
@@ -83,6 +86,8 @@ def task_schema(job: Job, arm="D"):
         "只调回所在整段一轮。空行分段。例：notes@1#p。")
     if arm not in ("D","E"):
         action["op"]["enum"]=list(READS)
+    if exact_spans:
+        action_schema(schema)
     top["memo"]["description"]="UTF-8 ≤ 600 bytes"
     work=top["work"]["properties"]
     if isinstance(job,Novel):
@@ -136,6 +141,10 @@ class CompatibleCode(Code):
         return message
 
 
+class DirectorySpans(DirectoryReader, SpanReader):
+    """Directory-first release without changing any later model choice."""
+
+
 @dataclass(frozen=True)
 class Packet:
     turn:int
@@ -153,15 +162,21 @@ class Host(Runtime):
     The outer integration must enforce the negotiated transport timeout and capacity.
     No provider is started by this object. A rejected metering record fails closed.
     """
-    def __init__(self,job: Job,*,arm="D",turns=10,byte_limit=64000,lexical_bytes=14500):
+    def __init__(self,job: Job,*,arm="D",turns=10,byte_limit=64000,lexical_bytes=14500,
+                 exact_spans=False):
         check(type(turns) is int and 1<=turns<=256,"invalid turn budget")
         check(type(byte_limit) is int and 0<byte_limit<=MODEL["max_request_bytes"],"invalid request budget")
         check(type(lexical_bytes) is int and lexical_bytes>0,"invalid retrieval allowance")
         self.subject=dict(task=job.name,arm=arm,variant=job.variant)
         self.job=job
-        self.shelf=DirectoryReader() if arm=="E" else Reader(arm)
+        self.exact_spans=exact_spans
+        if exact_spans:
+            self.subject["exact_spans"]=True
+            self.shelf=DirectorySpans() if arm=="E" else SpanReader(arm)
+        else:
+            self.shelf=DirectoryReader() if arm=="E" else Reader(arm)
         self.limits=dict(turns=turns,bytes=byte_limit,retrieval=lexical_bytes,total_bytes=turns*byte_limit)
-        self.schema=task_schema(job,arm)
+        self.schema=task_schema(job,arm,exact_spans=exact_spans)
         check(size(encode(self.schema))<=MODEL["max_schema_bytes"],"contract exceeds limit")
         _check_schema(self.schema)
         self.parent=fingerprint([self.subject,self.limits])
@@ -200,7 +215,14 @@ class Host(Runtime):
             answer=assert_call(record,p.prompt,p.schema)
             _check_bounds(answer,p.schema)
             self._threads.add(record["thread_sha256"])
-            return deepcopy(super().accept(answer,record))
+            old_ops=self.steps[-1]["memory"] if self.steps and self.exact_spans else []
+            row=super().accept(answer,record)
+            if any(op["op"]=="retain" for op in old_ops):
+                for i, op in enumerate(old_ops):
+                    if op["op"]=="retain":
+                        row["applied"][i]=retained_effect(op,row["view"])
+                self.parent=fingerprint(row)
+            return deepcopy(row)
         except Exception:
             self._failed=True
             raise
@@ -222,7 +244,8 @@ class Host(Runtime):
         check(not data["failed"] and data["pending"] is None,"unresolved provider boundary")
         limits=data["limits"]
         host=cls(fresh_job,arm=data["subject"]["arm"],turns=limits["turns"],
-                 byte_limit=limits["bytes"],lexical_bytes=limits["retrieval"])
+                 byte_limit=limits["bytes"],lexical_bytes=limits["retrieval"],
+                 exact_spans=data["subject"].get("exact_spans",False))
         check(host.subject==data["subject"] and host.limits==limits,"subject or budget changed")
         check(fingerprint(host.schema)==data["contract"],"provider schema changed")
         for row in data["steps"]:
@@ -238,6 +261,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description="Print a model-facing work schema without starting a model.")
     cli.add_argument("task",choices=["novel","ledger","code"])
     cli.add_argument("--arm",choices=list("ABCDE"),default="D")
+    cli.add_argument("--exact-spans",action="store_true",help="enable model-selected exact-span compression")
     args=cli.parse_args()
     job={"novel":Novel,"code":CompatibleCode,"ledger":Ledger}[args.task](1)
-    print(json.dumps(task_schema(job,args.arm),ensure_ascii=False,indent=2))
+    print(json.dumps(task_schema(job,args.arm,exact_spans=args.exact_spans),ensure_ascii=False,indent=2))

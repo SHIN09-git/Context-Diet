@@ -1,0 +1,60 @@
+{
+  "id": "exact-spans-offline-v2",
+  "base_commit": "37c62140c4503f478ff2a0409d99243876083dce",
+  "mode": "new fixture evaluation; not a model study",
+  "seeds": {
+    "development": [
+      7,
+      19,
+      71,
+      113
+    ],
+    "held_out": [
+      10973,
+      11321,
+      11971,
+      12743,
+      13127,
+      14143
+    ]
+  },
+  "domains": [
+    "engineering",
+    "fiction",
+    "dispatch"
+  ],
+  "noise_sizes": [
+    0,
+    8,
+    16
+  ],
+  "sessions_per_fixture": 5,
+  "delayed_checkpoint_turns": [
+    3,
+    4,
+    5
+  ],
+  "labels": [
+    "fact",
+    "constraint",
+    "todo",
+    "link",
+    "rule"
+  ],
+  "arms": [
+    "original_static",
+    "original_summary",
+    "original_verbatim_summary",
+    "original_read",
+    "original_paragraph",
+    "exact_spans"
+  ],
+  "metric": "exact UTF-8 line appears in a delivered page; fixed lookup client extracts only from the prompt; independently validated against original fixture data",
+  "token_metric": "tiktoken 0.12.0 o200k_base encode_ordinary, summed over prompt, equivalent provider schemas, and scripted replies; proxy only",
+  "enabled_anchors": "provided by the synthetic scripted proposer; not discovered by a model; production code sees no gold labels",
+  "hard_cap": "6000 UTF-8 prompt bytes; no provider calls; numbered fictitious data only",
+  "secondary": "same already published archive traces as v1, diagnostic (not new hold-out); add actual original #p comparator. On archived boundaries all data used to choose sections were already published when the recorded reply arrived.",
+  "prior": "v1 held-out sample remains frozen; no reuse for final synthetic evaluation",
+  "distractor_words_per_paragraph": 13,
+  "stopping": "all seeds and all declared arms; archive rows with next request and at least one matched complete-book read; no further tune on the held-out seeds"
+}
