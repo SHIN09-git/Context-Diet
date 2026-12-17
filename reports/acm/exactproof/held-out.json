@@ -1,0 +1,147 @@
+{
+  "mode": "offline scripted",
+  "tokenizer": "tiktoken 0.12.0 o200k_base",
+  "seeds": [
+    9001,
+    9029,
+    9041,
+    9049,
+    9059,
+    9067,
+    9091,
+    9103,
+    9109,
+    9127,
+    9151,
+    9181,
+    9187,
+    9203,
+    9221,
+    9239,
+    9241,
+    9257,
+    9281,
+    9293,
+    9311,
+    9323,
+    9341,
+    9371
+  ],
+  "results": [
+    {
+      "case": "history-valid",
+      "baseline": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 48892,
+        "initial_prompt_tokens": 35500
+      },
+      "proof": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 55203,
+        "initial_prompt_tokens": 35500
+      }
+    },
+    {
+      "case": "current-valid",
+      "baseline": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 42413,
+        "initial_prompt_tokens": 29405
+      },
+      "proof": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 48707,
+        "initial_prompt_tokens": 29405
+      }
+    },
+    {
+      "case": "obsolete",
+      "baseline": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 48868,
+        "initial_prompt_tokens": 35500
+      },
+      "proof": {
+        "total": 24,
+        "initial_acceptance": 0,
+        "recovered": 24,
+        "reasons": {
+          "obsolete-version": 24
+        },
+        "initial_tokens": 55155,
+        "initial_prompt_tokens": 35500
+      }
+    },
+    {
+      "case": "source-off",
+      "baseline": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 43218,
+        "initial_prompt_tokens": 29405
+      },
+      "proof": {
+        "total": 24,
+        "initial_acceptance": 0,
+        "recovered": 24,
+        "reasons": {
+          "source-not-delivered": 24
+        },
+        "initial_tokens": 49495,
+        "initial_prompt_tokens": 29405
+      }
+    },
+    {
+      "case": "free-summary",
+      "baseline": {
+        "total": 24,
+        "initial_acceptance": 24,
+        "recovered": 0,
+        "reasons": {
+          "ok": 24
+        },
+        "initial_tokens": 60089,
+        "initial_prompt_tokens": 39491
+      },
+      "proof": {
+        "total": 24,
+        "initial_acceptance": 0,
+        "recovered": 24,
+        "reasons": {
+          "source-not-delivered": 24
+        },
+        "initial_tokens": 69143,
+        "initial_prompt_tokens": 39491
+      }
+    }
+  ]
+}
