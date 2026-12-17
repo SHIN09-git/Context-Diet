@@ -1,0 +1,190 @@
+{
+  "protocol": "paged-catalogue-chronology-v1",
+  "manifest_sha256": "9681b5aea3bdbed0d18454cfbb25f9b1afe7d5102ab6c5e4fe09b7aa4fd9b9ef",
+  "split": "held_out",
+  "summary": {
+    "64000/24": {
+      "baseline": {
+        "calls": 480,
+        "prompt_tokens": 1735826,
+        "total_tokens": 1882178,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 24,
+        "catalogue_calls": 0,
+        "read_calls": 24,
+        "failed": 0
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1250211,
+        "total_tokens": 1424931,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 48,
+        "catalogue_calls": 24,
+        "read_calls": 24,
+        "failed": 0
+      }
+    },
+    "64000/420": {
+      "baseline": {
+        "calls": 480,
+        "prompt_tokens": 10155296,
+        "total_tokens": 10301639,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 24,
+        "catalogue_calls": 0,
+        "read_calls": 24,
+        "failed": 0
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1258878,
+        "total_tokens": 1433589,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 48,
+        "catalogue_calls": 24,
+        "read_calls": 24,
+        "failed": 0
+      }
+    },
+    "64000/1250": {
+      "baseline": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+        "overflow": 0,
+        "complete": 0,
+        "offered": 24,
+        "exact": 0,
+        "total_fields": 168,
+        "latency_sum": 0,
+        "catalogue_calls": 0,
+        "read_calls": 0,
+        "failed": 4
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1292303,
+        "total_tokens": 1468120,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 79,
+        "catalogue_calls": 55,
+        "read_calls": 24,
+        "failed": 0
+      }
+    },
+    "18000/24": {
+      "baseline": {
+        "calls": 480,
+        "prompt_tokens": 1735826,
+        "total_tokens": 1882178,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 24,
+        "catalogue_calls": 0,
+        "read_calls": 24,
+        "failed": 0
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1250211,
+        "total_tokens": 1424931,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 48,
+        "catalogue_calls": 24,
+        "read_calls": 24,
+        "failed": 0
+      }
+    },
+    "18000/420": {
+      "baseline": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+        "overflow": 0,
+        "complete": 0,
+        "offered": 24,
+        "exact": 0,
+        "total_fields": 168,
+        "latency_sum": 0,
+        "catalogue_calls": 0,
+        "read_calls": 0,
+        "failed": 4
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1258878,
+        "total_tokens": 1433589,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 48,
+        "catalogue_calls": 24,
+        "read_calls": 24,
+        "failed": 0
+      }
+    },
+    "18000/1250": {
+      "baseline": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+        "overflow": 0,
+        "complete": 0,
+        "offered": 24,
+        "exact": 0,
+        "total_fields": 168,
+        "latency_sum": 0,
+        "catalogue_calls": 0,
+        "read_calls": 0,
+        "failed": 4
+      },
+      "paged": {
+        "calls": 480,
+        "prompt_tokens": 1292303,
+        "total_tokens": 1468120,
+        "overflow": 0,
+        "complete": 24,
+        "offered": 24,
+        "exact": 168,
+        "total_fields": 168,
+        "latency_sum": 79,
+        "catalogue_calls": 55,
+        "read_calls": 24,
+        "failed": 0
+      }
+    }
+  },
+  "provider_calls": 0,
+  "token_kind": "o200k_base local proxy",
+  "full_sha256": "4b7b19aecda11439cf79e7b5757eebe6b234887f9e453daac536ba5b3f25fd01"
+}

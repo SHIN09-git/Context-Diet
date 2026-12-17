@@ -1,0 +1,47 @@
+{
+  "id": "paged-catalogue-chronology-v1",
+  "base": "f31a1e2767cb212d0dab85bebc5b94fe76bb1112",
+  "runs": {
+    "development": [
+      2017
+    ],
+    "held_out": [
+      19013,
+      21017,
+      25031,
+      28019
+    ]
+  },
+  "turns": 120,
+  "checkpoints": [
+    3,
+    25,
+    47,
+    69,
+    91,
+    113
+  ],
+  "packet_limits": [
+    64000,
+    18000
+  ],
+  "contexts": [
+    24,
+    420,
+    1250
+  ],
+  "arms": [
+    "old-e-full-catalogue",
+    "e-paged-catalogue"
+  ],
+  "oracle": "model stand-in parses actual rendered packet only; job grader independently constructs exact current source fields",
+  "metrics": [
+    "source/constraint/TODO/link/revision exact score",
+    "time to first valid delivery measured as turns",
+    "sum o200k-base standalone prompt, output and serialized schema tokens",
+    "actual prompt bytes",
+    "pauses",
+    "terminal overflows"
+  ],
+  "stop": "all declared cases; no live provider or reinterpretation as measured model usage"
+}
